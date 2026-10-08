@@ -1,0 +1,33 @@
+{
+  "common": {
+    "nav": {
+      "home": "Home",
+      "aboutUs": "About Us",
+      "companyProfile": "Company Profile",
+      "service": "Services",
+      "shop": "Shop",
+      "investment": "Investment",
+      "projects": "Projects",
+      "partners": "Partners",
+      "contact": "Contact"
+    }
+  },
+  "homepage": {
+    "hero": {
+      "eyebrow": "Building what matters",
+      "title": {
+        "line1": "Creating possibilities.",
+        "line2": "Building the future."
+      },
+      "description": "We bring together expertise, innovation, and trusted partnerships to create solutions that deliver lasting value.",
+      "primaryCta": "Explore Our Work",
+      "secondaryCta": "Contact Us",
+      "founder": {
+        "label": "A message from our founder",
+        "note": "Our vision is driven by a commitment to creating meaningful value, building trusted relationships, and shaping a better future.",
+        "name": "Dr. Ahmed Dhahir",
+        "readMore": "Read More"
+      }
+    }
+  }
+}
