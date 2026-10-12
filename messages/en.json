@@ -9,7 +9,28 @@
       "investment": "Investment",
       "projects": "Projects",
       "partners": "Partners",
-      "contact": "Contact"
+      "contact": "Contact",
+      "menu": "Menu",
+      "tagline": "Building opportunities. Delivering excellence."
+    },
+
+    "footer": {
+      "business": "Business",
+      "shop": "Our Products",
+      "contact": "Contact",
+      "services": "Services",
+      "aboutUs": "About Us",
+      "companyProfile": "Company Profile",
+      "investments": "Investments",
+      "projects": "Projects",
+      "partners": "Partners",
+      "contactUs": "Contact Us",
+      "medicalEquipment": "Medical Equipment",
+      "laboratoryEquipment": "Laboratory Equipment",
+      "pharmaceuticalProducts": "Pharmaceutical Products",
+      "getAQuote": "Get a Quote",
+      "copyright": "All rights reserved.",
+      "description": "Building lasting partnerships through strategic investments, innovation, and sustainable growth."
     }
   },
   "homepage": {
@@ -28,6 +49,64 @@
         "name": "Dr. Ahmed Dhahir",
         "readMore": "Read More"
       }
+    },
+
+    "companyDetails": {
+      "imageAlt": "Mobtaker Group company",
+      "classification": "Excellent Classification",
+      "title": "A Diversified Group Built on Excellence",
+      "description": "Mobtaker Group is a multi-sector group based in Baghdad, Iraq, with a presence in Dubai, UAE. Registered with the Iraqi Ministry of Commerce under the Excellent classification, the group operates through three specialized entities across healthcare, construction, trading, and investment.",
+      "headquarters": "Headquarters",
+      "location": "Arasat Street, Karrada, Baghdad, Iraq",
+      "sectorsTitle": "Our Sectors",
+      "sectors": ["Healthcare", "Construction", "Trading", "Investment"]
+    },
+
+    "companies": {
+      "eyebrow": "Our Companies",
+      "heading": "Three Specialized Divisions. One Group",
+      "title": "Our Companies",
+      "subtitle": "Discover the specialized companies driving innovation and excellence across our group.",
+      "projectsInnovator": {
+        "name": "Projects Innovator",
+        "description": "Delivering innovative construction and infrastructure solutions that shape modern spaces and build a better future.",
+        "imageAlt": "Projects Innovator logo"
+      },
+      "medicsInnovator": {
+        "name": "Medics Innovator",
+        "description": "Advancing healthcare through trusted medical solutions, quality healthcare products, and a commitment to better patient outcomes.",
+        "imageAlt": "Medics Innovator logo"
+      },
+      "mobtakerGroup": {
+        "name": "Mobtaker Group",
+        "description": "A diversified business group driving excellence across healthcare, construction, trading, and investment.",
+        "imageAlt": "Mobtaker Group logo"
+      },
+      "learnMore": "Learn more"
+    },
+    "companyVision": {
+      "eyebrow": "Our Purpose",
+      "title": "Driven by Vision.",
+      "subtitle": "Defined by Purpose.",
+      "description": "We bring businesses and people together through strategic investment, responsible development, and long-term partnerships.",
+      "vision": {
+        "title": "Our Vision",
+        "description": "To create meaningful opportunities for businesses and individuals through innovation, growth, and trusted partnerships."
+      },
+      "mission": {
+        "title": "Our Mission",
+        "description": "To promote sustainable development by using resources responsibly and delivering lasting value to our partners and communities."
+      },
+      "imageAlt": "Mobtaker Group's vision for sustainable growth and investment",
+      "planEyebrow": "What's Our Plan",
+      "planTitle": "Best Investment Solutions for Growth"
+    },
+    "cta": {
+      "eyebrow": "Let's Work Together",
+      "title": "Let's Build Something That Moves Business Forward.",
+      "description": "Looking for medical products, equipment, pharmaceutical solutions, or business services? Our team is ready to help you find what you need.",
+      "primaryCta": "Get a Quote",
+      "secondaryCta": "Contact Us"
     }
   }
 }

@@ -1,16 +1,18 @@
+
 "use client"
 
 import { useEffect, useState } from "react"
 import { useTranslations } from "next-intl"
 
+import { navItems } from "@/constants/Navbar"
 import { Link } from "@/i18n/navigation"
 
+import MobileNavbar from "./MobileNavbar"
 import TopBanner from "./TopBanner"
-import { navItems } from "@/constants/Navbar"
 
 const TopBar = () => {
   const t = useTranslations("common.nav")
-  const [showNavbar, setShowNavbar] = useState(false)
+  const [showHeader, setShowHeader] = useState(false)
 
   useEffect(() => {
     let lastScrollY = window.scrollY
@@ -19,13 +21,11 @@ const TopBar = () => {
       const currentScrollY = window.scrollY
 
       if (currentScrollY <= 20) {
-        setShowNavbar(false)
+        setShowHeader(false)
       } else if (currentScrollY < lastScrollY) {
-        // Scrolling up
-        setShowNavbar(true)
-      } else {
-        // Scrolling down
-        setShowNavbar(false)
+        setShowHeader(true)
+      } else if (currentScrollY > lastScrollY) {
+        setShowHeader(false)
       }
 
       lastScrollY = currentScrollY
@@ -33,51 +33,79 @@ const TopBar = () => {
 
     window.addEventListener("scroll", handleScroll, { passive: true })
 
-    return () => {
-      window.removeEventListener("scroll", handleScroll)
-    }
+    return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
   return (
     <header>
-      {/* Normal page header */}
-      <TopBanner />
+      {/* Original header */}
+      <div className="relative z-40">
+        <TopBanner />
 
-      {/* Normal navbar position */}
-      <nav className={`border-b bg-background transition-all duration-300`}>
-        <div className="max-container py-4">
-          <div className="flex items-center justify-center gap-6">
-            {navItems.map((item) => (
+        <nav className="border-b bg-background">
+          <div className="max-container py-3 sm:py-4">
+            <div className="flex items-center justify-between">
               <Link
-                key={item.key}
-                href={item.href}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                href="/"
+                className="text-base font-bold tracking-tight md:hidden"
               >
-                {t(item.key)}
+                Mobtaker
               </Link>
-            ))}
-          </div>
-        </div>
-      </nav>
 
-      {/* Floating navbar when scrolling up */}
-      <nav
-        className={`fixed inset-x-0 top-0 z-50 border-b bg-background/95 backdrop-blur-md transition-transform duration-300 ease-out ${showNavbar ? "translate-y-0" : "-translate-y-full"} `}
+              {/* Desktop navigation */}
+              <div className="hidden w-full items-center justify-center gap-6 md:flex lg:gap-8">
+                {navItems.map((item) => (
+                  <Link
+                    key={item.key}
+                    href={item.href}
+                    className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    {t(item.key)}
+                  </Link>
+                ))}
+              </div>
+
+              <MobileNavbar />
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      {/* Floating header: banner and navbar move together */}
+      <div
+        className={`fixed inset-x-0 top-0 z-50 shadow-sm transition-transform duration-300 ease-out ${
+          showHeader ? "translate-y-0" : "-translate-y-full"
+        }`}
       >
-        <div className="max-container py-4">
-          <div className="flex items-center justify-center gap-6">
-            {navItems.map((item) => (
+        <TopBanner />
+
+        <nav className="border-b bg-background/95 backdrop-blur-md">
+          <div className="max-container py-3 sm:py-4">
+            <div className="flex items-center justify-between">
               <Link
-                key={item.key}
-                href={item.href}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                href="/"
+                className="text-base font-bold tracking-tight md:hidden"
               >
-                {t(item.key)}
+                Mobtaker
               </Link>
-            ))}
+
+              <div className="hidden w-full items-center justify-center gap-6 md:flex lg:gap-8">
+                {navItems.map((item) => (
+                  <Link
+                    key={item.key}
+                    href={item.href}
+                    className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    {t(item.key)}
+                  </Link>
+                ))}
+              </div>
+
+              <MobileNavbar />
+            </div>
           </div>
-        </div>
-      </nav>
+        </nav>
+      </div>
     </header>
   )
 }
