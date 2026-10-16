@@ -23,7 +23,6 @@ const CTASection = () => {
         />
 
         {/* Image overlays */}
-        <div className="absolute inset-0 bg-primary/75" />
         <div className="absolute inset-0 bg-linear-to-b from-primary/20 via-primary/10 to-primary/50" />
 
         {/* Content */}

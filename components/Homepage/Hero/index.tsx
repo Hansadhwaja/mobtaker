@@ -13,18 +13,14 @@ const Hero = async () => {
   return (
     <section className="relative isolate overflow-hidden rounded-2xl bg-primary text-primary-foreground sm:rounded-3xl">
       {/* Background image */}
-      <Image
-        src="/images/hero.png"
-        alt=""
-        fill
-        priority
-        sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1280px) calc(100vw - 4rem), 1280px"
-        className="object-cover object-center"
-      />
-
-      {/* Brand overlay */}
-      <div className="absolute inset-0 bg-primary/75" />
-      <div className="absolute inset-0 bg-linear-to-r from-primary via-primary/90 to-primary/40 rtl:bg-linear-to-l" />
+<Image
+  src="/images/hero.png"
+  alt=""
+  fill
+  priority
+  sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1280px) calc(100vw - 4rem), 1280px"
+  className="object-cover object-center rtl:-scale-x-100"
+/>
 
       {/* Hero content */}
       <div className="relative z-10 flex min-h-[520px] flex-col justify-center px-5 py-14 sm:min-h-[600px] sm:px-10 sm:py-20 lg:min-h-[680px] lg:px-16 lg:py-24">
