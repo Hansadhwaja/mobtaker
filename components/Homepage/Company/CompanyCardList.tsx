@@ -1,33 +1,31 @@
-"use client"
 
-import { useTranslations } from "next-intl"
-
-import CompanyCard from "./CompanyCard"
+import { getTranslations } from "next-intl/server"
 import { companyDetails } from "@/constants/Company"
+import CompanyCard from "./CompanyCard"
 
-const CompanyCardList = () => {
-  const t = useTranslations("homepage.companies")
+const CompanyCardList = async () => {
+  const t = await getTranslations("homepage.companies")
 
   return (
-    <section className="space-y-10 py-16 sm:py-20">
-      <div className="mx-auto max-w-3xl space-y-4 text-center">
-        <p className="text-sm font-semibold tracking-[0.2em] text-primary uppercase">
-          {t("eyebrow")}
-        </p>
+    <section className="py-16 md:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto mb-12 max-w-2xl text-center">
+          <p className="mb-3 text-sm font-semibold tracking-[0.2em] text-primary uppercase">
+            {t("eyebrow")}
+          </p>
 
-        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-          {t("heading")}
-        </h2>
+          <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+            {t("heading")}
+          </h2>
 
-        <p className="mx-auto max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
-          {t("subtitle")}
-        </p>
-      </div>
+          <p className="mt-4 text-muted-foreground">{t("subtitle")}</p>
+        </div>
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {companyDetails.map((company) => (
-          <CompanyCard key={company.id} company={company} />
-        ))}
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {companyDetails.map((company) => (
+            <CompanyCard key={company.id} company={company} />
+          ))}
+        </div>
       </div>
     </section>
   )

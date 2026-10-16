@@ -12,24 +12,16 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { companyDetails } from "@/constants/Company"
-import { cn } from "cn"
 import { Link } from "@/i18n/navigation"
-
-type Company = (typeof companyDetails)[number]
-
+import { Company } from "@/types/Company"
+import { colorClasses } from "@/constants/Company"
 interface CompanyCardProps {
   company: Company
 }
 
-const colorClasses: Record<Company["baseColor"], string> = {
-  red: "bg-red-500/10 text-red-600",
-  blue: "bg-blue-500/10 text-blue-600",
-  amber: "bg-amber-500/10 text-amber-600",
-}
-
 const CompanyCard = ({ company }: CompanyCardProps) => {
-  const t = useTranslations("homepage.companies")
+  const homepageT = useTranslations("homepage.companies")
+  const t = useTranslations("companies")
   const colors = colorClasses[company.baseColor]
 
   return (
@@ -81,7 +73,7 @@ const CompanyCard = ({ company }: CompanyCardProps) => {
           nativeButton={false}
           render={
             <Link href={company.link}>
-              {t("explore")}
+              {homepageT("explore")}
               <ArrowUpRight className="size-4 transition-transform group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5 rtl:rotate-[-90deg]" />
             </Link>
           }

@@ -1,17 +1,13 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { useTranslations } from "next-intl"
-
-import { navItems } from "@/constants/Navbar"
-import { Link } from "@/i18n/navigation"
-import { cn } from "@/lib/utils"
 
 import TopBanner from "./TopBanner"
 import DesktopNavigation from "./DesktopNavigation"
 
+import { cn } from "@/lib/utils"
+
 const TopBar = () => {
-  const t = useTranslations("common.nav")
   const [showHeader, setShowHeader] = useState(false)
 
   useEffect(() => {
@@ -33,7 +29,9 @@ const TopBar = () => {
 
     window.addEventListener("scroll", handleScroll, { passive: true })
 
-    return () => window.removeEventListener("scroll", handleScroll)
+    return () => {
+      window.removeEventListener("scroll", handleScroll)
+    }
   }, [])
 
   return (
@@ -52,22 +50,7 @@ const TopBar = () => {
         )}
       >
         <TopBanner />
-
-        <nav className="hidden border-b border-border bg-background/95 backdrop-blur-md md:block">
-          <div className="max-container py-3 sm:py-4">
-            <div className="flex items-center justify-center gap-6 lg:gap-8">
-              {navItems.map((item) => (
-                <Link
-                  key={item.key}
-                  href={item.href}
-                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
-                >
-                  {t(item.key)}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </nav>
+        <DesktopNavigation />
       </div>
     </header>
   )

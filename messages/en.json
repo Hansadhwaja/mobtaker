@@ -11,9 +11,10 @@
       "partners": "Partners",
       "contact": "Contact",
       "menu": "Menu",
-      "tagline": "Building opportunities. Delivering excellence."
+      "tagline": "Building opportunities. Delivering excellence.",
+      "mobileDescription": "Explore our companies, services, and business opportunities.",
+      "navigationLabel": "Main navigation"
     },
-
     "footer": {
       "business": "Business",
       "shop": "Our Products",
@@ -33,6 +34,26 @@
       "description": "Building lasting partnerships through strategic investments, innovation, and sustainable growth."
     }
   },
+  "companies": {
+    "projectsInnovator": {
+      "name": "Projects Innovator",
+      "shortName": "Projects Innovator",
+      "description": "Delivering innovative construction and infrastructure solutions that shape modern spaces and build a better future.",
+      "imageAlt": "Projects Innovator company logo"
+    },
+    "attractive": {
+      "name": "Attractive",
+      "shortName": "Attractive",
+      "description": "A diversified business group driving excellence across healthcare, construction, trading, and investment.",
+      "imageAlt": "Attractive company logo"
+    },
+    "medicsInnovator": {
+      "name": "Medics Innovator",
+      "shortName": "Medics Innovator",
+      "description": "Advancing healthcare through trusted medical solutions, quality healthcare products, and a commitment to better patient outcomes.",
+      "imageAlt": "Medics Innovator company logo"
+    }
+  },
   "homepage": {
     "hero": {
       "eyebrow": "Building what matters",
@@ -50,7 +71,6 @@
         "readMore": "Read More"
       }
     },
-
     "companyDetails": {
       "imageAlt": "Mobtaker Group company",
       "classification": "Excellent Classification",
@@ -61,27 +81,11 @@
       "sectorsTitle": "Our Sectors",
       "sectors": ["Healthcare", "Construction", "Trading", "Investment"]
     },
-
     "companies": {
       "eyebrow": "Our Companies",
       "heading": "Three Specialized Divisions. One Group",
       "title": "Our Companies",
       "subtitle": "Discover the specialized companies driving innovation and excellence across our group.",
-      "projectsInnovator": {
-        "name": "Projects Innovator",
-        "description": "Delivering innovative construction and infrastructure solutions that shape modern spaces and build a better future.",
-        "imageAlt": "Projects Innovator logo"
-      },
-        "attractive": {
-        "name": "Attractive",
-        "description": "A diversified business group driving excellence across healthcare, construction, trading, and investment.",
-        "imageAlt": "Attractive logo"
-      },
-      "medicsInnovator": {
-        "name": "Medics Innovator",
-        "description": "Advancing healthcare through trusted medical solutions, quality healthcare products, and a commitment to better patient outcomes.",
-        "imageAlt": "Medics Innovator logo"
-      },
       "explore": "Explore"
     },
     "companyVision": {
@@ -107,6 +111,176 @@
       "description": "Looking for medical products, equipment, pharmaceutical solutions, or business services? Our team is ready to help you find what you need.",
       "primaryCta": "Get a Quote",
       "secondaryCta": "Contact Us"
+    }
+  },
+  "founder": {
+    "profile": {
+      "label": "Founder & CEO",
+      "note": "A message from our founder",
+      "name": "Dr. Ahmed Dhahir",
+      "readMore": "Read More"
+    },
+    "eyebrow": "A Message from Our Founder",
+    "title": "Building a Vision for Lasting Impact",
+    "greeting": "Welcome to Mobtaker Group.",
+    "paragraph1": "Our journey is built on a clear vision: to create meaningful opportunities through innovation, trusted relationships, and responsible business practices.",
+    "paragraph2": "We believe sustainable success comes from understanding the needs of our partners, investing in promising opportunities, and delivering value that lasts.",
+    "entitiesHeading": "Our Group of Companies",
+    "entities": {
+      "projectsInnovator": {
+        "description": "Delivering innovative construction and infrastructure solutions that shape modern spaces and build a better future."
+      },
+      "attractive": {
+        "description": "A diversified business group driving excellence across healthcare, construction, trading, and investment."
+      },
+      "medicsInnovator": {
+        "description": "Advancing healthcare through trusted medical solutions, quality healthcare products, and a commitment to better patient outcomes."
+      }
+    },
+    "paragraph3": "Each company within our group contributes specialized expertise while sharing our commitment to quality, collaboration, and continuous improvement.",
+    "paragraph4": "As we continue to grow, our focus remains on building trusted partnerships, exploring new opportunities, and contributing positively to the communities we serve.",
+    "closing": "Thank you for being part of our journey.",
+    "signature": "Dr. Ahmed Dhahir",
+    "imageAlt": "Dr. Ahmed Dhahir, Founder and CEO of Mobtaker Group",
+    "imageEyebrow": "Leadership",
+    "imageTitle": "A Vision Built on Trust",
+    "reachLabel": "Our Commitment",
+    "reachValue": "Long-Term Value",
+    "reachDescription": "Building lasting partnerships through integrity, innovation, and shared success.",
+    "sideNote": "Together, we build opportunities for a better future."
+  },
+  "about": {
+    "heritage": {
+      "eyebrow": "Our Heritage",
+      "title": "Built on Trust. Driven by Ambition.",
+      "description": "Mobtaker Group brings together specialized businesses under a shared commitment to excellence, trusted partnerships, and sustainable growth.",
+      "imageAlt": "Mobtaker Group heritage and business journey",
+      "year": "2017",
+      "established": "Established"
+    },
+    "evolution": {
+      "eyebrow": "Our Journey",
+      "title": "Evolving Through Opportunity",
+      "intro": "Our journey reflects a commitment to adapting, expanding, and creating lasting value across industries.",
+      "cards": {
+        "transformation": {
+          "title": "Building a Strong Foundation",
+          "description": "Establishing trusted relationships and developing a foundation for sustainable business growth."
+        },
+        "expansion": {
+          "title": "Expanding Our Horizons",
+          "description": "Growing across specialized sectors and exploring opportunities through strategic partnerships."
+        }
+      }
+    },
+    "stats": {
+      "eyebrow": "Our Achievements",
+      "title": "Our Impact in Numbers",
+      "items": {
+        "awards": "Years of Excellence",
+        "customers": "Satisfied Customers",
+        "projects": "Projects Delivered"
+      }
+    },
+    "management": {
+      "eyebrow": "Our Leadership",
+      "title": "The People Behind Our Progress",
+      "description": "Meet the leadership and teams working together to deliver quality, innovation, and lasting value across our group.",
+      "teamHeading": "Our Management Team",
+      "founder": {
+        "name": "Dr. Ahmed Dhahir",
+        "role": "Founder & CEO"
+      },
+      "members": {
+        "projectsInnovator": {
+          "member1": {
+            "name": "Management Member 1",
+            "role": "General Manager"
+          },
+          "member2": {
+            "name": "Management Member 2",
+            "role": "Operations Manager"
+          }
+        },
+        "attractive": {
+          "member1": {
+            "name": "Management Member 1",
+            "role": "General Manager"
+          },
+          "member2": {
+            "name": "Management Member 2",
+            "role": "Operations Manager"
+          }
+        },
+        "medicsInnovator": {
+          "member1": {
+            "name": "Management Member 1",
+            "role": "General Manager"
+          },
+          "member2": {
+            "name": "Management Member 2",
+            "role": "Operations Manager"
+          }
+        }
+      }
+    },
+    "coreValues": {
+      "eyebrow": "What We Stand For",
+      "title": "Our Core Values",
+      "description": "The principles that guide our decisions, shape our actions, and define the relationships we build with our clients, partners, and communities.",
+      "items": {
+        "relationships": {
+          "title": "Relationships",
+          "description": "We build lasting relationships through trust, transparency, and a genuine commitment to understanding and supporting our clients."
+        },
+        "service": {
+          "title": "Service",
+          "description": "We strive to deliver responsive, reliable, and high-quality service that addresses our clients' needs and exceeds expectations."
+        },
+        "partnership": {
+          "title": "Partnership & Counsel",
+          "description": "We work alongside our partners, offering thoughtful guidance, shared expertise, and collaborative solutions that create lasting value."
+        },
+        "diversity": {
+          "title": "Diversity",
+          "description": "We value diverse perspectives, experiences, and ideas, recognizing that inclusion strengthens our teams and drives better outcomes."
+        },
+        "opportunity": {
+          "title": "Opportunity",
+          "description": "We identify opportunities for progress and growth, helping businesses and people turn promising ideas into meaningful results."
+        },
+        "authenticity": {
+          "title": "Authenticity",
+          "description": "We act with integrity, remain true to our commitments, and build trust through honest communication and responsible decisions."
+        }
+      }
+    },
+    "historySection": {
+      "eyebrow": "Our Background",
+      "title": "Our History & Ownership",
+      "description": "Discover the foundations of our business, the expertise behind our journey, and the framework that supports our continued growth.",
+      "history": {
+        "title": "Brief History",
+        "description": "Salama was established in 2020, with its headquarters in Baghdad, Iraq. The company specializes in administrative services and investment consultancy across insurance, healthcare, healthcare management, industry, construction, infrastructure, investment, and agriculture. Salama serves as a bridge between businesses and stakeholders, helping facilitate collaboration and achieve efficient, sustainable, and successful outcomes. In its early years, the company established partnerships with several major local and international businesses."
+      },
+      "shareholding": {
+        "title": "Shareholding Structure",
+        "description": "Salama's shareholding structure outlines the ownership framework behind the company and the interests represented in its business. For an accurate overview of shareholders, ownership percentages, and governance arrangements, refer to the company's official corporate documentation."
+      }
+    },
+    "objectives": {
+      "eyebrow": "Our Purpose",
+      "title": "Driving Progress Through Clear Objectives",
+      "description": "We partner with like-minded organizations to promote sustainability and develop practical solutions. By collaborating with communities, government bodies, and businesses, we bring together expertise, resources, and influence to create positive change, strengthen stakeholder relationships, and uphold ethical business practices.",
+      "commitmentTitle": "Committed to Shared Progress",
+      "commitmentDescription": "We believe meaningful results come from responsible management, community engagement, and trusted client partnerships.",
+      "listEyebrow": "Our Priorities",
+      "listTitle": "Our Objectives",
+      "items": {
+        "projectManagement": "Effective Project Management",
+        "communityService": "Contributing to Community Service",
+        "clientPartnership": "Becoming a Trusted Partner for Our Clients"
+      }
     }
   }
 }

@@ -1,6 +1,6 @@
 "use client"
 
-import { Menu } from "lucide-react"
+import { ArrowUpRight, Menu, MessageCircle } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
 
@@ -14,10 +14,12 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { navItems } from "@/constants/Navbar"
-import { Link } from "@/i18n/navigation"
+import { Link, usePathname } from "@/i18n/navigation"
+import { cn } from "@/lib/utils"
 
 const MobileNavbar = () => {
   const t = useTranslations("common.nav")
+  const pathname = usePathname()
   const [open, setOpen] = useState(false)
 
   return (
@@ -38,26 +40,72 @@ const MobileNavbar = () => {
 
         <SheetContent
           side="right"
-          className="border-border bg-background text-foreground"
+          className="flex w-[min(88vw,380px)] flex-col gap-0 border-border bg-background p-0 text-foreground"
         >
-          <SheetHeader>
+          {/* Branded header */}
+          <SheetHeader className="border-b border-border bg-muted/40 px-5 py-6">
             <SheetTitle className="text-start">
               <BrandLogo isColoured />
             </SheetTitle>
+
+            <p className="mt-3 text-start text-sm leading-6 text-muted-foreground">
+              {t("mobileDescription")}
+            </p>
           </SheetHeader>
 
-          <nav aria-label={t("menu")} className="flex flex-col gap-2 px-4 py-6">
-            {navItems.map((item) => (
-              <Link
-                key={item.key}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-              >
-                {t(item.key)}
-              </Link>
-            ))}
-          </nav>
+          {/* Navigation */}
+          <div className="flex-1 px-4 py-6">
+            <p className="mb-3 px-3 text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+              {t("navigationLabel")}
+            </p>
+
+            <nav aria-label={t("menu")} className="flex flex-col gap-1.5">
+              {navItems.map((item, index) => {
+                const isActive =
+                  pathname === item.href ||
+                  (item.href !== "/" && pathname.startsWith(`${item.href}/`))
+
+                return (
+                  <Link
+                    key={item.key}
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={cn(
+                      "group flex min-h-12 items-center justify-between gap-3 rounded-lg border px-4 py-3 text-sm font-medium transition-colors",
+                      isActive
+                        ? "border-primary/15 bg-primary/8 text-primary"
+                        : "border-transparent text-foreground hover:border-border hover:bg-muted/70"
+                    )}
+                  >
+                    <span className="flex min-w-0 items-center gap-3">
+                      <span
+                        className={cn(
+                          "flex size-7 shrink-0 items-center justify-center rounded-md text-xs font-semibold",
+                          isActive
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-muted text-muted-foreground group-hover:bg-background"
+                        )}
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+
+                      <span>{t(item.key)}</span>
+                    </span>
+
+                    <ArrowUpRight
+                      className={cn(
+                        "size-4 shrink-0 transition-transform rtl:-rotate-90",
+                        isActive
+                          ? "text-primary"
+                          : "text-muted-foreground/60 group-hover:text-primary"
+                      )}
+                    />
+                  </Link>
+                )
+              })}
+            </nav>
+          </div>
         </SheetContent>
       </Sheet>
     </div>

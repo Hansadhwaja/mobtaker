@@ -1,8 +1,12 @@
-import React from 'react'
+import FounderContent from "@/components/Founder/FounderContent"
+import FounderHeader from "@/components/Founder/FounderHeader"
 
 const FounderPage = () => {
   return (
-    <div>FounderPage</div>
+    <section className="max-container space-y-5 py-5">
+      <FounderHeader />
+      <FounderContent />
+    </section>
   )
 }
 
