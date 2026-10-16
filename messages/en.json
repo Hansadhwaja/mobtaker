@@ -72,17 +72,17 @@
         "description": "Delivering innovative construction and infrastructure solutions that shape modern spaces and build a better future.",
         "imageAlt": "Projects Innovator logo"
       },
+        "attractive": {
+        "name": "Attractive",
+        "description": "A diversified business group driving excellence across healthcare, construction, trading, and investment.",
+        "imageAlt": "Attractive logo"
+      },
       "medicsInnovator": {
         "name": "Medics Innovator",
         "description": "Advancing healthcare through trusted medical solutions, quality healthcare products, and a commitment to better patient outcomes.",
         "imageAlt": "Medics Innovator logo"
       },
-      "mobtakerGroup": {
-        "name": "Mobtaker Group",
-        "description": "A diversified business group driving excellence across healthcare, construction, trading, and investment.",
-        "imageAlt": "Mobtaker Group logo"
-      },
-      "learnMore": "Learn more"
+      "explore": "Explore"
     },
     "companyVision": {
       "eyebrow": "Our Purpose",

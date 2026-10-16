@@ -1,17 +1,21 @@
 export const companyDetails = [
   {
     id: "projectsInnovator",
-    logo: "/images/innovator-logo.jpg",
+    logo: "/logo/innovator-logo.png",
     baseColor: "red",
+    link: "/innovator",
+  },
+
+  {
+    id: "attractive",
+    logo: "/logo/attractive-logo.jpg",
+    baseColor: "amber",
+    link: "/attractive",
   },
   {
     id: "medicsInnovator",
-    logo: "/images/medics-innovator-logo.jpg",
+    logo: "/logo/medics-logo.png",
     baseColor: "blue",
-  },
-  {
-    id: "mobtakerGroup",
-    logo: "/images/mobtaker-group-logo.jpg",
-    baseColor: "amber",
+    link: "/medics",
   },
 ] as const

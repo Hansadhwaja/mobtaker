@@ -1,26 +1,27 @@
-
 "use client"
 
 import { useTranslations } from "next-intl"
 
 import LanguageSwitcher from "@/components/LanguageSwitcher"
+import BrandLogo from "@/components/common/Logo/BrandLogo"
+
+import MobileNavbar from "./MobileNavbar"
 
 const TopBanner = () => {
   const t = useTranslations("common.nav")
 
   return (
-    <section className="border-b border-white/10 bg-[#35101b] text-white">
+    <section className="border-b border-primary-foreground/10 bg-primary text-primary-foreground">
       <div className="max-container flex min-h-12 items-center justify-between gap-4 py-2">
-        <p className="shrink-0 text-sm font-bold tracking-[0.12em] sm:text-base">
-          MOBTAKER <span className="font-normal text-white/65">GROUP</span>
-        </p>
+        <BrandLogo />
 
-        <p className="hidden text-center text-xs font-medium tracking-wide text-white/65 md:block">
+        <p className="hidden text-center text-xs font-medium tracking-wide text-primary-foreground/65 md:block">
           {t("tagline")}
         </p>
 
-        <div className="shrink-0">
+        <div className="flex shrink-0 items-center gap-2">
           <LanguageSwitcher />
+          <MobileNavbar />
         </div>
       </div>
     </section>

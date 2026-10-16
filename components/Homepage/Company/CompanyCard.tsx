@@ -13,6 +13,8 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { companyDetails } from "@/constants/Company"
+import { cn } from "cn"
+import { Link } from "@/i18n/navigation"
 
 type Company = (typeof companyDetails)[number]
 
@@ -51,15 +53,13 @@ const CompanyCard = ({ company }: CompanyCardProps) => {
       </div>
 
       <CardHeader className="relative z-10 flex w-full flex-col items-center space-y-5 p-6 sm:p-8">
-        <div
-          className={`flex size-20 items-center justify-center rounded-2xl ${colors}`}
-        >
+        <div className="flex size-40 items-center justify-center rounded-md bg-white p-2">
           <Image
             src={company.logo}
             alt={t(`${company.id}.imageAlt`)}
-            width={64}
-            height={64}
-            className="size-14 object-contain"
+            width={144}
+            height={144}
+            className="size-36 object-contain"
           />
         </div>
 
@@ -75,10 +75,17 @@ const CompanyCard = ({ company }: CompanyCardProps) => {
       </CardContent>
 
       <CardFooter className="relative z-10 justify-center px-6 pt-6 pb-6 sm:px-8 sm:pb-8">
-        <Button variant="outline" className="group/button gap-2 font-semibold">
-          {t("learnMore")}
-          <ArrowUpRight className="size-4 transition-transform group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5 rtl:rotate-[-90deg]" />
-        </Button>
+        <Button
+          variant="outline"
+          className="group/button gap-2 font-semibold"
+          nativeButton={false}
+          render={
+            <Link href={company.link}>
+              {t("explore")}
+              <ArrowUpRight className="size-4 transition-transform group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5 rtl:rotate-[-90deg]" />
+            </Link>
+          }
+        />
       </CardFooter>
     </Card>
   )

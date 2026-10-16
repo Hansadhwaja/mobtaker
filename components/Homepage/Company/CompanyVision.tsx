@@ -10,7 +10,7 @@ const CompanyVision = () => {
       <div className="space-y-10 sm:space-y-12">
         {/* Section Introduction */}
         <div className="mx-auto max-w-3xl space-y-4 text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+          <p className="text-sm font-semibold tracking-[0.2em] text-primary uppercase">
             {t("eyebrow")}
           </p>
 
@@ -34,9 +34,7 @@ const CompanyVision = () => {
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-xl font-semibold">
-                {t("vision.title")}
-              </h3>
+              <h3 className="text-xl font-semibold">{t("vision.title")}</h3>
 
               <p className="text-sm leading-7 text-muted-foreground sm:text-base">
                 {t("vision.description")}
@@ -50,9 +48,7 @@ const CompanyVision = () => {
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-xl font-semibold">
-                {t("mission.title")}
-              </h3>
+              <h3 className="text-xl font-semibold">{t("mission.title")}</h3>
 
               <p className="text-sm leading-7 text-muted-foreground sm:text-base">
                 {t("mission.description")}
@@ -65,18 +61,17 @@ const CompanyVision = () => {
         <div className="relative overflow-hidden rounded-2xl border border-border/50 bg-muted shadow-sm sm:rounded-3xl">
           <Image
             src="/images/company-vision.jpg"
-            alt={t("imageAlt")}
-            width={1920}
-            height={1080}
-            sizes="(max-width: 1280px) 100vw, 1280px"
-            className="h-auto w-full object-contain"
-            priority={false}
+            alt="Our company vision"
+            width={800}
+            height={600}
+            loading="eager"
+            className="h-full w-full object-cover"
           />
         </div>
 
         {/* Investment Strategy */}
         <div className="flex flex-col gap-3 border-s-2 border-primary ps-5 sm:ps-7">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+          <p className="text-sm font-semibold tracking-[0.2em] text-primary uppercase">
             {t("planEyebrow")}
           </p>
 

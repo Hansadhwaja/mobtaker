@@ -4,6 +4,7 @@ import { Menu } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
 
+import BrandLogo from "@/components/common/Logo/BrandLogo"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
@@ -23,23 +24,35 @@ const MobileNavbar = () => {
     <div className="md:hidden">
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger
-          render={<Button variant="ghost" size="icon" aria-label={t("menu")} />}
+          render={
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label={t("menu")}
+              className="text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
+            />
+          }
         >
           <Menu className="size-5" />
         </SheetTrigger>
 
-        <SheetContent side="right" className="w-[280px] sm:w-[340px]">
+        <SheetContent
+          side="right"
+          className="border-border bg-background text-foreground"
+        >
           <SheetHeader>
-            <SheetTitle>{t("menu")}</SheetTitle>
+            <SheetTitle className="text-start">
+              <BrandLogo isColoured />
+            </SheetTitle>
           </SheetHeader>
 
-          <nav aria-label={t("menu")} className="flex flex-col gap-5 px-4 py-6">
+          <nav aria-label={t("menu")} className="flex flex-col gap-2 px-4 py-6">
             {navItems.map((item) => (
               <Link
                 key={item.key}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                className="rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
               >
                 {t(item.key)}
               </Link>

@@ -1,12 +1,12 @@
 import Image from "next/image"
 
 const logos = [
-  { name: "Google", src: "/logos/google.svg" },
-  { name: "Microsoft", src: "/logos/microsoft.svg" },
-  { name: "Amazon", src: "/logos/amazon.svg" },
-  { name: "Meta", src: "/logos/meta.svg" },
-  { name: "Netflix", src: "/logos/netflix.svg" },
-  { name: "Spotify", src: "/logos/spotify.svg" },
+  { name: "Company-1", src: "/company-logos/company-logo-1.png" },
+  { name: "Company-2", src: "/company-logos/company-logo-2.png" },
+  { name: "Company-3", src: "/company-logos/company-logo-3.png" },
+  { name: "Company-4", src: "/company-logos/company-logo-4.png" },
+  { name: "Company-5", src: "/company-logos/company-logo-5.png" },
+  { name: "Company-6", src: "/company-logos/company-logo-6.png" },
 ]
 
 const LogoMarquee = () => {
