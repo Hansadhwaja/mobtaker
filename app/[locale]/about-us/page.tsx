@@ -5,7 +5,7 @@ import HistorySection from "@/components/AboutUs/HistorySection"
 import ManagementSection from "@/components/AboutUs/Management/ManagementSection"
 import ObjectivesSection from "@/components/AboutUs/ObjectivesSection"
 import StatsList from "@/components/AboutUs/Stats/StatsList"
-import CTASection from "@/components/Homepage/CTA"
+import CTASection from "@/components/common/CTA"
 
 const AboutUsPage = () => {
   return (

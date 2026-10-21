@@ -1,12 +1,15 @@
-export type CompanyMember = {
+export interface CompanyMember {
   id: string
   image: string
 }
 
-export type Company = {
+export interface Company {
   id: "projectsInnovator" | "attractive" | "medicsInnovator"
   logo: string
-  baseColor: "red" | "amber" | "blue"
+  horizontalLogo: string
+  heroImg: string
+  aboutImg: string
+  baseColor: "red" | "blue"
   link: string
   members: CompanyMember[]
 }

@@ -1,9 +1,9 @@
+import CTASection from "@/components/common/CTA"
+import LogoMarquee from "@/components/common/Logo/LogoMarquee"
 import CompanyDetails from "@/components/Homepage/Company"
 import CompanyCardList from "@/components/Homepage/Company/CompanyCardList"
 import CompanyVision from "@/components/Homepage/Company/CompanyVision"
-import CTASection from "@/components/Homepage/CTA"
 import Hero from "@/components/Homepage/Hero"
-import LogoMarquee from "@/components/Homepage/Hero/LogoMarquee"
 
 export default function Page() {
   return (

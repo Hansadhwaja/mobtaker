@@ -34,26 +34,70 @@
       "description": "Building lasting partnerships through strategic investments, innovation, and sustainable growth."
     }
   },
+
   "companies": {
     "projectsInnovator": {
       "name": "Projects Innovator",
       "shortName": "Projects Innovator",
       "description": "Delivering innovative construction and infrastructure solutions that shape modern spaces and build a better future.",
-      "imageAlt": "Projects Innovator company logo"
+      "imageAlt": "Projects Innovator company logo",
+      "hero": {
+        "title": {
+          "line1": "Building Tomorrow",
+          "line2": "Through Innovation"
+        },
+        "primaryCta": "Explore Our Services",
+        "secondaryCta": "Contact Us"
+      },
+      "about": {
+        "eyebrow": "About Projects Innovator",
+        "title": "More Than a Company, A Platform for Sustainable Growth.",
+        "description": "Projects Innovator is the parent and holding entity of Mobtaker Group, operating across multiple sectors including healthcare, construction, trading, and investment. We create value through strategic partnerships, innovation, and a commitment to excellence.",
+        "imageAlt": "Projects Innovator company overview"
+      }
     },
     "attractive": {
       "name": "Attractive",
       "shortName": "Attractive",
       "description": "A diversified business group driving excellence across healthcare, construction, trading, and investment.",
-      "imageAlt": "Attractive company logo"
+      "imageAlt": "Attractive company logo",
+      "hero": {
+        "title": {
+          "line1": "Excellence Across",
+          "line2": "Every Industry"
+        },
+        "primaryCta": "Explore Our Businesses",
+        "secondaryCta": "Contact Us"
+      },
+      "about": {
+        "eyebrow": "About Attractive",
+        "title": "Building Lasting Value Through Diversified Businesses.",
+        "description": "Attractive is a diversified business group focused on creating sustainable value across multiple industries. Through strategic partnerships, innovation, and operational excellence, we aim to deliver meaningful results and long-term growth.",
+        "imageAlt": "Attractive business group overview"
+      }
     },
     "medicsInnovator": {
       "name": "Medics Innovator",
       "shortName": "Medics Innovator",
       "description": "Advancing healthcare through trusted medical solutions, quality healthcare products, and a commitment to better patient outcomes.",
-      "imageAlt": "Medics Innovator company logo"
+      "imageAlt": "Medics Innovator company logo",
+      "hero": {
+        "title": {
+          "line1": "Advancing Healthcare",
+          "line2": "Improving Lives"
+        },
+        "primaryCta": "Explore Our Solutions",
+        "secondaryCta": "Contact Us"
+      },
+      "about": {
+        "eyebrow": "About Medics Innovator",
+        "title": "Advancing Healthcare Through Innovation and Trust.",
+        "description": "Medics Innovator is committed to advancing healthcare through reliable medical solutions, quality healthcare products, and trusted partnerships. We focus on innovation, quality, and improving healthcare outcomes.",
+        "imageAlt": "Medics Innovator healthcare overview"
+      }
     }
   },
+
   "homepage": {
     "hero": {
       "eyebrow": "Building what matters",
@@ -281,6 +325,54 @@
         "communityService": "Contributing to Community Service",
         "clientPartnership": "Becoming a Trusted Partner for Our Clients"
       }
+    }
+  },
+
+  "services": {
+     "section": {
+      "title": "Our Business Areas",
+      "description": "Explore the sectors and services that form the Projects Innovator group.",
+      "viewAll": "View All Services"
+    },
+    "features": {
+      "items": [
+        {
+          "label": "Comprehensive Medical & Laboratory Solutions",
+          "description": "We provide comprehensive solutions in medical and laboratory equipment and supplies to support healthcare professionals and facilities."
+        },
+        {
+          "label": "Globally Certified Advanced Technologies",
+          "description": "We deliver advanced, globally certified technologies that support modern healthcare services and improve quality of life."
+        },
+        {
+          "label": "International Standards of Quality & Safety",
+          "description": "We focus on providing certified products that meet international standards for quality, reliability, and safety."
+        },
+        {
+          "label": "Strategic Healthcare Partnerships",
+          "description": "Through partnerships with leading global and local manufacturers, we serve hospitals, clinics, laboratories, and research centers."
+        }
+      ]
+    },
+    "list": {
+      "items": [
+        {
+          "title": "Medical & Laboratory Equipment",
+          "description": "Comprehensive medical device solutions and laboratory testing equipment."
+        },
+        {
+          "title": "Laboratory Supplies",
+          "description": "Reliable laboratory supplies and essential equipment for research, testing, and diagnostic facilities."
+        },
+        {
+          "title": "Healthcare Solutions",
+          "description": "Quality healthcare products and solutions designed to support medical professionals and healthcare facilities."
+        },
+        {
+          "title": "Quality & Safety Standards",
+          "description": "Products selected with a focus on quality, reliability, and compliance with applicable safety standards."
+        }
+      ]
     }
   }
 }
