@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { getTranslations } from "next-intl/server"
 
 const logos = [
   { name: "Company-1", src: "/company-logos/company-logo-1.png" },
@@ -9,12 +10,14 @@ const logos = [
   { name: "Company-6", src: "/company-logos/company-logo-6.png" },
 ]
 
-const LogoMarquee = () => {
+const LogoMarquee = async () => {
+  const t = await getTranslations("logoMarquee")
+
   return (
     <section className="border-y border-border/60 py-8 sm:py-10">
       <div className="max-container">
         <p className="mb-7 text-center text-xs font-semibold tracking-[0.2em] text-muted-foreground uppercase sm:mb-9">
-          Trusted brands & industry leaders
+          {t("title")}
         </p>
 
         <div className="relative overflow-hidden">

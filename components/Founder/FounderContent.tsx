@@ -6,22 +6,23 @@ import { cn } from "@/lib/utils"
 
 const FounderContent = async () => {
   const t = await getTranslations("founder")
+  const companyT = await getTranslations("companies")
 
   const entities = [
     {
       number: "01",
-      title: t("entities.projects.title"),
-      description: t("entities.projects.description"),
+      title: companyT("projectsInnovator.name"),
+      description: companyT("projectsInnovator.description"),
     },
     {
       number: "02",
-      title: t("entities.attractive.title"),
-      description: t("entities.attractive.description"),
+      title: companyT("attractive.name"),
+      description: companyT("attractive.description"),
     },
     {
       number: "03",
-      title: t("entities.medics.title"),
-      description: t("entities.medics.description"),
+      title: companyT("medicsInnovator.name"),
+      description: companyT("medicsInnovator.description"),
     },
   ]
 

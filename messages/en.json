@@ -34,6 +34,9 @@
       "description": "Building lasting partnerships through strategic investments, innovation, and sustainable growth."
     }
   },
+   "logoMarquee": {
+    "title": "Trusted brands & industry leaders"
+  },
 
   "companies": {
     "projectsInnovator": {
@@ -194,6 +197,12 @@
     "sideNote": "Together, we build opportunities for a better future."
   },
   "about": {
+    "title": "About Us",
+    "description": "Discover our heritage, explore our journey of evolution, and learn about the vision, values, and leadership that drive our commitment to innovation and excellence.",
+    "breadcrumbs": {
+      "home": "Home",
+      "aboutUs": "About Us"
+    },
     "heritage": {
       "eyebrow": "Our Heritage",
       "title": "Built on Trust. Driven by Ambition.",
@@ -329,7 +338,7 @@
   },
 
   "services": {
-     "section": {
+    "section": {
       "title": "Our Business Areas",
       "description": "Explore the sectors and services that form the Projects Innovator group.",
       "viewAll": "View All Services"
@@ -374,5 +383,106 @@
         }
       ]
     }
+  },
+
+  "projects": {
+    "title": "Our Projects",
+    "description": "Explore our projects, discover innovative ideas, and see how we turn our vision into impactful solutions that create lasting value.",
+    "breadcrumbs": {
+      "home": "Home",
+      "projects": "Our Projects"
+    },
+    "items": {
+      "smartCity": {
+        "title": "Smart City Development",
+        "category": "Urban Innovation",
+        "description": "Developing intelligent urban solutions that improve infrastructure, optimize public services, and create sustainable communities."
+      },
+      "digitalTransformation": {
+        "title": "Digital Transformation",
+        "category": "Technology",
+        "description": "Helping organizations modernize their operations through digital platforms, streamlined workflows, and innovative technologies."
+      },
+      "sustainableEnergy": {
+        "title": "Sustainable Energy Initiative",
+        "category": "Sustainability",
+        "description": "Promoting sustainable energy solutions that support environmental responsibility and long-term resource efficiency."
+      },
+      "communityDevelopment": {
+        "title": "Community Development",
+        "category": "Social Impact",
+        "description": "Supporting community growth through inclusive initiatives, local engagement, and improved access to essential opportunities."
+      },
+      "innovationResearch": {
+        "title": "Innovation Research Hub",
+        "category": "Research & Development",
+        "description": "Encouraging research, collaboration, and the development of practical solutions to emerging industry challenges."
+      },
+      "digitalLearning": {
+        "title": "Digital Learning Platform",
+        "category": "Education",
+        "description": "Expanding access to learning through digital experiences designed to support knowledge sharing and skill development."
+      }
+    },
+    "statuses": {
+      "completed": "Completed",
+      "ongoing": "Ongoing",
+      "planned": "Planned"
+    }
+  },
+
+  "status": {
+    "active": "Active",
+    "trial": "Trial",
+    "suspended": "Suspended",
+    "open": "Open",
+    "inprogress": "In Progress",
+    "resolved": "Resolved",
+    "completed": "Completed",
+    "ongoing": "Ongoing",
+    "planned": "Planned"
+  },
+
+  "partners": {
+    "title": "Our Partners",
+    "description": "Meet the trusted partners who share our vision, strengthen our capabilities, and help us drive innovation and create lasting impact together.",
+    "breadcrumbs": {
+      "home": "Home",
+      "partners": "Our Partners"
+    },
+    "items": {
+      "microsoft": {
+        "name": "Microsoft",
+        "category": "Technology Partner",
+        "description": "Empowering digital transformation through cloud computing, productivity tools, and innovative technology solutions."
+      },
+      "google": {
+        "name": "Google",
+        "category": "Technology Partner",
+        "description": "Driving innovation through advanced digital technologies, cloud infrastructure, and intelligent solutions."
+      },
+      "aws": {
+        "name": "Amazon Web Services",
+        "category": "Cloud Partner",
+        "description": "Supporting scalable and reliable digital experiences through cloud infrastructure and modern technology services."
+      },
+      "ibm": {
+        "name": "IBM",
+        "category": "Strategic Partner",
+        "description": "Combining expertise in AI, data, and enterprise technology to help organizations solve complex challenges."
+      },
+      "adobe": {
+        "name": "Adobe",
+        "category": "Creative Partner",
+        "description": "Enabling creative collaboration and engaging digital experiences through design and digital experience solutions."
+      },
+      "nvidia": {
+        "name": "NVIDIA",
+        "category": "Innovation Partner",
+        "description": "Advancing innovation through accelerated computing, artificial intelligence, and high-performance computing platforms."
+      }
+    },
+    "visitWebsite": "Visit website",
+    "visitWebsiteAria": "Visit {name} website"
   }
 }

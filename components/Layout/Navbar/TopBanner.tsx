@@ -2,10 +2,11 @@
 
 import { useTranslations } from "next-intl"
 
-import LanguageSwitcher from "@/components/LanguageSwitcher"
 import BrandLogo from "@/components/common/Logo/BrandLogo"
 
 import MobileNavbar from "./MobileNavbar"
+import LanguageSwitcher from "@/components/common/Language/LanguageSwitcher"
+import { ModeToggle } from "@/components/common/Theme/ModeToggle"
 
 const TopBanner = () => {
   const t = useTranslations("common.nav")
@@ -20,6 +21,7 @@ const TopBanner = () => {
         </p>
 
         <div className="flex shrink-0 items-center gap-2">
+          <ModeToggle />
           <LanguageSwitcher />
           <MobileNavbar />
         </div>
