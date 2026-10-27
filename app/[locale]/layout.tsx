@@ -17,16 +17,7 @@ import { cn } from "@/lib/utils"
 import TopBar from "@/components/Layout/Navbar/TopBar"
 import Footer from "@/components/Layout/Footer"
 import { routing } from "@/i18n/routing"
-
-// const instrumentSansHeading = Instrument_Sans({
-//   subsets: ["latin"],
-//   variable: "--font-heading",
-// })
-
-// const ibmPlexSans = IBM_Plex_Sans({
-//   subsets: ["latin"],
-//   variable: "--font-sans",
-// })
+import { Toaster } from "@/components/ui/toast"
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
@@ -79,9 +70,12 @@ export default async function LocaleLayout({
       <body>
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
-            <TopBar />
-            {children}
-            <Footer />
+            <main>
+              <TopBar />
+              {children}
+              <Footer />
+            </main>
+            <Toaster />
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

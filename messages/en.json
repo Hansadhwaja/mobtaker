@@ -34,7 +34,7 @@
       "description": "Building lasting partnerships through strategic investments, innovation, and sustainable growth."
     }
   },
-   "logoMarquee": {
+  "logoMarquee": {
     "title": "Trusted brands & industry leaders"
   },
 
@@ -160,6 +160,7 @@
       "secondaryCta": "Contact Us"
     }
   },
+
   "founder": {
     "profile": {
       "label": "Founder & CEO",
@@ -196,6 +197,7 @@
     "reachDescription": "Building lasting partnerships through integrity, innovation, and shared success.",
     "sideNote": "Together, we build opportunities for a better future."
   },
+
   "about": {
     "title": "About Us",
     "description": "Discover our heritage, explore our journey of evolution, and learn about the vision, values, and leadership that drive our commitment to innovation and excellence.",
@@ -337,7 +339,60 @@
     }
   },
 
+  "companyProfile": {
+    "title": "Company Profile",
+    "description": "Learn more about Mobtaker Group, our vision, and our commitment to innovation and sustainable growth.",
+    "breadcrumbs": {
+      "home": "Home",
+      "companyProfile": "Company Profile"
+    },
+    "intro": {
+      "eyebrow": "Who We Are",
+      "title": "Building Opportunities Through Innovation and Collaboration",
+      "paragraph1": "Mobtaker Group is a diversified business organization focused on identifying opportunities, developing strategic relationships, and supporting initiatives that contribute to economic and business development.",
+      "paragraph2": "We aim to connect ideas, expertise, and resources to help businesses explore new possibilities. Through collaboration and a forward-looking approach, we strive to build lasting relationships with clients, partners, and stakeholders."
+    },
+    "overview": {
+      "title": "Our Overview",
+      "description": "We bring together business insight, collaboration, and practical solutions to explore opportunities across relevant sectors."
+    },
+    "vision": {
+      "title": "Our Vision",
+      "description": "To become a trusted business group recognized for innovation, responsible growth, and meaningful contributions to the markets we serve."
+    },
+    "mission": {
+      "title": "Our Mission",
+      "description": "To develop valuable business opportunities, build strategic partnerships, and deliver practical solutions guided by integrity and long-term thinking."
+    },
+    "values": {
+      "title": "Our Core Values",
+      "description": "Our work is guided by collaboration, integrity, and a commitment to continuous improvement.",
+      "eyebrow": "What Guides Us",
+      "sectionTitle": "The Principles Behind Our Work",
+      "sectionDescription": "We believe sustainable business relationships are built through trust, responsibility, and a shared commitment to progress.",
+      "items": [
+        "Integrity",
+        "Innovation",
+        "Collaboration",
+        "Transparency",
+        "Responsibility",
+        "Continuous Improvement"
+      ]
+    },
+    "download": {
+      "title": "Download Our Company Profile",
+      "description": "Explore our company overview, vision, mission, and business approach in our company profile document.",
+      "button": "Download Company Profile (PDF)"
+    }
+  },
+
   "services": {
+    "title": "Our Services",
+    "description": "Discover our medical equipment, laboratory supplies, and healthcare solutions designed to support healthcare professionals and facilities.",
+    "breadcrumbs": {
+      "home": "Home",
+      "services": "Services"
+    },
     "section": {
       "title": "Our Business Areas",
       "description": "Explore the sectors and services that form the Projects Innovator group.",
@@ -366,20 +421,172 @@
     "list": {
       "items": [
         {
+          "slug": "medical-laboratory-equipment",
           "title": "Medical & Laboratory Equipment",
-          "description": "Comprehensive medical device solutions and laboratory testing equipment."
+          "description": "Comprehensive medical device solutions and laboratory testing equipment.",
+          "details": {
+            "eyebrow": "Medical Equipment Solutions",
+            "heading": "Advanced Equipment for Better Healthcare Outcomes",
+            "intro": "We provide a range of medical and laboratory equipment designed to support healthcare professionals, diagnostic centers, hospitals, and research facilities.",
+            "overview": [
+              "Our portfolio includes diagnostic instruments, laboratory analyzers, medical devices, and essential equipment for clinical and research environments. These solutions help healthcare facilities support accurate testing and efficient daily operations.",
+              "We focus on equipment reliability, practical functionality, and suitability for different healthcare environments. Our goal is to help organizations identify solutions that align with their operational requirements."
+            ],
+            "featuresTitle": "Key Features",
+            "features": [
+              {
+                "title": "Diagnostic Precision",
+                "description": "Equipment designed to support consistent testing and reliable diagnostic workflows."
+              },
+              {
+                "title": "Modern Technology",
+                "description": "Solutions incorporating modern technologies for clinical and laboratory applications."
+              },
+              {
+                "title": "Reliable Performance",
+                "description": "Equipment selected with attention to durability, functionality, and operational needs."
+              },
+              {
+                "title": "Technical Assistance",
+                "description": "Support with product information, equipment selection, and coordination requirements."
+              }
+            ],
+            "benefitsTitle": "Why Choose Our Solutions",
+            "benefits": [
+              "Support for clinical and laboratory operations",
+              "Equipment options for different facility requirements",
+              "Focus on quality and reliable performance",
+              "Solutions tailored to operational needs"
+            ],
+            "ctaTitle": "Find the Right Equipment for Your Facility",
+            "ctaDescription": "Contact our team to discuss your medical and laboratory equipment requirements and explore suitable solutions."
+          }
         },
         {
+          "slug": "laboratory-supplies",
           "title": "Laboratory Supplies",
-          "description": "Reliable laboratory supplies and essential equipment for research, testing, and diagnostic facilities."
+          "description": "Reliable laboratory supplies and essential equipment for research, testing, and diagnostic facilities.",
+          "details": {
+            "eyebrow": "Laboratory Essentials",
+            "heading": "Essential Supplies for Consistent Laboratory Work",
+            "intro": "We offer laboratory supplies and consumables intended to support testing, research, diagnostic procedures, and routine laboratory operations.",
+            "overview": [
+              "Laboratories depend on appropriate supplies to maintain efficient workflows and carry out routine procedures. Our offering covers essential laboratory materials and consumables used across research, testing, and diagnostic environments.",
+              "We help organizations identify supplies according to their applications, usage requirements, and facility needs, supporting better inventory planning and day-to-day laboratory operations."
+            ],
+            "featuresTitle": "Our Supply Solutions",
+            "features": [
+              {
+                "title": "Laboratory Consumables",
+                "description": "Everyday laboratory supplies used in routine testing, sample handling, and research activities."
+              },
+              {
+                "title": "Testing Essentials",
+                "description": "Supplies intended to support laboratory testing and diagnostic workflows."
+              },
+              {
+                "title": "Research Materials",
+                "description": "Essential materials for research activities and laboratory procedures."
+              },
+              {
+                "title": "Supply Coordination",
+                "description": "Assistance in identifying appropriate supplies based on laboratory requirements."
+              }
+            ],
+            "benefitsTitle": "Benefits for Your Laboratory",
+            "benefits": [
+              "Support for routine laboratory procedures",
+              "Options for research and diagnostic environments",
+              "Simplified identification of essential supplies",
+              "Better alignment with facility requirements"
+            ],
+            "ctaTitle": "Source Your Laboratory Essentials",
+            "ctaDescription": "Tell us about your laboratory supply requirements so our team can help you explore suitable options."
+          }
         },
         {
+          "slug": "healthcare-solutions",
           "title": "Healthcare Solutions",
-          "description": "Quality healthcare products and solutions designed to support medical professionals and healthcare facilities."
+          "description": "Quality healthcare products and solutions designed to support medical professionals and healthcare facilities.",
+          "details": {
+            "eyebrow": "Healthcare Support",
+            "heading": "Practical Solutions for Healthcare Facilities",
+            "intro": "We support healthcare organizations in exploring products and solutions that address their clinical, operational, and facility requirements.",
+            "overview": [
+              "Healthcare providers need suitable products and dependable supply options to support their everyday responsibilities. We help connect facilities with healthcare-related products and solutions relevant to their operational needs.",
+              "From identifying appropriate product categories to discussing facility requirements, our approach emphasizes practical solutions, clear communication, and collaboration with relevant suppliers and partners."
+            ],
+            "featuresTitle": "Our Healthcare Solutions",
+            "features": [
+              {
+                "title": "Facility Requirements",
+                "description": "Solutions selected with consideration for the needs of hospitals, clinics, and other healthcare facilities."
+              },
+              {
+                "title": "Product Selection",
+                "description": "Guidance in exploring product options suited to specific operational requirements."
+              },
+              {
+                "title": "Healthcare Collaboration",
+                "description": "Coordination with relevant suppliers and partners to explore suitable solutions."
+              },
+              {
+                "title": "Operational Support",
+                "description": "A practical approach to understanding product needs and facility priorities."
+              }
+            ],
+            "benefitsTitle": "Supporting Better Operations",
+            "benefits": [
+              "Solutions aligned with facility requirements",
+              "Support for product evaluation and selection",
+              "Focus on practical healthcare needs",
+              "Collaborative approach to sourcing solutions"
+            ],
+            "ctaTitle": "Discuss Your Healthcare Requirements",
+            "ctaDescription": "Connect with our team to discuss your facility's needs and explore relevant healthcare products and solutions."
+          }
         },
         {
+          "slug": "quality-safety-standards",
           "title": "Quality & Safety Standards",
-          "description": "Products selected with a focus on quality, reliability, and compliance with applicable safety standards."
+          "description": "Products selected with a focus on quality, reliability, and compliance with applicable safety standards.",
+          "details": {
+            "eyebrow": "Quality Commitment",
+            "heading": "A Quality-Focused Approach to Healthcare Products",
+            "intro": "We recognize the importance of product quality, reliability, and applicable safety requirements when sourcing products for healthcare and laboratory environments.",
+            "overview": [
+              "Healthcare and laboratory products must be evaluated according to their intended applications and relevant regulatory requirements. We emphasize reviewing available product information and applicable documentation as part of the sourcing process.",
+              "Requirements vary by product category and destination market. We aim to work with relevant suppliers and partners to help customers assess product suitability and identify the documentation required for their needs."
+            ],
+            "featuresTitle": "Our Quality Priorities",
+            "features": [
+              {
+                "title": "Product Documentation",
+                "description": "Review of available product specifications, instructions, and supporting documentation."
+              },
+              {
+                "title": "Applicable Standards",
+                "description": "Consideration of relevant quality and safety requirements for the intended application."
+              },
+              {
+                "title": "Supplier Evaluation",
+                "description": "Attention to supplier information and product details during the sourcing process."
+              },
+              {
+                "title": "Product Suitability",
+                "description": "Focus on matching product specifications to the intended use and facility requirements."
+              }
+            ],
+            "benefitsTitle": "Our Quality Priorities in Practice",
+            "benefits": [
+              "Attention to product specifications and documentation",
+              "Consideration of applicable safety requirements",
+              "Focus on product suitability and reliability",
+              "Clear communication about available product information"
+            ],
+            "ctaTitle": "Learn More About Our Quality Approach",
+            "ctaDescription": "Contact our team to discuss product specifications, available documentation, and relevant quality requirements."
+          }
         }
       ]
     }
@@ -484,5 +691,168 @@
     },
     "visitWebsite": "Visit website",
     "visitWebsiteAria": "Visit {name} website"
+  },
+
+  "contact": {
+    "title": "Contact Us",
+    "description": "Get in touch with our team to discuss your ideas, explore collaboration opportunities, or learn more about our solutions.",
+    "breadcrumbs": {
+      "home": "Home",
+      "contact": "Contact Us"
+    },
+    "form": {
+      "title": "Send an Enquiry",
+      "description": "Have a question or need more information about our services? Fill out the form below, and our team will get back to you.",
+      "success": "Your enquiry has been submitted successfully.",
+      "error": "Failed to submit your enquiry.",
+      "formButton": "Send Message",
+      "fields": {
+        "name": {
+          "label": "Full Name",
+          "placeholder": "Enter your full name"
+        },
+        "email": {
+          "label": "Email Address",
+          "placeholder": "Enter your email address"
+        },
+        "subject": {
+          "label": "Subject",
+          "placeholder": "What is this regarding?"
+        },
+        "message": {
+          "label": "Message",
+          "placeholder": "Tell us how we can help you..."
+        }
+      }
+    },
+    "details": {
+      "eyebrow": "Get in Touch",
+      "title": "Corporate Office",
+      "description": "Visit our headquarters or contact our team for enquiries and collaboration opportunities.",
+      "address": {
+        "title": "Office Address",
+        "line1": "Mobtaker Group Headquarters,",
+        "line2": "Al-Mansour District,",
+        "line3": "Baghdad, Iraq"
+      },
+      "email": {
+        "title": "Email Address"
+      },
+      "phone": {
+        "title": "Phone Number"
+      },
+      "mapTitle": "Mobtaker Group Corporate Office Location"
+    }
+  },
+
+  "investment": {
+    "title": "Investment Opportunities",
+    "description": "Explore investment opportunities with Mobtaker Group and discover how we create value through innovation, strategic partnerships, and sustainable growth.",
+    "breadcrumbs": {
+      "home": "Home",
+      "investment": "Investment"
+    },
+    "details": {
+      "eyebrow": "Institutional Mission",
+      "title": "Best Investment Solutions for Sustainable National Growth",
+      "paragraph1": "Mobtaker Group focuses on strategic investment opportunities across commercial real estate, high-throughput industrial facilities, and technology-driven agricultural projects in Iraq's key economic hubs.",
+      "paragraph2": "We connect foreign institutional investors with viable, investment-ready domestic opportunities. These carefully selected initiatives help rebuild national infrastructure while creating long-term value for corporate ventures, family offices, and local enterprises.",
+      "paragraph3": "Through strategic partners, including Salama Financial Group and leading banking institutions, we aim to facilitate financing solutions, liquidity support, and investment structures designed to manage risk and support sustainable returns.",
+      "imageAlt": "Strategic investment and sustainable economic development",
+      "highlight": {
+        "title": "Investing in Growth",
+        "description": "Building sustainable opportunities"
+      }
+    },
+    "features": {
+      "eyebrow": "Macroeconomic Drivers",
+      "title": "Why Invest in Iraq Now?",
+      "description": "Discover the key sectors and economic opportunities shaping Iraq's investment landscape.",
+      "items": {
+        "economicGrowth": {
+          "title": "Economic Growth",
+          "description": "Growing demand across key industries creates opportunities for businesses and long-term investors."
+        },
+        "infrastructure": {
+          "title": "Infrastructure Development",
+          "description": "Reconstruction and modernization initiatives create demand for infrastructure, construction, and essential services."
+        },
+        "naturalResources": {
+          "title": "Natural Resources",
+          "description": "Iraq's significant natural resource base supports opportunities across energy and related industries."
+        },
+        "agriculture": {
+          "title": "Agricultural Potential",
+          "description": "Technology-driven farming, food production, and supply chain improvements offer opportunities for sustainable development."
+        }
+      }
+    },
+    "areas": {
+      "eyebrow": "Our Focus Sectors",
+      "title": "Explore Our Investment Areas",
+      "description": "We focus on strategic sectors with the potential to support economic development, create business opportunities, and generate long-term value in Iraq.",
+      "items": {
+        "industry": {
+          "title": "Industry",
+          "description": "Explore opportunities in industrial development, manufacturing, and production facilities that support economic growth."
+        },
+        "realEstate": {
+          "title": "Commercial Real Estate",
+          "description": "Discover opportunities in commercial properties and real estate developments in key economic locations."
+        },
+        "agriculture": {
+          "title": "Agriculture & Food Production",
+          "description": "Support modern farming, food production, and agricultural technologies that strengthen local supply chains."
+        },
+        "energy": {
+          "title": "Energy",
+          "description": "Explore investment opportunities across energy infrastructure and related industrial services."
+        },
+        "technology": {
+          "title": "Technology & Innovation",
+          "description": "Encourage technology-enabled solutions that improve business operations and support digital development."
+        },
+        "infrastructure": {
+          "title": "Infrastructure",
+          "description": "Identify opportunities in construction, essential services, and infrastructure development."
+        }
+      }
+    }
+  },
+
+  "factors": {
+    "eyebrow": "The Investment Environment",
+    "title": "Factors Encouraging Investment",
+    "description": "Several economic and strategic factors can create opportunities for investors exploring the Iraqi market.",
+    "items": {
+      "stability": {
+        "title": "Improving Business Environment",
+        "description": "Ongoing development and institutional initiatives can help create a more supportive environment for business and investment."
+      },
+      "strategicLocation": {
+        "title": "Strategic Location",
+        "description": "Iraq's location connects regional markets and offers potential opportunities for trade, logistics, and commercial development."
+      },
+      "naturalResources": {
+        "title": "Natural Resources",
+        "description": "The country's natural resource base supports opportunities in energy and industries connected to resource development."
+      },
+      "marketPotential": {
+        "title": "Market Potential",
+        "description": "Demand for housing, infrastructure, consumer goods, and essential services can create opportunities across multiple sectors."
+      },
+      "governmentInitiatives": {
+        "title": "Development Initiatives",
+        "description": "Reconstruction and economic development programs may create demand for private-sector expertise, capital, and services."
+      },
+      "partnerships": {
+        "title": "Strategic Partnerships",
+        "description": "Collaboration between local businesses, international investors, and financial institutions can help develop investment opportunities."
+      }
+    },
+    "commitment": {
+      "title": "Building a Foundation for Investment",
+      "description": "Mobtaker Group works to help investors explore opportunities in Iraq by connecting them with relevant local projects, facilitating strategic partnerships, and addressing potential challenges throughout the investment process. Our goal is to support informed investment decisions and contribute to sustainable economic development."
+    }
   }
 }

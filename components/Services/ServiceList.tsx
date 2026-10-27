@@ -27,6 +27,7 @@ const ServiceList = ({ services }: Props) => {
             <ServiceCard
               key={service.title}
               icon={Icon}
+              slug={service.slug}
               title={service.title}
               description={service.description}
             />

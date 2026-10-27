@@ -1,3 +1,5 @@
+// constants/Navbar.ts
+
 export const navItems = [
   { key: "home", href: "/" },
   { key: "aboutUs", href: "/about-us" },

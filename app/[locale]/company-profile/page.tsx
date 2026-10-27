@@ -1,20 +1,23 @@
-import React from "react"
 import PageHeader from "@/components/common/Header/PageHeader"
+import CompanyProfileDetails from "@/components/CompanyProfile/CompanyProfileDetails"
+import { getTranslations } from "next-intl/server"
 
-const CompanyProfilePage = () => {
+const CompanyProfilePage = async () => {
+  const t = await getTranslations("companyProfile")
+
   return (
     <section className="max-container space-y-5 py-5">
       <PageHeader
-        title="Company Profile"
-        description="Learn more about our company, our vision, and our commitment to innovation."
+        title={t("title")}
+        description={t("description")}
         breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Company Profile" },
+          { label: t("breadcrumbs.home"), href: "/" },
+          { label: t("breadcrumbs.companyProfile") },
         ]}
         align="left"
       />
 
-      {/* Company profile content goes here */}
+      <CompanyProfileDetails />
     </section>
   )
 }
