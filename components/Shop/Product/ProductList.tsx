@@ -4,7 +4,7 @@ import { Company } from "@/types/Company"
 
 interface ProductListProps {
   products: Product[]
-  baseColor: Company["baseColor"]
+  baseColor?: Company["baseColor"]
 }
 
 const ProductList = ({ products, baseColor }: ProductListProps) => {

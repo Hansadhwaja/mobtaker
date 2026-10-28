@@ -7,11 +7,11 @@ import type { Product } from "@/types/Product"
 import RequestQuoteModal from "../Modal/RequestQuoteModal"
 import { Company } from "@/types/Company"
 import { cn } from "cn"
-import { primaryButtonClasses, primaryTextClasses } from "@/constants/Company"
+import { primaryButtonClasses } from "@/constants/Company"
 
 interface ProductCardProps {
   product: Product
-  baseColor: Company["baseColor"]
+  baseColor?: Company["baseColor"]
 }
 
 const ProductCard = ({ product, baseColor }: ProductCardProps) => {
@@ -62,7 +62,7 @@ const ProductCard = ({ product, baseColor }: ProductCardProps) => {
               <Button
                 className={cn(
                   "w-full rounded-full px-6",
-                  primaryButtonClasses[baseColor]
+                  primaryButtonClasses[baseColor ?? "red"]
                 )}
               >
                 {t("actions.requestQuote")}
