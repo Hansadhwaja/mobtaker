@@ -2,6 +2,7 @@ import CTASection from "@/components/common/CTA"
 import LogoMarquee from "@/components/common/Logo/LogoMarquee"
 import CompanyAboutSection from "@/components/Companies/CompanyAboutSection"
 import CompanyHeroSection from "@/components/Companies/CompanyHero"
+import ProductSection from "@/components/Shop/Product/ProductSection"
 import { companyDetails } from "@/constants/Company"
 import { getTranslations } from "next-intl/server"
 
@@ -30,15 +31,16 @@ const AttractiveCompanyPage = async () => {
         secondaryHref="/contact"
       />
       <LogoMarquee />
-       <CompanyAboutSection
-       baseColor={company.baseColor}
+      <CompanyAboutSection
+        baseColor={company.baseColor}
         eyebrow={t("about.eyebrow")}
         title={t("about.title")}
         description={t("about.description")}
         imageSrc={company.aboutImg}
         imageAlt={t("about.imageAlt")}
       />
-            <CTASection />
+      <ProductSection baseColor={company.baseColor} />
+      <CTASection baseColor="blue" />
     </section>
   )
 }

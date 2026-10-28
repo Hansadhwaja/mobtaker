@@ -6,8 +6,14 @@ import { useTranslations } from "next-intl"
 
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
+import { Company } from "@/types/Company"
+import { primaryTextClasses } from "@/constants/Company"
 
-const CTASection = () => {
+interface Props {
+  baseColor?: Company["baseColor"]
+}
+
+const CTASection = ({ baseColor }: Props) => {
   const t = useTranslations("homepage.cta")
 
   return (
@@ -15,7 +21,7 @@ const CTASection = () => {
       <div className="relative isolate overflow-hidden rounded-2xl bg-primary sm:rounded-3xl">
         {/* Background image */}
         <Image
-          src="/images/cta.png"
+          src={baseColor == "blue" ? "/images/cta-blue.png" : "/images/cta.png"}
           alt=""
           fill
           sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1280px) calc(100vw - 4rem), 1280px"
@@ -23,7 +29,13 @@ const CTASection = () => {
         />
 
         {/* Image overlays */}
-        <div className="absolute inset-0 bg-linear-to-b from-primary/20 via-primary/10 to-primary/50" />
+        <div
+          className={`absolute inset-0 ${
+            baseColor === "blue"
+              ? "bg-linear-to-b from-blue-950/30 via-blue-900/20 to-blue-950/70"
+              : "bg-linear-to-b from-primary/20 via-primary/10 to-primary/50"
+          }`}
+        />
 
         {/* Content */}
         <div className="relative z-10 mx-auto flex min-h-[360px] max-w-4xl flex-col items-center justify-center px-5 py-14 text-center sm:min-h-[420px] sm:px-10 sm:py-20 lg:min-h-[460px] lg:px-16 lg:py-24">
@@ -46,10 +58,10 @@ const CTASection = () => {
               nativeButton={false}
               render={<Link href="/services" />}
               size="lg"
-              className="h-12 w-full gap-2 rounded-full bg-primary-foreground px-6 font-semibold text-primary shadow-lg shadow-black/10 transition-colors hover:bg-primary-foreground/90"
+              className={`h-12 w-full gap-2 rounded-full bg-primary-foreground px-6 font-semibold shadow-lg shadow-black/10 transition-colors hover:bg-primary-foreground/90 ${primaryTextClasses[baseColor ?? "red"]}`}
             >
               {t("primaryCta")}
-              <ArrowUpRight className="size-4 rtl:rotate-[-90deg]" />
+              <ArrowUpRight className="size-4 rtl:-rotate-90" />
             </Button>
 
             <Button

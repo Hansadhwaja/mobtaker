@@ -38,6 +38,13 @@
     "title": "Trusted brands & industry leaders"
   },
 
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "changeTheme": "Change theme"
+  },
+
   "companies": {
     "projectsInnovator": {
       "name": "Projects Innovator",
@@ -853,6 +860,70 @@
     "commitment": {
       "title": "Building a Foundation for Investment",
       "description": "Mobtaker Group works to help investors explore opportunities in Iraq by connecting them with relevant local projects, facilitating strategic partnerships, and addressing potential challenges throughout the investment process. Our goal is to support informed investment decisions and contribute to sustainable economic development."
+    }
+  },
+
+  "shop": {
+    "title": "Our Products",
+    "description": "Explore our range of medical equipment and healthcare solutions. Contact our team to request a quote tailored to your requirements.",
+    "breadcrumbs": {
+      "home": "Home",
+      "shop": "Shop"
+    },
+    "section": {
+      "title": "Our Products",
+      "description": "Explore our range of high-quality medical equipment and solutions designed to meet your needs.",
+      "viewAll": "View All Products"
+    },
+    "products": {
+      "patientMonitor": {
+        "name": "Patient Monitor",
+        "description": "A medical monitoring device designed to track vital signs and support patient observation in clinical environments.",
+        "brand": "MedTech"
+      },
+      "ultrasoundSystem": {
+        "name": "Digital Ultrasound System",
+        "description": "An ultrasound imaging system designed to support diagnostic examinations in hospitals and healthcare facilities.",
+        "brand": "SonoCare"
+      },
+      "infusionPump": {
+        "name": "Infusion Pump",
+        "description": "A medical device designed for the controlled delivery of fluids and medications in clinical settings.",
+        "brand": "CareFlow"
+      },
+      "ecgMachine": {
+        "name": "Portable ECG Machine",
+        "description": "A compact electrocardiography device designed to record cardiac electrical activity for clinical assessment.",
+        "brand": "CardioMed"
+      }
+    },
+    "certificates": {
+      "ce": "CE Certified",
+      "fda": "FDA Registered",
+      "iso": "ISO Certified"
+    },
+    "actions": {
+      "requestQuote": "Request a Quote",
+      "viewDetails": "View Details"
+    },
+    "quote": {
+      "title": "Request a Quote",
+      "description": "Tell us about your requirements, and our team will get in touch with you.",
+      "name": "Full Name",
+      "namePlaceholder": "Enter your full name",
+      "company": "Company Name",
+      "companyPlaceholder": "Enter your company name",
+      "email": "Business Email",
+      "emailPlaceholder": "Enter your business email",
+      "phone": "Phone Number",
+      "phonePlaceholder": "Enter your phone number",
+      "quantity": "Required Quantity",
+      "quantityPlaceholder": "Enter the required quantity",
+      "message": "Additional Requirements",
+      "messagePlaceholder": "Tell us more about your requirements",
+      "submit": "Submit Quote Request",
+      "success": "Your quote request has been submitted successfully.",
+      "error": "Something went wrong. Please try again."
     }
   }
 }
