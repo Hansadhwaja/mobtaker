@@ -34,6 +34,26 @@
       "description": "Building lasting partnerships through strategic investments, innovation, and sustainable growth."
     }
   },
+
+  "errorPage": {
+    "errorCode": "Error 500",
+    "title": "Something went wrong",
+    "description": "We encountered an unexpected error while loading this page. Please try again.",
+    "retry": "Try Again"
+  },
+
+  "loadingPage": {
+    "title": "Loading...",
+    "description": "Please wait while we prepare your page."
+  },
+
+  "notFoundPage": {
+    "errorCode": "Error 404",
+    "title": "Page not found",
+    "description": "Sorry, we couldn't find the page you're looking for. It may have been moved, deleted, or the URL may be incorrect.",
+    "backHome": "Back to Home"
+  },
+
   "logoMarquee": {
     "title": "Trusted brands & industry leaders"
   },

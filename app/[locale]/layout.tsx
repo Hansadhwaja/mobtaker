@@ -1,9 +1,6 @@
 import {
-  DM_Sans,
   Geist_Mono,
-  IBM_Plex_Sans,
   Inter,
-  Manrope,
   Space_Grotesk,
 } from "next/font/google"
 import { notFound } from "next/navigation"
