@@ -1,22 +1,30 @@
 "use client"
 
 import { useTranslations } from "next-intl"
+import { usePathname } from "@/i18n/navigation"
 
 import BrandLogo from "@/components/common/Logo/BrandLogo"
-
-import MobileNavbar from "./MobileNavbar"
 import LanguageSwitcher from "@/components/common/Language/LanguageSwitcher"
 import { ModeToggle } from "@/components/common/Theme/ModeToggle"
 
+import MobileNavbar from "./MobileNavbar"
+import { navbarClasses } from "@/constants/Company"
+import { cn } from "cn"
+
 const TopBanner = () => {
   const t = useTranslations("common.nav")
+  const pathname = usePathname()
+
+  const isAttractive = pathname.startsWith("/attractive")
+
+  const navbarClass = isAttractive ? navbarClasses.blue : navbarClasses.red
 
   return (
-    <section className="border-b border-primary-foreground/10 bg-primary text-primary-foreground">
+    <section className={cn("border-b border-white/10", navbarClass)}>
       <div className="max-container flex min-h-12 items-center justify-between gap-4 py-2">
         <BrandLogo />
 
-        <p className="hidden text-center text-xs font-medium tracking-wide text-primary-foreground/65 md:block">
+        <p className="hidden text-center text-xs font-medium tracking-wide text-white/65 md:block">
           {t("tagline")}
         </p>
 

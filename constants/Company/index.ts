@@ -25,7 +25,7 @@ export const companyDetails: Company[] = [
     logo: "/images/attractive/attractive-logo.jpg",
     horizontalLogo: "/images/attractive/attractive-hor-logo.png",
     heroImg: "/images/attractive/attractive-hero.png",
-        aboutImg: "/images/company-image.jpg",
+    aboutImg: "/images/company-image.jpg",
     baseColor: "blue",
     link: "/attractive",
     members: [
@@ -44,7 +44,7 @@ export const companyDetails: Company[] = [
     logo: "/images/medics/medics-logo.png",
     horizontalLogo: "/images/medics/medics-hor-logo.png",
     heroImg: "/images/medics/medics-hero.png",
-        aboutImg: "/images/company-image.jpg",
+    aboutImg: "/images/company-image.jpg",
     baseColor: "red",
     link: "/medics",
     members: [
@@ -73,4 +73,9 @@ export const primaryTextClasses: Record<Company["baseColor"], string> = {
 export const primaryButtonClasses: Record<Company["baseColor"], string> = {
   red: "bg-primary text-white hover:bg-primary",
   blue: "bg-blue-800 text-white hover:bg-blue-900",
+}
+
+export const navbarClasses: Record<Company["baseColor"], string> = {
+  red: "bg-primary text-primary-foreground",
+  blue: "bg-blue-800 text-white",
 }
