@@ -1,7 +1,6 @@
-
 "use client"
 
-import { Check, Globe } from "lucide-react"
+import { Check, ChevronDown, Globe } from "lucide-react"
 import { useLocale } from "next-intl"
 
 import {
@@ -23,9 +22,8 @@ const LanguageSwitcher = () => {
   const router = useRouter()
   const pathname = usePathname()
 
-  const currentLanguage = languages.find(
-    (language) => language.locale === locale
-  ) ?? languages[0]
+  const currentLanguage =
+    languages.find((language) => language.locale === locale) ?? languages[0]
 
   const changeLocale = (nextLocale: "en" | "ar") => {
     if (nextLocale === locale) return
@@ -40,22 +38,33 @@ const LanguageSwitcher = () => {
           <Button
             variant="ghost"
             size="sm"
-            className="h-9 gap-2 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-3 text-primary-foreground hover:bg-primary-foreground/20 hover:text-primary-foreground"
+            aria-label="Change language"
+            className="h-10 gap-2 rounded-full border border-border px-3"
           />
         }
       >
-        <Globe className="size-4 opacity-80" />
-        <span>{currentLanguage.nativeLabel}</span>
+        <Globe className="size-4" />
+
+        <span className="text-sm font-medium">
+          {currentLanguage.locale.toUpperCase()}
+        </span>
+
+        <ChevronDown className="size-3.5" />
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent align="end" className="min-w-36">
+      <DropdownMenuContent
+        align="end"
+        sideOffset={8}
+        className="min-w-40 rounded-xl p-1.5"
+      >
         {languages.map((language) => (
           <DropdownMenuItem
             key={language.locale}
             onClick={() => changeLocale(language.locale)}
-            className="flex cursor-pointer items-center justify-between gap-4"
+            className="flex cursor-pointer items-center justify-between gap-4 rounded-lg py-2.5 focus:bg-primary/10 focus:text-primary"
           >
             <span>{language.nativeLabel}</span>
+
             {locale === language.locale && (
               <Check className="size-4 text-primary" />
             )}

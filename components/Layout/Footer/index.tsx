@@ -74,7 +74,7 @@ const Footer = () => {
         {/* Copyright */}
         <div className="mt-12 border-t border-border/60 pt-6">
           <p className="text-sm text-secondary-foreground/65">
-            © {new Date().getFullYear()} Mobtaker Group. {t("copyright")}
+            © {new Date().getFullYear()} Mubtaker Group. {t("copyright")}
           </p>
         </div>
       </div>

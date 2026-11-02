@@ -1,3 +1,4 @@
+
 import { useState } from "react"
 import { Eye, EyeOff } from "lucide-react"
 
@@ -15,11 +16,11 @@ const PasswordInput = ({ className, ...props }: PasswordInputProps) => {
   const [showPassword, setShowPassword] = useState(false)
 
   return (
-    <InputGroup>
+    <InputGroup className="h-11">
       <InputGroupInput
         {...props}
         type={showPassword ? "text" : "password"}
-        className={cn(className)}
+        className={cn("h-full", className)}
       />
 
       <InputGroupAddon align="inline-end">

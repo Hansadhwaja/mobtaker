@@ -13,7 +13,9 @@
       "menu": "Menu",
       "tagline": "Building opportunities. Delivering excellence.",
       "mobileDescription": "Explore our companies, services, and business opportunities.",
-      "navigationLabel": "Main navigation"
+      "navigationLabel": "Main navigation",
+      "login": "Login",
+      "getStarted": "Get Started"
     },
     "footer": {
       "business": "Business",
@@ -82,7 +84,7 @@
       "about": {
         "eyebrow": "About Projects Innovator",
         "title": "More Than a Company, A Platform for Sustainable Growth.",
-        "description": "Projects Innovator is the parent and holding entity of Mobtaker Group, operating across multiple sectors including healthcare, construction, trading, and investment. We create value through strategic partnerships, innovation, and a commitment to excellence.",
+        "description": "Projects Innovator is the parent and holding entity of Mubtaker Group, operating across multiple sectors including healthcare, construction, trading, and investment. We create value through strategic partnerships, innovation, and a commitment to excellence.",
         "imageAlt": "Projects Innovator company overview"
       }
     },
@@ -146,10 +148,10 @@
       }
     },
     "companyDetails": {
-      "imageAlt": "Mobtaker Group company",
+      "imageAlt": "Mubtaker Group company",
       "classification": "Excellent Classification",
       "title": "A Diversified Group Built on Excellence",
-      "description": "Mobtaker Group is a multi-sector group based in Baghdad, Iraq, with a presence in Dubai, UAE. Registered with the Iraqi Ministry of Commerce under the Excellent classification, the group operates through three specialized entities across healthcare, construction, trading, and investment.",
+      "description": "Mubtaker Group is a multi-sector group based in Baghdad, Iraq, with a presence in Dubai, UAE. Registered with the Iraqi Ministry of Commerce under the Excellent classification, the group operates through three specialized entities across healthcare, construction, trading, and investment.",
       "headquarters": "Headquarters",
       "location": "Arasat Street, Karrada, Baghdad, Iraq",
       "sectorsTitle": "Our Sectors",
@@ -175,7 +177,7 @@
         "title": "Our Mission",
         "description": "To promote sustainable development by using resources responsibly and delivering lasting value to our partners and communities."
       },
-      "imageAlt": "Mobtaker Group's vision for sustainable growth and investment",
+      "imageAlt": "Mubtaker Group's vision for sustainable growth and investment",
       "planEyebrow": "What's Our Plan",
       "planTitle": "Best Investment Solutions for Growth"
     },
@@ -197,7 +199,7 @@
     },
     "eyebrow": "A Message from Our Founder",
     "title": "Building a Vision for Lasting Impact",
-    "greeting": "Welcome to Mobtaker Group.",
+    "greeting": "Welcome to Mubtaker Group.",
     "paragraph1": "Our journey is built on a clear vision: to create meaningful opportunities through innovation, trusted relationships, and responsible business practices.",
     "paragraph2": "We believe sustainable success comes from understanding the needs of our partners, investing in promising opportunities, and delivering value that lasts.",
     "entitiesHeading": "Our Group of Companies",
@@ -216,7 +218,7 @@
     "paragraph4": "As we continue to grow, our focus remains on building trusted partnerships, exploring new opportunities, and contributing positively to the communities we serve.",
     "closing": "Thank you for being part of our journey.",
     "signature": "Dr. Ahmed Dhahir",
-    "imageAlt": "Dr. Ahmed Dhahir, Founder and CEO of Mobtaker Group",
+    "imageAlt": "Dr. Ahmed Dhahir, Founder and CEO of Mubtaker Group",
     "imageEyebrow": "Leadership",
     "imageTitle": "A Vision Built on Trust",
     "reachLabel": "Our Commitment",
@@ -235,8 +237,8 @@
     "heritage": {
       "eyebrow": "Our Heritage",
       "title": "Built on Trust. Driven by Ambition.",
-      "description": "Mobtaker Group brings together specialized businesses under a shared commitment to excellence, trusted partnerships, and sustainable growth.",
-      "imageAlt": "Mobtaker Group heritage and business journey",
+      "description": "Mubtaker Group brings together specialized businesses under a shared commitment to excellence, trusted partnerships, and sustainable growth.",
+      "imageAlt": "Mubtaker Group heritage and business journey",
       "year": "2017",
       "established": "Established"
     },
@@ -368,7 +370,7 @@
 
   "companyProfile": {
     "title": "Company Profile",
-    "description": "Learn more about Mobtaker Group, our vision, and our commitment to innovation and sustainable growth.",
+    "description": "Learn more about Mubtaker Group, our vision, and our commitment to innovation and sustainable growth.",
     "breadcrumbs": {
       "home": "Home",
       "companyProfile": "Company Profile"
@@ -376,7 +378,7 @@
     "intro": {
       "eyebrow": "Who We Are",
       "title": "Building Opportunities Through Innovation and Collaboration",
-      "paragraph1": "Mobtaker Group is a diversified business organization focused on identifying opportunities, developing strategic relationships, and supporting initiatives that contribute to economic and business development.",
+      "paragraph1": "Mubtaker Group is a diversified business organization focused on identifying opportunities, developing strategic relationships, and supporting initiatives that contribute to economic and business development.",
       "paragraph2": "We aim to connect ideas, expertise, and resources to help businesses explore new possibilities. Through collaboration and a forward-looking approach, we strive to build lasting relationships with clients, partners, and stakeholders."
     },
     "overview": {
@@ -758,7 +760,7 @@
       "description": "Visit our headquarters or contact our team for enquiries and collaboration opportunities.",
       "address": {
         "title": "Office Address",
-        "line1": "Mobtaker Group Headquarters,",
+        "line1": "Mubtaker Group Headquarters,",
         "line2": "Al-Mansour District,",
         "line3": "Baghdad, Iraq"
       },
@@ -768,13 +770,13 @@
       "phone": {
         "title": "Phone Number"
       },
-      "mapTitle": "Mobtaker Group Corporate Office Location"
+      "mapTitle": "Mubtaker Group Corporate Office Location"
     }
   },
 
   "investment": {
     "title": "Investment Opportunities",
-    "description": "Explore investment opportunities with Mobtaker Group and discover how we create value through innovation, strategic partnerships, and sustainable growth.",
+    "description": "Explore investment opportunities with Mubtaker Group and discover how we create value through innovation, strategic partnerships, and sustainable growth.",
     "breadcrumbs": {
       "home": "Home",
       "investment": "Investment"
@@ -782,7 +784,7 @@
     "details": {
       "eyebrow": "Institutional Mission",
       "title": "Best Investment Solutions for Sustainable National Growth",
-      "paragraph1": "Mobtaker Group focuses on strategic investment opportunities across commercial real estate, high-throughput industrial facilities, and technology-driven agricultural projects in Iraq's key economic hubs.",
+      "paragraph1": "Mubtaker Group focuses on strategic investment opportunities across commercial real estate, high-throughput industrial facilities, and technology-driven agricultural projects in Iraq's key economic hubs.",
       "paragraph2": "We connect foreign institutional investors with viable, investment-ready domestic opportunities. These carefully selected initiatives help rebuild national infrastructure while creating long-term value for corporate ventures, family offices, and local enterprises.",
       "paragraph3": "Through strategic partners, including Salama Financial Group and leading banking institutions, we aim to facilitate financing solutions, liquidity support, and investment structures designed to manage risk and support sustainable returns.",
       "imageAlt": "Strategic investment and sustainable economic development",
@@ -879,7 +881,7 @@
     },
     "commitment": {
       "title": "Building a Foundation for Investment",
-      "description": "Mobtaker Group works to help investors explore opportunities in Iraq by connecting them with relevant local projects, facilitating strategic partnerships, and addressing potential challenges throughout the investment process. Our goal is to support informed investment decisions and contribute to sustainable economic development."
+      "description": "Mubtaker Group works to help investors explore opportunities in Iraq by connecting them with relevant local projects, facilitating strategic partnerships, and addressing potential challenges throughout the investment process. Our goal is to support informed investment decisions and contribute to sustainable economic development."
     }
   },
 
@@ -944,6 +946,70 @@
       "submit": "Submit Quote Request",
       "success": "Your quote request has been submitted successfully.",
       "error": "Something went wrong. Please try again."
+    }
+  },
+
+  "auth": {
+    "register": {
+      "title": "Create an Account",
+      "description": "Enter your details below to create your account.",
+      "fields": {
+        "name": {
+          "label": "Full Name",
+          "placeholder": "Enter your full name"
+        },
+        "email": {
+          "label": "Email Address",
+          "placeholder": "Enter your email"
+        },
+        "password": {
+          "label": "Password",
+          "placeholder": "Create a password"
+        },
+        "confirmPassword": {
+          "label": "Confirm Password",
+          "placeholder": "Re-enter your password"
+        }
+      },
+      "terms": {
+        "prefix": "I agree to the",
+        "terms": "Terms & Conditions",
+        "and": "and",
+        "privacy": "Privacy Policy"
+      },
+      "formButton": "Create Account",
+      "signin": {
+        "prefix": "Already have an account?",
+        "link": "Sign in"
+      }
+    },
+    "login": {
+      "title": "Welcome Back",
+      "description": "Enter your credentials to access your account.",
+      "fields": {
+        "email": {
+          "label": "Email Address",
+          "placeholder": "Enter your email"
+        },
+        "password": {
+          "label": "Password",
+          "placeholder": "Enter your password"
+        }
+      },
+      "formButton": "Sign In",
+      "signup": {
+        "prefix": "Don't have an account?",
+        "link": "Create an account"
+      },
+      "or": "Or continue with",
+      "googleButton": "Continue with Google"
+    },
+    "content": {
+      "tagline": "INNOVATION · GROWTH · OPPORTUNITY",
+      "title": "Build something meaningful with us.",
+      "description": "Discover new opportunities to innovate, grow, and turn ambitious ideas into meaningful impact with Mubtaker Group.",
+      "copyright": "© {year} Mubtaker Group. All rights reserved.",
+      "brand": "MUBTAKER GROUP"
     }
   }
 }

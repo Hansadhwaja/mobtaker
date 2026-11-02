@@ -1,8 +1,10 @@
+
 "use client"
 
 import { useTranslations } from "next-intl"
 
 import ServiceDropdown from "@/components/Services/ServiceDropdown"
+import { Button } from "@/components/ui/button"
 import { navItems } from "@/constants/Navbar"
 import { Link, usePathname } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
@@ -13,8 +15,9 @@ const DesktopNavigation = () => {
 
   return (
     <nav className="hidden border-b border-border bg-background md:block">
-      <div className="max-container py-3 sm:py-4">
-        <div className="flex items-center justify-center gap-6 lg:gap-8">
+      <div className="max-container flex items-center justify-between gap-6 py-3 sm:py-4">
+        {/* Main Navigation */}
+        <div className="flex flex-1 items-center justify-center gap-6 lg:gap-8">
           {navItems.map((item) => {
             const isActive =
               pathname === item.href ||
@@ -42,6 +45,28 @@ const DesktopNavigation = () => {
               </div>
             )
           })}
+        </div>
+
+        {/* Authentication Actions */}
+        <div className="flex shrink-0 items-center gap-2">
+          <Button
+            nativeButton={false}
+            render={<Link href="/login" />}
+            variant="ghost"
+            size="sm"
+            className="rounded-full px-5"
+          >
+            {t("login")}
+          </Button>
+
+          <Button
+            nativeButton={false}
+            render={<Link href="/register" />}
+            size="sm"
+            className="rounded-full px-5"
+          >
+            {t("getStarted")}
+          </Button>
         </div>
       </div>
     </nav>

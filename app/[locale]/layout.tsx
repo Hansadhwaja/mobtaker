@@ -1,8 +1,4 @@
-import {
-  Geist_Mono,
-  Inter,
-  Space_Grotesk,
-} from "next/font/google"
+import { Geist_Mono, Inter, Space_Grotesk } from "next/font/google"
 import { notFound } from "next/navigation"
 import { NextIntlClientProvider, hasLocale } from "next-intl"
 import { getMessages } from "next-intl/server"
@@ -11,8 +7,6 @@ import "../globals.css"
 
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
-import TopBar from "@/components/Layout/Navbar/TopBar"
-import Footer from "@/components/Layout/Footer"
 import { routing } from "@/i18n/routing"
 import { Toaster } from "@/components/ui/toast"
 
@@ -67,11 +61,7 @@ export default async function LocaleLayout({
       <body>
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
-            <main>
-              <TopBar />
-              {children}
-              <Footer />
-            </main>
+            {children}
             <Toaster />
           </ThemeProvider>
         </NextIntlClientProvider>

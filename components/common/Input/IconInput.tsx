@@ -1,7 +1,6 @@
 import { Input } from "@/components/ui/input"
 import type { LucideIcon } from "lucide-react"
 
-
 interface Props {
   Icon: LucideIcon
   placeholder?: string
@@ -19,12 +18,12 @@ const IconInput = ({
     <div className="relative">
       <Icon
         size={16}
-        className="absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
+        className="absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground"
       />
 
       <Input
         placeholder={placeholder}
-        className="rounded-xl pl-9"
+        className="h-11 rounded-xl ps-9"
         defaultValue={defaultValue}
         onChange={(e) => onChange(e.target.value)}
       />

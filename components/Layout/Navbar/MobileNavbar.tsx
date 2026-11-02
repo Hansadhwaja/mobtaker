@@ -152,6 +152,26 @@ const MobileNavbar = () => {
                   </Link>
                 )
               })}
+              <div className="mt-6 grid grid-cols-2 gap-3 border-t border-border pt-5">
+                <Button
+                  nativeButton={false}
+                  render={<Link href="/login" onClick={() => setOpen(false)} />}
+                  variant="outline"
+                  className="w-full rounded-full"
+                >
+                  {t("login")}
+                </Button>
+
+                <Button
+                  nativeButton={false}
+                  render={
+                    <Link href="/register" onClick={() => setOpen(false)} />
+                  }
+                  className="w-full rounded-full"
+                >
+                  {t("getStarted")}
+                </Button>
+              </div>
             </nav>
           </div>
         </SheetContent>

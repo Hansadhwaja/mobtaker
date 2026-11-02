@@ -3,7 +3,7 @@ export const footerLinks = {
     { key: "services", link: "/services" },
     { key: "aboutUs", link: "/about-us" },
     { key: "companyProfile", link: "/company-profile" },
-    { key: "investments", link: "/investments" },
+    { key: "investments", link: "/investment" },
     { key: "projects", link: "/projects" },
     { key: "partners", link: "/partners" },
   ],
