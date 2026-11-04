@@ -6,13 +6,24 @@ import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
 
 import FounderCard from "@/components/Founder/FounderCard"
+import { HeroSection } from "@/types"
+import { getLocalizedText } from "@/utils/language/localization"
 
-const Hero = async () => {
+interface Props {
+  data: HeroSection
+}
+
+const Hero = async ({ data }: Props) => {
   const t = await getTranslations("homepage.hero")
+
+  const [headingTag, mainTitle, description] = await Promise.all([
+    getLocalizedText(data.headingTag),
+    getLocalizedText(data.mainTitle),
+    getLocalizedText(data.description),
+  ])
 
   return (
     <section className="relative isolate overflow-hidden rounded-2xl bg-primary text-primary-foreground sm:rounded-3xl">
-      {/* Background image */}
       <Image
         src="/images/hero.png"
         alt=""
@@ -22,7 +33,6 @@ const Hero = async () => {
         className="object-cover object-center rtl:-scale-x-100"
       />
 
-      {/* Hero content */}
       <div className="relative z-10 flex min-h-[520px] flex-col justify-center px-5 py-14 sm:min-h-[600px] sm:px-10 sm:py-20 lg:min-h-[680px] lg:px-16 lg:py-24">
         <div className="max-w-3xl">
           {/* Eyebrow */}
@@ -30,22 +40,18 @@ const Hero = async () => {
             <span className="h-px w-8 shrink-0 bg-primary-foreground/60 sm:w-10" />
 
             <p className="text-xs font-semibold tracking-[0.18em] text-primary-foreground/75 uppercase sm:text-sm sm:tracking-[0.2em]">
-              {t("eyebrow")}
+              {headingTag}
             </p>
           </div>
 
           {/* Heading */}
           <h1 className="max-w-3xl text-4xl leading-[1.12] font-semibold tracking-tight text-primary-foreground sm:text-5xl md:text-6xl lg:text-7xl">
-            <span className="block">{t("title.line1")}</span>
-
-            <span className="mt-2 block text-primary-foreground/75">
-              {t("title.line2")}
-            </span>
+            {mainTitle}
           </h1>
 
           {/* Description */}
           <p className="mt-5 max-w-xl text-sm leading-7 text-primary-foreground/80 sm:mt-7 sm:text-base sm:leading-8 lg:text-lg">
-            {t("description")}
+            {description}
           </p>
 
           {/* Actions */}
@@ -74,7 +80,7 @@ const Hero = async () => {
       </div>
 
       {/* Founder card */}
-      <FounderCard />
+      <FounderCard data={data.founder} />
     </section>
   )
 }

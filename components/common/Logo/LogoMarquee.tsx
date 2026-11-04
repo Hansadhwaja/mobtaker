@@ -1,17 +1,17 @@
 import Image from "next/image"
 import { getTranslations } from "next-intl/server"
 
-const logos = [
-  { name: "Company-1", src: "/company-logos/company-logo-1.png" },
-  { name: "Company-2", src: "/company-logos/company-logo-2.png" },
-  { name: "Company-3", src: "/company-logos/company-logo-3.png" },
-  { name: "Company-4", src: "/company-logos/company-logo-4.png" },
-  { name: "Company-5", src: "/company-logos/company-logo-5.png" },
-  { name: "Company-6", src: "/company-logos/company-logo-6.png" },
-]
+import { Link } from "@/i18n/navigation"
+import { TrustedBrand } from "@/types"
 
-const LogoMarquee = async () => {
+interface Props {
+  data: TrustedBrand[]
+}
+
+const LogoMarquee = async ({ data }: Props) => {
   const t = await getTranslations("logoMarquee")
+
+  const logos = [...data, ...data]
 
   return (
     <section className="border-y border-border/60 py-8 sm:py-10">
@@ -23,22 +23,27 @@ const LogoMarquee = async () => {
         <div className="relative overflow-hidden">
           {/* Fade edges */}
           <div className="pointer-events-none absolute inset-y-0 start-0 z-10 w-12 bg-linear-to-r from-background to-transparent sm:w-20 rtl:bg-linear-to-l" />
+
           <div className="pointer-events-none absolute inset-y-0 end-0 z-10 w-12 bg-linear-to-l from-background to-transparent sm:w-20 rtl:bg-linear-to-r" />
 
+          {/* Logo marquee */}
           <div className="group animate-marquee flex w-max hover:[animation-play-state:paused]">
-            {[...logos, ...logos].map((logo, index) => (
-              <div
+            {logos.map((logo, index) => (
+              <Link
+                href={logo.websiteUrl}
                 key={`${logo.name}-${index}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mx-6 flex h-14 w-28 shrink-0 items-center justify-center sm:mx-10 sm:w-36"
               >
                 <Image
-                  src={logo.src}
+                  src={logo.logoUrl}
                   alt={logo.name}
                   width={120}
                   height={44}
                   className="h-auto max-h-8 w-auto max-w-28 object-contain opacity-50 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 sm:max-w-32"
                 />
-              </div>
+              </Link>
             ))}
           </div>
         </div>

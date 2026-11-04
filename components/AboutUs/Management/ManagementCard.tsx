@@ -1,76 +1,80 @@
 import Image from "next/image"
-import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
-import { getTranslations } from "next-intl/server"
 
-import type { Company } from "@/types/Company"
 import { Button } from "@/components/ui/button"
-import { colorClasses } from "@/constants/Company"
+import { ManagementDivision } from "@/types/AboutUs"
+import { getLocalizedText } from "@/utils/language/localization"
 
-type ManagementCardProps = {
-  company: Company
+interface Props {
+  division: ManagementDivision
 }
 
-const ManagementCard = async ({ company }: ManagementCardProps) => {
-  const companyT = await getTranslations("companies")
-  const managementT = await getTranslations("about.management")
+const ManagementCard = async ({ division }: Props) => {
+  const [companyName, description, linkText, members] = await Promise.all([
+    getLocalizedText(division.companyName),
+    getLocalizedText(division.description),
+    getLocalizedText(division.linkText),
+    Promise.all(
+      division.members.map(async (member) => ({
+        ...member,
+        name: await getLocalizedText(member.name),
+        role: await getLocalizedText(member.role),
+      }))
+    ),
+  ])
 
   return (
     <article className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-shadow hover:shadow-lg">
       <div className="border-b border-border p-6">
         <div className="mb-5 flex items-center justify-between gap-4">
-          <div
-            className={`flex size-12 shrink-0 items-center justify-center rounded-xl ${colorClasses[company.baseColor]}`}
-          >
-            <span className="text-sm font-bold">
-              {company.id === "projectsInnovator"
-                ? "PI"
-                : company.id === "attractive"
-                  ? "AT"
-                  : "MI"}
-            </span>
+          <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <span className="text-sm font-bold">{division.badge}</span>
           </div>
 
           <Image
-            src={company.logo}
-            alt={companyT(`${company.id}.imageAlt`)}
+            src={division.logoUrl}
+            alt={companyName}
             width={150}
             height={60}
             className="max-h-12 w-auto object-contain"
           />
         </div>
 
-        <h3 className="text-lg font-semibold text-foreground">
-          {companyT(`${company.id}.name`)}
-        </h3>
+        <h3 className="text-lg font-semibold text-foreground">{companyName}</h3>
 
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          {companyT(`${company.id}.description`)}
+          {description}
         </p>
 
         <Button
           variant="link"
           className="mt-3 h-auto p-0"
           nativeButton={false}
-          render={<Link href={company.link} />}
-        >
-          {companyT(`${company.id}.shortName`)}
-          <ArrowUpRight className="ml-1 size-4" />
-        </Button>
+          render={
+            <a
+              href={division.linkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {linkText}
+              <ArrowUpRight className="ml-1 size-4" />
+            </a>
+          }
+        />
       </div>
 
       <div className="p-6">
         <h4 className="mb-4 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-          {managementT("teamHeading")}
+          Team
         </h4>
 
         <div className="space-y-4">
-          {company.members.map((member) => (
+          {members.map((member) => (
             <div key={member.id} className="flex items-center gap-3">
               <div className="relative size-12 shrink-0 overflow-hidden rounded-full bg-muted">
                 <Image
                   src={member.image}
-                  alt={managementT(`members.${company.id}.${member.id}.name`)}
+                  alt={member.name}
                   fill
                   sizes="48px"
                   className="object-cover"
@@ -79,12 +83,10 @@ const ManagementCard = async ({ company }: ManagementCardProps) => {
 
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold text-foreground">
-                  {managementT(`members.${company.id}.${member.id}.name`)}
+                  {member.name}
                 </p>
 
-                <p className="text-sm text-muted-foreground">
-                  {managementT(`members.${company.id}.${member.id}.role`)}
-                </p>
+                <p className="text-sm text-muted-foreground">{member.role}</p>
               </div>
             </div>
           ))}

@@ -2,9 +2,20 @@ import Image from "next/image"
 import { getTranslations } from "next-intl/server"
 
 import { Link } from "@/i18n/navigation"
+import { Founder } from "@/types"
+import { getLocalizedText } from "@/utils/language/localization"
 
-const FounderCard = async () => {
+interface Props {
+  data: Founder
+}
+
+const FounderCard = async ({ data }: Props) => {
   const t = await getTranslations("founder.profile")
+
+  const [name, description] = await Promise.all([
+    getLocalizedText(data.name),
+    getLocalizedText(data.description),
+  ])
 
   return (
     <div className="relative z-20 mx-4 mb-5 sm:mx-8 sm:mb-8 lg:absolute lg:inset-e-8 lg:bottom-8 lg:mx-0 lg:mb-0 lg:w-80 xl:inset-e-12 xl:bottom-12 xl:w-96">
@@ -12,8 +23,8 @@ const FounderCard = async () => {
         {/* Founder image */}
         <div className="relative size-16 shrink-0 overflow-hidden rounded-lg sm:size-20">
           <Image
-            src="/images/founder.jpg"
-            alt={t("name")}
+            src={data.image}
+            alt={name}
             fill
             sizes="(max-width: 640px) 64px, 80px"
             className="object-cover object-center"
@@ -22,20 +33,16 @@ const FounderCard = async () => {
 
         {/* Founder details */}
         <div className="min-w-0 flex-1 text-start">
-          <p className="text-[10px] font-semibold tracking-[0.15em] text-primary-foreground/65 uppercase">
-            {t("label")}
-          </p>
-
           <p
             className="mt-1 line-clamp-2 text-xs leading-5 text-primary-foreground/80 sm:text-sm"
-            aria-description={t("note")}
+            aria-description={description}
           >
-            {t("note")}
+            {description}
           </p>
 
           <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <p className="min-w-0 truncate font-heading text-sm font-semibold text-primary-foreground sm:text-base">
-              {t("name")}
+              {name}
             </p>
 
             <Link

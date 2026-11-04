@@ -1,70 +1,84 @@
 import Image from "next/image"
-import { useTranslations } from "next-intl"
+import { getTranslations } from "next-intl/server"
 import { Target, TrendingUp } from "lucide-react"
 
-const CompanyVision = () => {
-  const t = useTranslations("homepage.companyVision")
+import { PurposeSection } from "@/types"
+import { getLocalizedText } from "@/utils/language/localization"
+
+interface Props {
+  data: PurposeSection
+}
+
+const CompanyVision = async ({ data }: Props) => {
+  const t = await getTranslations("homepage.companyVision")
+
+  const [tagline, title, description, tags] = await Promise.all([
+    getLocalizedText(data.tagline),
+    getLocalizedText(data.title),
+    getLocalizedText(data.description),
+    Promise.all(
+      data.tags.map(async (tag) => ({
+        ...tag,
+        title: await getLocalizedText(tag.title),
+        description: await getLocalizedText(tag.description),
+      }))
+    ),
+  ])
+
+  const icons = [Target, TrendingUp]
 
   return (
     <section className="py-16 sm:py-20 lg:py-28">
       <div className="space-y-10 sm:space-y-12">
         {/* Section Introduction */}
-        <div className="mx-auto max-w-3xl space-y-4 text-center">
+        <div className="mx-auto max-w-4xl space-y-4 text-center">
           <p className="text-sm font-semibold tracking-[0.2em] text-primary uppercase">
-            {t("eyebrow")}
+            {tagline}
           </p>
 
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-            {t("title")}
-            <span className="mt-2 block text-muted-foreground">
-              {t("subtitle")}
-            </span>
+            {title}
           </h2>
 
           <p className="mx-auto max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
-            {t("description")}
+            {description}
           </p>
         </div>
 
         {/* Vision and Mission */}
         <div className="grid gap-5 sm:grid-cols-2">
-          <div className="flex gap-4 rounded-2xl border border-border/60 bg-card p-5 sm:p-7">
-            <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <Target className="size-6" />
-            </div>
+          {tags.map((tag, index) => {
+            const Icon = icons[index % icons.length]
 
-            <div className="space-y-2">
-              <h3 className="text-xl font-semibold">{t("vision.title")}</h3>
+            return (
+              <div
+                key={tag.id}
+                className="flex gap-4 rounded-2xl border border-border/60 bg-card p-5 sm:p-7"
+              >
+                <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Icon className="size-6" />
+                </div>
 
-              <p className="text-sm leading-7 text-muted-foreground sm:text-base">
-                {t("vision.description")}
-              </p>
-            </div>
-          </div>
+                <div className="space-y-2">
+                  <h3 className="text-xl font-semibold">{tag.title}</h3>
 
-          <div className="flex gap-4 rounded-2xl border border-border/60 bg-card p-5 sm:p-7">
-            <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <TrendingUp className="size-6" />
-            </div>
-
-            <div className="space-y-2">
-              <h3 className="text-xl font-semibold">{t("mission.title")}</h3>
-
-              <p className="text-sm leading-7 text-muted-foreground sm:text-base">
-                {t("mission.description")}
-              </p>
-            </div>
-          </div>
+                  <p className="text-sm leading-7 text-muted-foreground sm:text-base">
+                    {tag.description}
+                  </p>
+                </div>
+              </div>
+            )
+          })}
         </div>
 
         {/* Larger Informative Image */}
         <div className="relative overflow-hidden rounded-2xl border border-border/50 bg-muted shadow-sm sm:rounded-3xl">
           <Image
-            src="/images/company-vision.jpg"
-            alt="Our company vision"
+            src={data.image}
+            alt={title}
             width={800}
             height={600}
-            loading="eager"
+            priority
             className="h-full w-full object-cover"
           />
         </div>
