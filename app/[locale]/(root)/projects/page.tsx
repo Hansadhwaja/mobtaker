@@ -1,16 +1,27 @@
 import CTASection from "@/components/common/CTA"
 import PageHeader from "@/components/common/Header/PageHeader"
 import ProjectsList from "@/components/Projects/ProjectsList"
+import { getProjectsCms } from "@/lib/api/cms/projects"
+import { getLocalizedText } from "@/utils/language/localization"
 import { getTranslations } from "next-intl/server"
 
 const ProjectsPage = async () => {
   const t = await getTranslations("projects")
+  const projectsDataRes = await getProjectsCms()
+  const projectsData = projectsDataRes?.data
+
+  const { headerSection } = projectsData
+
+  const [title, description] = await Promise.all([
+    getLocalizedText(headerSection.title),
+    getLocalizedText(headerSection.description),
+  ])
 
   return (
     <section className="max-container space-y-5 py-5">
       <PageHeader
-        title={t("title")}
-        description={t("description")}
+        title={title}
+        description={description}
         breadcrumbs={[
           { label: t("breadcrumbs.home"), href: "/" },
           { label: t("breadcrumbs.projects") },
@@ -18,7 +29,7 @@ const ProjectsPage = async () => {
         align="left"
       />
 
-      <ProjectsList />
+      <ProjectsList projects={headerSection.projects} />
       <CTASection />
     </section>
   )

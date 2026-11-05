@@ -37,7 +37,7 @@ const HeritageSection = async ({ data }: Props) => {
 
         {/* Image */}
         <div className="relative">
-          <div className="absolute -end-3 -top-3 h-24 w-24 rounded-tr-3xl border-t-2 border-r-2 border-primary/40 sm:-end-4 sm:-top-4 sm:h-32 sm:w-32" />
+          <div className="absolute -inset-e-3 -top-3 h-24 w-24 rounded-tr-3xl border-t-2 border-r-2 border-primary/40 sm:-inset-e-4 sm:-top-4 sm:h-32 sm:w-32 rtl:-rotate-90" />
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted shadow-xl">
             <Image

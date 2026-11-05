@@ -17,9 +17,21 @@ const AboutUsPage = async () => {
   const aboutDataRes = await getAboutCms()
   const aboutData = aboutDataRes?.data
 
+  const {
+    headerSection,
+    heritageSection,
+    journeySection,
+    impactSection,
+    leadershipSection,
+    managementSection,
+    coreValuesSection,
+    historySection,
+    purposeSection,
+  } = aboutData
+
   const [title, description] = await Promise.all([
-    getLocalizedText(aboutData.headerSection.title),
-    getLocalizedText(aboutData.headerSection.description),
+    getLocalizedText(headerSection.title),
+    getLocalizedText(headerSection.description),
   ])
 
   return (
@@ -34,17 +46,17 @@ const AboutUsPage = async () => {
         align="left"
       />
 
-      <HeritageSection data={aboutData.heritageSection} />
-      <EvolutionSection data={aboutData.journeySection} />
-      <StatsList data={aboutData.impactSection} />
+      <HeritageSection data={heritageSection} />
+      <EvolutionSection data={journeySection} />
+      <StatsList data={impactSection} />
       <ManagementSection
-        leader={aboutData.leadershipSection}
-        management={aboutData.managementSection}
+        leader={leadershipSection}
+        management={managementSection}
       />
-      <CoreValuesSection data={aboutData.coreValuesSection} />
-      <HistorySection data={aboutData.historySection} />
-      <ObjectivesSection data={aboutData.purposeSection} />
-      <CTASection data={aboutData.bannerSection} />
+      <CoreValuesSection data={coreValuesSection} />
+      <HistorySection data={historySection} />
+      <ObjectivesSection data={purposeSection} />
+      <CTASection />
     </section>
   )
 }

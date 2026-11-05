@@ -6,22 +6,24 @@ import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
 import { Company } from "@/types/Company"
 import { primaryTextClasses } from "@/constants/Company"
-import { BannerSection } from "@/types"
 import { getLocalizedText } from "@/utils/language/localization"
+import { getCtaCms } from "@/lib/api/cms/cta"
 
 interface Props {
   baseColor?: Company["baseColor"]
-  data: BannerSection
 }
 
-const CTASection = async ({ baseColor = "red", data }: Props) => {
+const CTASection = async ({ baseColor = "red" }: Props) => {
+  const ctaDataRes = await getCtaCms()
+  const ctaData = ctaDataRes?.data
+
   const [tagline, title, description, primaryButtonText, secondaryButtonText] =
     await Promise.all([
-      getLocalizedText(data.tagline),
-      getLocalizedText(data.title),
-      getLocalizedText(data.description),
-      getLocalizedText(data.primaryButtonText),
-      getLocalizedText(data.secondaryButtonText),
+      getLocalizedText(ctaData.tagline),
+      getLocalizedText(ctaData.title),
+      getLocalizedText(ctaData.description),
+      getLocalizedText(ctaData.primaryButtonText),
+      getLocalizedText(ctaData.secondaryButtonText),
     ])
 
   return (
@@ -36,6 +38,7 @@ const CTASection = async ({ baseColor = "red", data }: Props) => {
           fill
           sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1280px) calc(100vw - 4rem), 1280px"
           className="object-cover object-center"
+          loading="eager"
         />
 
         {/* Image overlays */}
@@ -66,7 +69,7 @@ const CTASection = async ({ baseColor = "red", data }: Props) => {
           <div className="mt-8 grid w-full max-w-lg grid-cols-1 gap-3 sm:mt-9 sm:grid-cols-2 sm:gap-4">
             <Button
               nativeButton={false}
-              render={<Link href={data.primaryButtonUrl} />}
+              render={<Link href={ctaData.primaryButtonUrl} />}
               size="lg"
               className={`h-12 w-full gap-2 rounded-full bg-primary-foreground px-6 font-semibold shadow-lg shadow-black/10 transition-colors hover:bg-primary-foreground/90 ${primaryTextClasses[baseColor]}`}
             >
@@ -76,7 +79,7 @@ const CTASection = async ({ baseColor = "red", data }: Props) => {
 
             <Button
               nativeButton={false}
-              render={<Link href={data.secondaryButtonUrl} />}
+              render={<Link href={ctaData.secondaryButtonUrl} />}
               size="lg"
               variant="outline"
               className="h-12 w-full gap-2 rounded-full border-primary-foreground/40 bg-primary-foreground/10 px-6 font-semibold text-primary-foreground backdrop-blur-sm transition-colors hover:border-primary-foreground/60 hover:bg-primary-foreground/20 hover:text-primary-foreground"

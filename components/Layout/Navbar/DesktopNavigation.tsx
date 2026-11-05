@@ -54,7 +54,7 @@ const DesktopNavigation = () => {
             render={<Link href="/login" />}
             variant="ghost"
             size="sm"
-            className="rounded-full px-5"
+            className="rounded-full px-3 h-10"
           >
             {t("login")}
           </Button>
@@ -63,7 +63,7 @@ const DesktopNavigation = () => {
             nativeButton={false}
             render={<Link href="/register" />}
             size="sm"
-            className="rounded-full px-5"
+            className="rounded-full px-3 h-10"
           >
             {t("getStarted")}
           </Button>

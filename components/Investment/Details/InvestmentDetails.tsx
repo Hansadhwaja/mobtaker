@@ -1,8 +1,17 @@
 import Image from "next/image"
-import { getTranslations } from "next-intl/server"
+import { InvestmentMissionSection } from "@/types"
+import { getLocalizedText } from "@/utils/language/localization"
 
-const InvestmentDetails = async () => {
-  const t = await getTranslations("investment.details")
+interface Props {
+  data: InvestmentMissionSection
+}
+
+const InvestmentDetails = async ({ data }: Props) => {
+  const [tagline, title, description] = await Promise.all([
+    getLocalizedText(data.tagline),
+    getLocalizedText(data.title),
+    getLocalizedText(data.description),
+  ])
 
   return (
     <section className="py-12 md:py-20">
@@ -11,27 +20,25 @@ const InvestmentDetails = async () => {
         <div className="space-y-6">
           <div className="space-y-4">
             <p className="text-sm font-semibold tracking-[0.18em] text-primary uppercase">
-              {t("eyebrow")}
+              {tagline}
             </p>
 
             <h2 className="max-w-2xl text-3xl leading-tight font-bold tracking-tight text-foreground sm:text-4xl xl:text-5xl">
-              {t("title")}
+              {title}
             </h2>
           </div>
 
-          <div className="space-y-4 text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8">
-            <p>{t("paragraph1")}</p>
-            <p>{t("paragraph2")}</p>
-            <p>{t("paragraph3")}</p>
-          </div>
+          <p className="text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8">
+            {description}
+          </p>
         </div>
 
         {/* Image */}
-        <div className="flex min-w-0 items-center justify-center rounded-2xl border bg-muted/20 p-3 sm:p-6 lg:p-8">
+        <div className="flex min-w-0 items-center justify-center rounded-2xl border bg-muted/20">
           <div className="relative w-full">
             <Image
-              src="/images/investment/investment-details.png"
-              alt={t("imageAlt")}
+              src={data.image}
+              alt={title}
               width={1200}
               height={900}
               priority

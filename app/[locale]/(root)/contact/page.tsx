@@ -1,22 +1,33 @@
 import PageHeader from "@/components/common/Header/PageHeader"
 import ContactSection from "@/components/Contact/ContactSection"
+import { getContactCms } from "@/lib/api/cms/contact"
+import { getLocalizedText } from "@/utils/language/localization"
 import { getTranslations } from "next-intl/server"
 
 const ContactPage = async () => {
   const t = await getTranslations("contact")
+  const contactDataRes = await getContactCms()
+  const contactData = contactDataRes?.data
+
+  const { headerSection, corporateOfficeSection } = contactData
+
+  const [title, description] = await Promise.all([
+    getLocalizedText(headerSection.title),
+    getLocalizedText(headerSection.description),
+  ])
 
   return (
     <section className="max-container space-y-5 py-5">
       <PageHeader
-        title={t("title")}
-        description={t("description")}
+        title={title}
+        description={description}
         breadcrumbs={[
           { label: t("breadcrumbs.home"), href: "/" },
           { label: t("breadcrumbs.contact") },
         ]}
         align="left"
       />
-      <ContactSection />
+      <ContactSection data={corporateOfficeSection} />
     </section>
   )
 }

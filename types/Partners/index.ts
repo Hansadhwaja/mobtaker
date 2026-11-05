@@ -1,18 +1,37 @@
-export type PartnerTranslationKey =
-  "microsoft" | "google" | "aws" | "ibm" | "adobe" | "nvidia"
+import { ApiResponse, LocalizedText } from "../common.types"
 
 export type Partner = {
-  id: number
-  translationKey: PartnerTranslationKey
-  logo: string
-  website: string
+  id: string
+  logoUrl: string
+  category: LocalizedText
+  name: LocalizedText
+  description: LocalizedText
+  websiteUrl: string
+  linkText: LocalizedText
 }
 
-export type PartnerCardType = {
-  id: number
-  name: string
-  category: string
-  description: string
-  logo: string
-  website: string
+export type PartnersHeaderSection = {
+  title: LocalizedText
+  description: LocalizedText
+  partners: Partner[]
 }
+
+export type PartnersBannerSection = {
+  tagline: LocalizedText
+  title: LocalizedText
+  description: LocalizedText
+  primaryButtonText: LocalizedText
+  primaryButtonUrl: string
+  secondaryButtonText: LocalizedText
+  secondaryButtonUrl: string
+}
+
+export type PartnersData = {
+  _id: string
+  headerSection: PartnersHeaderSection
+  bannerSection: PartnersBannerSection
+  createdAt: string
+  updatedAt: string
+}
+
+export type PartnersResponse = ApiResponse<PartnersData>
