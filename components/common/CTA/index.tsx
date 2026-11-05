@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation"
 import { Company } from "@/types/Company"
 import { primaryTextClasses } from "@/constants/Company"
 import { getLocalizedText } from "@/utils/language/localization"
-import { getCtaCms } from "@/lib/api/cms/cta"
+import { getCtaCms } from "@/lib/api/server/cms/cta"
 
 interface Props {
   baseColor?: Company["baseColor"]

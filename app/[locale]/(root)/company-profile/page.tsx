@@ -2,7 +2,7 @@ import CTASection from "@/components/common/CTA"
 import PageHeader from "@/components/common/Header/PageHeader"
 import WhatGuidesUsSection from "@/components/CompanyProfile/WhatGuidesUsSection"
 import WhoWeAreSection from "@/components/CompanyProfile/WhoWeAreSection"
-import { getCompanyCms } from "@/lib/api/cms/company"
+import { getCompanyCms } from "@/lib/api/server/cms/company"
 import { getLocalizedText } from "@/utils/language/localization"
 import { getTranslations } from "next-intl/server"
 

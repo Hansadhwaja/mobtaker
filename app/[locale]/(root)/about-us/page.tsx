@@ -9,7 +9,7 @@ import ObjectivesSection from "@/components/AboutUs/Objectives/ObjectivesSection
 import StatsList from "@/components/AboutUs/Stats/StatsList"
 import CTASection from "@/components/common/CTA"
 import PageHeader from "@/components/common/Header/PageHeader"
-import { getAboutCms } from "@/lib/api/cms/about"
+import { getAboutCms } from "@/lib/api/server/cms/about"
 import { getLocalizedText } from "@/utils/language/localization"
 
 const AboutUsPage = async () => {

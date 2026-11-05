@@ -24,7 +24,7 @@ const ContactForm = ({ onSubmit, isLoading }: Props) => {
     resolver: zodResolver(contactSchema),
     mode: "onChange",
     defaultValues: {
-      name: "",
+      fullName: "",
       email: "",
       subject: "",
       message: "",
@@ -52,7 +52,7 @@ const ContactForm = ({ onSubmit, isLoading }: Props) => {
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <FormField
           control={control}
-          name="name"
+          name="fullName"
           label={t("fields.name.label")}
           render={(field) => (
             <Input {...field} placeholder={t("fields.name.placeholder")} />

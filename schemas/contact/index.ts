@@ -7,7 +7,7 @@ import {
 } from "@/schemas/common.schemas"
 
 export const contactSchema = z.object({
-  name: nameSchema,
+  fullName: nameSchema,
   email: emailSchema,
   subject: subjectSchema,
   message: messageSchema,

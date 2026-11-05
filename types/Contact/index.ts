@@ -33,3 +33,19 @@ export type ContactUsData = {
 }
 
 export type ContactUsResponse = ApiResponse<ContactUsData>
+
+export type Enquiry = {
+  fullName: string
+  email: string
+  subject: string
+  message: string
+  status: "pending" | "responded" | "resolved"
+  adminNotes: string
+  source: string
+  _id: string
+  createdAt: string
+  updatedAt: string
+  __v: number
+}
+
+export type EnquiryResponse = ApiResponse<Enquiry>

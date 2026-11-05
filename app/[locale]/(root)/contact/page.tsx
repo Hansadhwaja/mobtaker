@@ -1,6 +1,6 @@
 import PageHeader from "@/components/common/Header/PageHeader"
 import ContactSection from "@/components/Contact/ContactSection"
-import { getContactCms } from "@/lib/api/cms/contact"
+import { getContactCms } from "@/lib/api/server/cms/contact"
 import { getLocalizedText } from "@/utils/language/localization"
 import { getTranslations } from "next-intl/server"
 

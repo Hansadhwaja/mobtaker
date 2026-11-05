@@ -4,7 +4,7 @@ import CompanyDetails from "@/components/Homepage/Company"
 import CompanyCardList from "@/components/Homepage/Company/CompanyCardList"
 import CompanyVision from "@/components/Homepage/Company/CompanyVision"
 import Hero from "@/components/Homepage/Hero"
-import { getHomeCms } from "@/lib/api/cms/home"
+import { getHomeCms } from "@/lib/api/server/cms/home"
 
 export default async function HomePage() {
   const homeDataRes = await getHomeCms()

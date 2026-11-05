@@ -1,7 +1,7 @@
 import CTASection from "@/components/common/CTA"
 import PageHeader from "@/components/common/Header/PageHeader"
 import PartnersList from "@/components/Partners/PartnersList"
-import { getPartnersCms } from "@/lib/api/cms/partners"
+import { getPartnersCms } from "@/lib/api/server/cms/partners"
 import { getLocalizedText } from "@/utils/language/localization"
 import { getTranslations } from "next-intl/server"
 

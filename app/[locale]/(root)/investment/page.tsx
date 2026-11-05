@@ -4,7 +4,7 @@ import InvestmentAreas from "@/components/Investment/Area/InvestmentAreas"
 import InvestmentDetails from "@/components/Investment/Details/InvestmentDetails"
 import InvestmentFactorsSection from "@/components/Investment/Factors/InvestmentFactorsSection"
 import InvestmentFeaturesSection from "@/components/Investment/Feature/InvestmentFeaturesSection"
-import { getInvestmentCms } from "@/lib/api/cms/investment"
+import { getInvestmentCms } from "@/lib/api/server/cms/investment"
 import { getLocalizedText } from "@/utils/language/localization"
 import { getTranslations } from "next-intl/server"
 
