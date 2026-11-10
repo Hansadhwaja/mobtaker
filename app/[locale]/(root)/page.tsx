@@ -12,7 +12,6 @@ export default async function HomePage() {
 
   const {
     hero,
-    trustedBrands,
     aboutSectorsSection,
     companiesSection,
     purposeSection,
@@ -21,7 +20,7 @@ export default async function HomePage() {
   return (
     <section className="max-container space-y-5 py-5">
       <Hero data={hero} />
-      <LogoMarquee data={trustedBrands} />
+      <LogoMarquee />
       <CompanyDetails data={aboutSectorsSection} />
       <CompanyCardList data={companiesSection} />
       <CompanyVision data={purposeSection} />

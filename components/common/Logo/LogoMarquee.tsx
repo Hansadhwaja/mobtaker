@@ -1,23 +1,26 @@
 import Image from "next/image"
-import { getTranslations } from "next-intl/server"
-
+import { getBrands } from "@/lib/api/server/cms/partners"
+import { getLocalizedText } from "@/utils/language/localization"
 import { Link } from "@/i18n/navigation"
-import { TrustedBrand } from "@/types"
 
-interface Props {
-  data: TrustedBrand[]
-}
+const LogoMarquee = async () => {
+  const brandsRes = await getBrands()
+  const data = brandsRes?.data
 
-const LogoMarquee = async ({ data }: Props) => {
-  const t = await getTranslations("logoMarquee")
+  if (!data?.isActive || !data.brands?.length) return null
 
-  const logos = [...data, ...data]
+  const [title, brands] = await Promise.all([
+    getLocalizedText(data.tagline),
+    Promise.resolve(data.brands),
+  ])
+
+  const logos = [...brands, ...brands]
 
   return (
     <section className="border-y border-border/60 py-8 sm:py-10">
       <div className="max-container">
         <p className="mb-7 text-center text-xs font-semibold tracking-[0.2em] text-muted-foreground uppercase sm:mb-9">
-          {t("title")}
+          {title}
         </p>
 
         <div className="relative overflow-hidden">
@@ -31,7 +34,7 @@ const LogoMarquee = async ({ data }: Props) => {
             {logos.map((logo, index) => (
               <Link
                 href={logo.websiteUrl}
-                key={`${logo.name}-${index}`}
+                key={`${logo.id}-${index}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mx-6 flex h-14 w-28 shrink-0 items-center justify-center sm:mx-10 sm:w-36"

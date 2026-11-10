@@ -8,16 +8,9 @@ interface Props {
 }
 
 const StatsList = async ({ data }: Props) => {
-  const [tagline, title, stats] = await Promise.all([
+  const [tagline, title] = await Promise.all([
     getLocalizedText(data.tagline),
     getLocalizedText(data.title),
-    Promise.all(
-      data.stats.map(async (stat) => ({
-        id: stat.id,
-        value: stat.number,
-        label: await getLocalizedText(stat.description),
-      }))
-    ),
   ])
 
   return (
@@ -37,7 +30,7 @@ const StatsList = async ({ data }: Props) => {
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {stats.map((stat) => (
+          {data.stats.map((stat) => (
             <StatCard key={stat.id} stat={stat} />
           ))}
         </div>

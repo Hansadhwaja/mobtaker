@@ -35,3 +35,26 @@ export type PartnersData = {
 }
 
 export type PartnersResponse = ApiResponse<PartnersData>
+
+export interface Brand {
+  id: string
+  name: string
+  logoUrl: string
+  websiteUrl: string
+  order: number
+}
+export interface TrustedBrandsSection {
+  _id: string
+  tagline: LocalizedText
+  title: LocalizedText
+  description: LocalizedText
+  brands: Brand[]
+  isActive: boolean
+  createdAt: string
+  updatedAt: string
+}
+
+export interface TrustedBrandsResponse {
+  success: boolean
+  data: TrustedBrandsSection
+}
