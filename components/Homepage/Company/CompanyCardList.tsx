@@ -1,19 +1,17 @@
 import { getTranslations } from "next-intl/server"
 
 import CompanyCard from "./CompanyCard"
-import { CompaniesSection } from "@/types"
 import { getLocalizedText } from "@/utils/language/localization"
+import { getCompaniesCms } from "@/lib/api/server/cms/company"
 
-interface Props {
-  data: CompaniesSection
-}
-
-const CompanyCardList = async ({ data }: Props) => {
+const CompanyCardList = async () => {
   const t = await getTranslations("homepage.companies")
+  const companiesDataRes = await getCompaniesCms()
+  const companiesData = companiesDataRes?.data
 
   const [tagline, title] = await Promise.all([
-    getLocalizedText(data.tagline),
-    getLocalizedText(data.title),
+    getLocalizedText(companiesData.tagline),
+    getLocalizedText(companiesData.title),
   ])
 
   return (
@@ -32,7 +30,7 @@ const CompanyCardList = async ({ data }: Props) => {
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {data.companies.map((company) => (
+          {companiesData.companies.map((company) => (
             <CompanyCard key={company.id} company={company} />
           ))}
         </div>

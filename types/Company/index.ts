@@ -1,5 +1,7 @@
 import { ApiResponse, LocalizedText } from "../common.types"
 
+//company profile
+
 export type CompanyProfileHeaderSection = {
   title: LocalizedText
   description: LocalizedText
@@ -52,6 +54,26 @@ export type CompanyProfileData = {
 }
 
 export type CompanyProfileResponse = ApiResponse<CompanyProfileData>
+
+//companies
+
+export type CompanyType = {
+  id: string
+  name: LocalizedText
+  description: LocalizedText
+  logoUrl: string
+  websiteUrl: string
+  color: "red" | "blue"
+}
+
+export type CompaniesSection = {
+  tagline: LocalizedText
+  title: LocalizedText
+  description: LocalizedText
+  companies: CompanyType[]
+}
+
+export type CompaniesResponse = ApiResponse<CompaniesSection>
 
 //Static Data Type
 export interface CompanyMember {

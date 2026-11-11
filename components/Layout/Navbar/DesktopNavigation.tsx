@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useTranslations } from "next-intl"
@@ -8,10 +7,15 @@ import { Button } from "@/components/ui/button"
 import { navItems } from "@/constants/Navbar"
 import { Link, usePathname } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
+import { navbarClasses } from "@/constants/Company"
 
 const DesktopNavigation = () => {
   const t = useTranslations("common.nav")
   const pathname = usePathname()
+
+  const isAttractive = pathname.startsWith("/attractive")
+
+  const navbarClass = isAttractive ? navbarClasses.blue : navbarClasses.red
 
   return (
     <nav className="hidden border-b border-border bg-background md:block">
@@ -54,7 +58,7 @@ const DesktopNavigation = () => {
             render={<Link href="/login" />}
             variant="ghost"
             size="sm"
-            className="rounded-full px-3 h-10"
+            className="h-10 rounded-full px-3"
           >
             {t("login")}
           </Button>
@@ -63,7 +67,7 @@ const DesktopNavigation = () => {
             nativeButton={false}
             render={<Link href="/register" />}
             size="sm"
-            className="rounded-full px-3 h-10"
+            className={cn("h-10 rounded-full px-3", navbarClass)}
           >
             {t("getStarted")}
           </Button>

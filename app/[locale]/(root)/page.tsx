@@ -10,19 +10,14 @@ export default async function HomePage() {
   const homeDataRes = await getHomeCms()
   const homeData = homeDataRes?.data
 
-  const {
-    hero,
-    aboutSectorsSection,
-    companiesSection,
-    purposeSection,
-  } = homeData
+  const { hero, aboutSectorsSection, purposeSection } = homeData
 
   return (
     <section className="max-container space-y-5 py-5">
       <Hero data={hero} />
       <LogoMarquee />
       <CompanyDetails data={aboutSectorsSection} />
-      <CompanyCardList data={companiesSection} />
+      <CompanyCardList />
       <CompanyVision data={purposeSection} />
       <CTASection />
     </section>

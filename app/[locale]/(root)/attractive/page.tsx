@@ -1,46 +1,76 @@
+import { notFound } from "next/navigation"
+
 import CTASection from "@/components/common/CTA"
 import LogoMarquee from "@/components/common/Logo/LogoMarquee"
 import CompanyAboutSection from "@/components/Companies/CompanyAboutSection"
 import CompanyHeroSection from "@/components/Companies/CompanyHero"
 import ProductSection from "@/components/Shop/Product/ProductSection"
 import { companyDetails } from "@/constants/Company"
-import { getTranslations } from "next-intl/server"
+import { getAttractiveCms } from "@/lib/api/server/cms/attractive"
+import { getLocalizedText } from "@/utils/language/localization"
 
 const AttractiveCompanyPage = async () => {
-  const t = await getTranslations("companies.attractive")
+  const attractiveDataRes = await getAttractiveCms()
+  const attractiveData = attractiveDataRes?.data
 
-  const company = companyDetails.find((item) => item.id === "attractive")
+  if (!attractiveData) notFound()
 
-  if (!company) return null
+  const { heroBannerSection, aboutSection } = attractiveData
+
+  const [
+    logoAlt,
+    heroTitle,
+    heroTitleHighlight,
+    heroDescription,
+    primaryButtonText,
+    secondaryButtonText,
+    aboutTagline,
+    aboutTitle,
+    aboutDescription,
+  ] = await Promise.all([
+    getLocalizedText(heroBannerSection.logoText),
+    getLocalizedText(heroBannerSection.title),
+    getLocalizedText(heroBannerSection.titleHighlight),
+    getLocalizedText(heroBannerSection.description),
+    getLocalizedText(heroBannerSection.primaryButtonText),
+    getLocalizedText(heroBannerSection.secondaryButtonText),
+    getLocalizedText(aboutSection.tagline),
+    getLocalizedText(aboutSection.title),
+    getLocalizedText(aboutSection.description),
+  ])
 
   return (
     <section className="max-container space-y-5 py-5">
       <CompanyHeroSection
-        baseColor={company.baseColor}
-        imageSrc={company.heroImg}
-        logoSrc={company.horizontalLogo}
-        logoAlt={t("imageAlt")}
+        baseColor={"blue"}
+        imageSrc={heroBannerSection.backgroundImageUrl}
+        logoSrc={heroBannerSection.logoUrl}
+        logoAlt={logoAlt}
         title={{
-          line1: t("hero.title.line1"),
-          line2: t("hero.title.line2"),
+          line1: heroTitle,
+          line2: heroTitleHighlight,
         }}
-        description={t("description")}
-        primaryCta={t("hero.primaryCta")}
-        primaryHref={company.link}
-        secondaryCta={t("hero.secondaryCta")}
-        secondaryHref="/contact"
+        description={heroDescription}
+        primaryCta={primaryButtonText}
+        primaryHref={heroBannerSection.primaryButtonUrl}
+        secondaryCta={secondaryButtonText}
+        secondaryHref={heroBannerSection.secondaryButtonUrl}
       />
+
       <LogoMarquee />
+
       <CompanyAboutSection
-        baseColor={company.baseColor}
-        eyebrow={t("about.eyebrow")}
-        title={t("about.title")}
-        description={t("about.description")}
-        imageSrc={company.aboutImg}
-        imageAlt={t("about.imageAlt")}
+        baseColor={"blue"}
+        eyebrow={aboutTagline}
+        title={aboutTitle}
+        description={aboutDescription}
+        imageSrc={aboutSection.imageUrl}
+        imageAlt={aboutTitle}
       />
-      <ProductSection baseColor={company.baseColor} />
-      <CTASection baseColor="blue" />
+
+      <ProductSection baseColor={"blue"} />
+
+      <CTASection baseColor={"blue"} />
     </section>
   )
 }

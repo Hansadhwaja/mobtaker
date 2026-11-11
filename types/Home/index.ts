@@ -1,4 +1,5 @@
 import { ApiResponse, LocalizedText } from "../common.types"
+import { CompaniesSection } from "../Company"
 
 export type Founder = {
   name: LocalizedText
@@ -30,22 +31,6 @@ export type AboutSectorsSection = {
   description: LocalizedText
   location: LocalizedText
   sectors: Sector[]
-}
-
-export type CompanyType = {
-  id: string
-  name: LocalizedText
-  description: LocalizedText
-  logoUrl: string
-  websiteUrl: string
-  color: "red" | "blue"
-}
-
-export type CompaniesSection = {
-  tagline: LocalizedText
-  title: LocalizedText
-  description: LocalizedText
-  companies: CompanyType[]
 }
 
 export type PurposeTag = {

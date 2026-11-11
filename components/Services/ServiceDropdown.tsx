@@ -1,18 +1,18 @@
 "use client"
 
 import { ChevronDown } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 
+import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Button } from "@/components/ui/button"
 import { Link, usePathname } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
-import { Service } from "@/types/Services"
+import { useServices } from "@/context/Service/ServicesContext"
 
 type ServiceDropdownProps = {
   variant?: "desktop" | "mobile"
@@ -24,8 +24,9 @@ const ServiceDropdown = ({
   onNavigate,
 }: ServiceDropdownProps) => {
   const t = useTranslations("services")
-  const services = t.raw("list.items") as Service[]
+  const locale = useLocale()
   const pathname = usePathname()
+  const { services } = useServices()
 
   const isMobile = variant === "mobile"
 
@@ -56,7 +57,7 @@ const ServiceDropdown = ({
           "overflow-y-auto",
           isMobile
             ? "max-h-[min(60vh,420px)] w-[min(75vw,280px)]"
-            : "max-h-[420px] w-[min(90vw,600px)] sm:grid sm:grid-cols-2 lg:grid-cols-3"
+            : "max-h-105 w-[min(90vw,600px)] sm:grid sm:grid-cols-2 lg:grid-cols-3"
         )}
       >
         {services.map((service) => {
@@ -65,7 +66,7 @@ const ServiceDropdown = ({
 
           return (
             <DropdownMenuItem
-              key={service.slug}
+              key={service._id}
               render={
                 <Link href={href} onClick={onNavigate} className="w-full" />
               }
@@ -74,7 +75,7 @@ const ServiceDropdown = ({
                 active && "bg-accent font-medium text-accent-foreground"
               )}
             >
-              {service.title}
+              {service.title[locale as keyof typeof service.title]}
             </DropdownMenuItem>
           )
         })}

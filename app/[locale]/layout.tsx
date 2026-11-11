@@ -9,6 +9,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 import { routing } from "@/i18n/routing"
 import { Toaster } from "@/components/ui/toast"
+import ServicesProvider from "@/providers/Service/ServicesProvider"
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
@@ -61,7 +62,7 @@ export default async function LocaleLayout({
       <body>
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
-            {children}
+            <ServicesProvider>{children}</ServicesProvider>
             <Toaster />
           </ThemeProvider>
         </NextIntlClientProvider>

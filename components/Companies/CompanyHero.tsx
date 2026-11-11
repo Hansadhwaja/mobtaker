@@ -58,6 +58,7 @@ const CompanyHeroSection = ({
               fill
               sizes="(max-width: 640px) 160px, 192px"
               className="object-contain object-left rtl:object-right"
+              loading="eager"
             />
           </div>
 
