@@ -11,10 +11,11 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
-import { colorClasses } from "@/constants/Company"
+import { colorClasses, primaryButtonClasses } from "@/constants/Company"
 import { CompanyType } from "@/types"
 import { getLocalizedText } from "@/utils/language/localization"
 import BottomWave from "./BottomWave"
+import { cn } from "cn"
 
 interface CompanyCardProps {
   company: CompanyType
@@ -31,7 +32,12 @@ const CompanyCard = async ({ company }: CompanyCardProps) => {
   const colors = colorClasses[company.color]
   return (
     <Card className="group relative flex h-full flex-col items-center overflow-hidden rounded-2xl border-border/60 bg-card text-center transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl">
-      <div className="absolute inset-x-0 top-0 z-20 h-1 bg-primary opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      <div
+        className={cn(
+          "absolute inset-x-0 top-0 z-20 h-1 opacity-0 transition-opacity duration-300 group-hover:opacity-100",
+          primaryButtonClasses[company.color]
+        )}
+      />
 
       <BottomWave color={colors.split(" ")[1]} />
 

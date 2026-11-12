@@ -1,19 +1,14 @@
 import Image from "next/image"
-import { useTranslations } from "next-intl"
-
-import { companyDetails } from "@/constants/Company"
 import { footerLinks } from "@/constants/Footer"
 import { Link } from "@/i18n/navigation"
 import BrandLogo from "@/components/common/Logo/BrandLogo"
+import { getTranslations } from "next-intl/server"
+import { getCompaniesCms } from "@/lib/api/server/cms/company"
 
-const Footer = () => {
-  const t = useTranslations("common.footer")
-
-  const sections = [
-    { key: "business", title: t("business") },
-    { key: "shop", title: t("shop") },
-    { key: "contact", title: t("contact") },
-  ] as const
+const Footer = async () => {
+  const t = await getTranslations("common.footer")
+  const companiesCmsRes = await getCompaniesCms()
+  const { companies = [] } = companiesCmsRes?.data
 
   return (
     <footer className="border-t border-border/60 bg-secondary text-secondary-foreground">
@@ -28,14 +23,14 @@ const Footer = () => {
             </p>
 
             <div className="grid grid-cols-3 items-center gap-3 sm:max-w-md">
-              {companyDetails.map((company) => (
+              {companies.map((company) => (
                 <Link
-                  href={company.link}
+                  href={company.websiteUrl}
                   key={company.id}
                   className="flex h-20 items-center justify-center rounded-lg border border-border/50 bg-white p-3 transition-all duration-200 hover:border-primary/40 hover:shadow-sm"
                 >
                   <Image
-                    src={company.logo}
+                    src={company.logoUrl}
                     alt={company.id}
                     width={180}
                     height={90}
@@ -48,17 +43,17 @@ const Footer = () => {
 
           {/* Navigation links */}
           <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
-            {sections.map((section) => (
+            {footerLinks.map((section) => (
               <div key={section.key}>
                 <h3 className="mb-5 text-sm font-semibold tracking-wide">
-                  {section.title}
+                  {t(section.key)}
                 </h3>
 
                 <ul className="space-y-3">
-                  {footerLinks[section.key].map((item) => (
+                  {section.links.map((item) => (
                     <li key={item.key}>
                       <Link
-                        href={item.link}
+                        href={item.href}
                         className="text-sm text-secondary-foreground/70 transition-colors duration-200 hover:text-primary"
                       >
                         {t(item.key)}

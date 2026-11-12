@@ -1,24 +1,25 @@
-export const footerLinks = {
-  business: [
-    { key: "services", link: "/services" },
-    { key: "aboutUs", link: "/about-us" },
-    { key: "companyProfile", link: "/company-profile" },
-    { key: "investments", link: "/investment" },
-    { key: "projects", link: "/projects" },
-    { key: "partners", link: "/partners" },
-  ],
-
-  shop: [
-    { key: "medicalEquipment", link: "/shop/medical-equipment" },
-    { key: "laboratoryEquipment", link: "/shop/laboratory-equipment" },
-    {
-      key: "pharmaceuticalProducts",
-      link: "/shop/pharmaceutical-products",
-    },
-  ],
-
-  contact: [
-    { key: "contactUs", link: "/contact" },
-    { key: "getAQuote", link: "/contact" },
-  ],
-} as const
+export const footerLinks = [
+  {
+    key: "business",
+    links: [
+      { key: "services", href: "/services" },
+      { key: "investments", href: "/investment" },
+      { key: "projects", href: "/projects" },
+      { key: "partners", href: "/partners" },
+    ],
+  },
+  {
+    key: "company",
+    links: [
+      { key: "aboutUs", href: "/about-us" },
+      { key: "companyProfile", href: "/company-profile" },
+    ],
+  },
+  {
+    key: "contact",
+    links: [
+      { key: "contactUs", href: "/contact" },
+      { key: "getAQuote", href: "/contact" },
+    ],
+  },
+] as const

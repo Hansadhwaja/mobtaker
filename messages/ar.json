@@ -17,21 +17,23 @@
       "login": "تسجيل الدخول",
       "getStarted": "ابدأ الآن"
     },
+
     "footer": {
       "business": "الأعمال",
-      "shop": "منتجاتنا",
+      "company": "الشركة",
       "contact": "التواصل",
+
       "services": "الخدمات",
       "aboutUs": "من نحن",
       "companyProfile": "نبذة عن الشركة",
+
       "investments": "الاستثمارات",
       "projects": "المشاريع",
       "partners": "الشركاء",
+
       "contactUs": "تواصل معنا",
-      "medicalEquipment": "المعدات الطبية",
-      "laboratoryEquipment": "معدات المختبرات",
-      "pharmaceuticalProducts": "المنتجات الصيدلانية",
       "getAQuote": "اطلب عرض سعر",
+
       "copyright": "جميع الحقوق محفوظة.",
       "description": "نبني شراكات طويلة الأمد من خلال الاستثمارات الاستراتيجية والابتكار والنمو المستدام."
     }

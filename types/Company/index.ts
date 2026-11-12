@@ -1,4 +1,4 @@
-import { ApiResponse, LocalizedText } from "../common.types"
+import { ApiResponse, BaseColor, LocalizedText } from "../common.types"
 
 //company profile
 
@@ -63,7 +63,7 @@ export type CompanyType = {
   description: LocalizedText
   logoUrl: string
   websiteUrl: string
-  color: "red" | "blue"
+  color: BaseColor
 }
 
 export type CompaniesSection = {

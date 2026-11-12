@@ -19,7 +19,7 @@
     },
     "footer": {
       "business": "Business",
-      "shop": "Our Products",
+      "company": "Company",
       "contact": "Contact",
       "services": "Services",
       "aboutUs": "About Us",
@@ -28,9 +28,6 @@
       "projects": "Projects",
       "partners": "Partners",
       "contactUs": "Contact Us",
-      "medicalEquipment": "Medical Equipment",
-      "laboratoryEquipment": "Laboratory Equipment",
-      "pharmaceuticalProducts": "Pharmaceutical Products",
       "getAQuote": "Get a Quote",
       "copyright": "All rights reserved.",
       "description": "Building lasting partnerships through strategic investments, innovation, and sustainable growth."
