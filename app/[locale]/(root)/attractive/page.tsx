@@ -5,17 +5,22 @@ import LogoMarquee from "@/components/common/Logo/LogoMarquee"
 import CompanyAboutSection from "@/components/Companies/CompanyAboutSection"
 import CompanyHeroSection from "@/components/Companies/CompanyHero"
 import ProductSection from "@/components/Shop/Product/ProductSection"
-import { companyDetails } from "@/constants/Company"
 import { getAttractiveCms } from "@/lib/api/server/cms/attractive"
 import { getLocalizedText } from "@/utils/language/localization"
+import { getShopCms } from "@/lib/api/server/cms/shop"
 
 const AttractiveCompanyPage = async () => {
-  const attractiveDataRes = await getAttractiveCms()
+  const [attractiveDataRes, productsSectionRes] = await Promise.all([
+    getAttractiveCms(),
+    getShopCms(),
+  ])
   const attractiveData = attractiveDataRes?.data
+  const productsSectionData = productsSectionRes?.data
 
   if (!attractiveData) notFound()
 
-  const { heroBannerSection, aboutSection } = attractiveData
+  const { heroBannerSection, aboutSection, colorTheme } = attractiveData
+  const { headerSection } = productsSectionData
 
   const [
     logoAlt,
@@ -42,7 +47,7 @@ const AttractiveCompanyPage = async () => {
   return (
     <section className="max-container space-y-5 py-5">
       <CompanyHeroSection
-        baseColor={"blue"}
+        baseColor={colorTheme}
         imageSrc={heroBannerSection.backgroundImageUrl}
         logoSrc={heroBannerSection.logoUrl}
         logoAlt={logoAlt}
@@ -60,7 +65,7 @@ const AttractiveCompanyPage = async () => {
       <LogoMarquee />
 
       <CompanyAboutSection
-        baseColor={"blue"}
+        baseColor={colorTheme}
         eyebrow={aboutTagline}
         title={aboutTitle}
         description={aboutDescription}
@@ -68,9 +73,11 @@ const AttractiveCompanyPage = async () => {
         imageAlt={aboutTitle}
       />
 
-      <ProductSection baseColor={"blue"} />
+      {headerSection && (
+        <ProductSection data={headerSection} baseColor={colorTheme} />
+      )}
 
-      <CTASection baseColor={"blue"} />
+      <CTASection baseColor={colorTheme} />
     </section>
   )
 }

@@ -1,4 +1,5 @@
-import { ApiResponse, LocalizedText } from "../common.types"
+import { ApiResponse, BaseColor, LocalizedText } from "../common.types"
+import { ProductsSectionType } from "../Shop"
 
 // Hero Banner
 export interface AttractiveHeroBannerSection {
@@ -14,39 +15,12 @@ export interface AttractiveHeroBannerSection {
   backgroundImageUrl: string
 }
 
-
 // About
 export interface AttractiveAboutSection {
   tagline: LocalizedText
   title: LocalizedText
   description: LocalizedText
   imageUrl: string
-}
-
-// Products
-export interface ProductBadge {
-  id: string
-  en: string
-  ar: string
-}
-
-export interface AttractiveProduct {
-  id: string
-  image: string
-  brand: LocalizedText
-  name: LocalizedText
-  description: LocalizedText
-  badges: ProductBadge[]
-  buttonText: LocalizedText
-  buttonUrl: string
-}
-
-export interface AttractiveProductsSection {
-  title: LocalizedText
-  description: LocalizedText
-  products: AttractiveProduct[]
-  viewAllButtonText: LocalizedText
-  viewAllButtonUrl: string
 }
 
 // Work Together
@@ -63,9 +37,10 @@ export interface AttractiveWorkTogetherSection {
 // Main CMS Data
 export interface AttractiveData {
   _id: string
+  colorTheme: BaseColor
   heroBannerSection: AttractiveHeroBannerSection
   aboutSection: AttractiveAboutSection
-  productsSection: AttractiveProductsSection
+  productsSection: ProductsSectionType
   workTogetherSection: AttractiveWorkTogetherSection
   createdAt: string
   updatedAt: string

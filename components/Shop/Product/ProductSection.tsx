@@ -1,27 +1,28 @@
-"use client"
-
-import { useTranslations } from "next-intl"
-
 import { Link } from "@/i18n/navigation"
 import { Button } from "@/components/ui/button"
 import { primaryTextClasses } from "@/constants/Company"
-import { products } from "@/constants/Products"
 import type { Company } from "@/types/Company"
 
 import ProductList from "./ProductList"
+import { ProductsHeaderSection } from "@/types"
+import { getTranslations } from "next-intl/server"
 
 interface ProductSectionProps {
+  data: ProductsHeaderSection
   showAll?: boolean
   limit?: number
   baseColor: Company["baseColor"]
 }
 
-const ProductSection = ({
+const ProductSection = async ({
+  data,
   showAll = false,
   limit = 3,
   baseColor,
 }: ProductSectionProps) => {
-  const t = useTranslations("shop")
+  const t = await getTranslations("shop")
+
+  const products = data?.products ?? []
 
   const visibleProducts = showAll ? products : products.slice(0, limit)
   const hasMoreProducts = !showAll && visibleProducts.length < products.length

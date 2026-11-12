@@ -1,10 +1,9 @@
-import { Product } from "@/types/Product"
+import { BaseColor, Product } from "@/types"
 import ProductCard from "./ProductCard"
-import { Company } from "@/types/Company"
 
 interface ProductListProps {
   products: Product[]
-  baseColor?: Company["baseColor"]
+  baseColor?: BaseColor
 }
 
 const ProductList = ({ products, baseColor }: ProductListProps) => {

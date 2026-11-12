@@ -11,13 +11,17 @@ import { FormField } from "@/components/common/Form/FormField"
 import Loader from "@/components/common/Loader"
 
 import { quoteSchema, type QuoteFormValues } from "@/schemas/quote"
+import { BaseColor } from "@/types"
+import { cn } from "cn"
+import { primaryButtonClasses } from "@/constants/Company"
 
 interface Props {
   onSubmit: (values: QuoteFormValues) => void | Promise<void>
   isLoading: boolean
+  baseColor: BaseColor
 }
 
-const RequestQuoteForm = ({ onSubmit, isLoading }: Props) => {
+const RequestQuoteForm = ({ onSubmit, isLoading, baseColor }: Props) => {
   const t = useTranslations("shop.quote")
 
   const form = useForm<QuoteFormValues>({
@@ -135,7 +139,11 @@ const RequestQuoteForm = ({ onSubmit, isLoading }: Props) => {
         )}
       />
 
-      <Button type="submit" disabled={!isValid || isLoading} className="w-full">
+      <Button
+        type="submit"
+        disabled={!isValid || isLoading}
+        className={cn("w-full", primaryButtonClasses[baseColor])}
+      >
         {isLoading ? <Loader /> : t("submit")}
       </Button>
     </form>

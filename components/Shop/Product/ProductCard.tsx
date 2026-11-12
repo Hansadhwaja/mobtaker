@@ -1,63 +1,65 @@
 import Image from "next/image"
-import { useTranslations } from "next-intl"
 import { ArrowUpRight } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import type { Product } from "@/types/Product"
+import { Badge } from "@/components/ui/badge"
+import type { BaseColor, Product } from "@/types"
 import RequestQuoteModal from "../Modal/RequestQuoteModal"
-import { Company } from "@/types/Company"
 import { cn } from "cn"
 import { primaryButtonClasses } from "@/constants/Company"
+import { getLocalizedText } from "@/utils/language/localization"
 
 interface ProductCardProps {
   product: Product
-  baseColor?: Company["baseColor"]
+  baseColor?: BaseColor
 }
 
-const ProductCard = ({ product, baseColor }: ProductCardProps) => {
-  const t = useTranslations("shop")
+const ProductCard = async ({ product, baseColor }: ProductCardProps) => {
+  const [brand, name, description, buttonText, badges] = await Promise.all([
+    getLocalizedText(product.brand),
+    getLocalizedText(product.name),
+    getLocalizedText(product.description),
+    getLocalizedText(product.buttonText),
+    Promise.all(product.badges.map((badge) => getLocalizedText(badge))),
+  ])
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-shadow hover:shadow-lg">
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
         <Image
           src={product.image}
-          alt={t(`products.${product.id}.name`)}
+          alt={name}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-contain p-5 transition-transform duration-300 group-hover:scale-105"
+          loading="eager"
         />
       </div>
 
       <div className="flex flex-1 flex-col gap-4 p-5">
         <div className="space-y-1">
-          <p className="text-sm text-muted-foreground">
-            {t(`products.${product.id}.brand`)}
-          </p>
+          <p className="text-sm text-muted-foreground">{brand}</p>
 
-          <h2 className="text-lg font-semibold">
-            {t(`products.${product.id}.name`)}
-          </h2>
+          <h2 className="text-lg font-semibold">{name}</h2>
 
           <p className="line-clamp-3 text-sm leading-6 text-muted-foreground">
-            {t(`products.${product.id}.description`)}
+            {description}
           </p>
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {product.certificates.map((certificate) => (
-            <span
-              key={certificate}
-              className="rounded-md border px-2.5 py-1 text-xs font-medium"
-            >
-              {t(`certificates.${certificate}`)}
-            </span>
+          {badges.map((badge, index) => (
+            <Badge key={product.badges[index].id} variant="outline">
+              {badge}
+            </Badge>
           ))}
         </div>
 
         <div className="mt-auto pt-2">
           <RequestQuoteModal
             product={product}
+            productName={name}
+            baseColor={baseColor ?? "red"}
             trigger={
               <Button
                 className={cn(
@@ -65,7 +67,7 @@ const ProductCard = ({ product, baseColor }: ProductCardProps) => {
                   primaryButtonClasses[baseColor ?? "red"]
                 )}
               >
-                {t("actions.requestQuote")}
+                {buttonText}
                 <ArrowUpRight className="ms-2 size-4" />
               </Button>
             }

@@ -7,15 +7,20 @@ import CompanyHeroSection from "@/components/Companies/CompanyHero"
 import ServiceSection from "@/components/Services"
 import { getInnovatorCms } from "@/lib/api/server/cms/innovator"
 import { getLocalizedText } from "@/utils/language/localization"
+import { getServiceCms } from "@/lib/api/server/cms/service"
 
 const InnovatorCompanyPage = async () => {
-  const innovatorDataRes = await getInnovatorCms()
+  const [innovatorDataRes, servicesCmsRes] = await Promise.all([
+    getInnovatorCms(),
+    getServiceCms(),
+  ])
   const innovatorData = innovatorDataRes?.data
+  const servicesCmsData = servicesCmsRes?.data
 
   if (!innovatorData) notFound()
 
-  const { heroBannerSection, aboutSection, businessAreasSection } =
-    innovatorData
+  const { heroBannerSection, aboutSection, colorTheme } = innovatorData
+  const { businessAreasSection } = servicesCmsData
 
   const [
     logoText,
@@ -42,7 +47,7 @@ const InnovatorCompanyPage = async () => {
   return (
     <section className="max-container space-y-5 py-5">
       <CompanyHeroSection
-        baseColor="red"
+        baseColor={colorTheme}
         imageSrc={heroBannerSection.backgroundImageUrl}
         logoSrc={heroBannerSection.logoUrl}
         logoAlt={logoText}
@@ -60,7 +65,7 @@ const InnovatorCompanyPage = async () => {
       <LogoMarquee />
 
       <CompanyAboutSection
-        baseColor="red"
+        baseColor={colorTheme}
         eyebrow={aboutTagline}
         title={aboutTitle}
         description={aboutDescription}
@@ -68,10 +73,9 @@ const InnovatorCompanyPage = async () => {
         imageAlt={aboutTitle}
       />
 
-      <ServiceSection
-        data={{ ...businessAreasSection, cards: businessAreasSection.areas }}
-        limit={6}
-      />
+      {businessAreasSection && (
+        <ServiceSection data={businessAreasSection} limit={6} />
+      )}
 
       <CTASection />
     </section>

@@ -1,4 +1,4 @@
-import { ApiResponse, LocalizedText } from "../common.types"
+import { ApiResponse, BaseColor, LocalizedText } from "../common.types"
 import { BusinessAreaCard } from "../Services"
 
 // Hero Banner
@@ -49,6 +49,7 @@ export interface ProjectsInnovatorData {
   aboutSection: AboutSection
   businessAreasSection: InnovatorBusinessAreasSection
   workTogetherSection: WorkTogetherSection
+  colorTheme: BaseColor
   createdAt: string
   updatedAt: string
 }

@@ -3,44 +3,80 @@ import LogoMarquee from "@/components/common/Logo/LogoMarquee"
 import CompanyAboutSection from "@/components/Companies/CompanyAboutSection"
 import CompanyHeroSection from "@/components/Companies/CompanyHero"
 import ProductSection from "@/components/Shop/Product/ProductSection"
-import { companyDetails } from "@/constants/Company"
-import { getTranslations } from "next-intl/server"
+import { getMedicsCms } from "@/lib/api/server/cms/medics"
+import { getShopCms } from "@/lib/api/server/cms/shop"
+import { getLocalizedText } from "@/utils/language/localization"
+import { notFound } from "next/navigation"
 
 const MedicsCompanyPage = async () => {
-  const t = await getTranslations("companies.medicsInnovator")
+  const [medicsDataRes, productsSectionRes] = await Promise.all([
+    getMedicsCms(),
+    getShopCms(),
+  ])
+  const medicsData = medicsDataRes?.data
+  const productsSectionData = productsSectionRes?.data
 
-  const company = companyDetails.find((item) => item.id === "medicsInnovator")
+  if (!medicsData) notFound()
 
-  if (!company) return null
+  const { heroBannerSection, aboutSection, colorTheme } = medicsData
+  const { headerSection } = productsSectionData
+
+  const [
+    logoAlt,
+    heroTitle,
+    heroTitleHighlight,
+    heroDescription,
+    primaryButtonText,
+    secondaryButtonText,
+    aboutTagline,
+    aboutTitle,
+    aboutDescription,
+  ] = await Promise.all([
+    getLocalizedText(heroBannerSection.logoText),
+    getLocalizedText(heroBannerSection.title),
+    getLocalizedText(heroBannerSection.titleHighlight),
+    getLocalizedText(heroBannerSection.description),
+    getLocalizedText(heroBannerSection.primaryButtonText),
+    getLocalizedText(heroBannerSection.secondaryButtonText),
+    getLocalizedText(aboutSection.tagline),
+    getLocalizedText(aboutSection.title),
+    getLocalizedText(aboutSection.description),
+  ])
 
   return (
     <section className="max-container space-y-5 py-5">
       <CompanyHeroSection
-        baseColor={company.baseColor}
-        imageSrc={company.heroImg}
-        logoSrc={company.horizontalLogo}
-        logoAlt={t("imageAlt")}
+        baseColor={colorTheme}
+        imageSrc={heroBannerSection.backgroundImageUrl}
+        logoSrc={heroBannerSection.logoUrl}
+        logoAlt={logoAlt}
         title={{
-          line1: t("hero.title.line1"),
-          line2: t("hero.title.line2"),
+          line1: heroTitle,
+          line2: heroTitleHighlight,
         }}
-        description={t("description")}
-        primaryCta={t("hero.primaryCta")}
-        primaryHref="/services"
-        secondaryCta={t("hero.secondaryCta")}
-        secondaryHref="/contact"
+        description={heroDescription}
+        primaryCta={primaryButtonText}
+        primaryHref={heroBannerSection.primaryButtonUrl}
+        secondaryCta={secondaryButtonText}
+        secondaryHref={heroBannerSection.secondaryButtonUrl}
       />
+
       <LogoMarquee />
+
       <CompanyAboutSection
-        baseColor={company.baseColor}
-        eyebrow={t("about.eyebrow")}
-        title={t("about.title")}
-        description={t("about.description")}
-        imageSrc={company.aboutImg}
-        imageAlt={t("about.imageAlt")}
+        baseColor={colorTheme}
+        eyebrow={aboutTagline}
+        title={aboutTitle}
+        description={aboutDescription}
+        imageSrc={aboutSection.imageUrl}
+        imageAlt={aboutTitle}
       />
-      <ProductSection baseColor={company.baseColor} />
-      <CTASection />
+
+      {headerSection && (
+        <ProductSection data={headerSection} baseColor={colorTheme} />
+      )}
+
+      <CTASection baseColor={colorTheme} />
     </section>
   )
 }

@@ -1,7 +1,11 @@
-import { products } from "@/constants/Products"
 import ProductList from "./Product/ProductList"
+import { Product } from "@/types"
 
-const ShopSection = () => {
+interface Props {
+  products: Product[]
+}
+
+const ShopSection = ({ products }: Props) => {
   return (
     <section className="space-y-6">
       <ProductList products={products} />

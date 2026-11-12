@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/dialog"
 
 import type { QuoteFormValues } from "@/schemas/quote"
-import type { Product } from "@/types/Product"
+import type { BaseColor, Product } from "@/types"
 import RequestQuoteForm from "../Form/RequestQuoteForm"
 import { getErrorMessage } from "@/utils/errors"
 import { toast } from "@/components/ui/toast"
@@ -21,10 +21,17 @@ import type { ReactElement } from "react"
 
 interface RequestQuoteModalProps {
   product: Product | null
+  productName: string
   trigger: ReactElement
+  baseColor:BaseColor
 }
 
-const RequestQuoteModal = ({ product, trigger }: RequestQuoteModalProps) => {
+const RequestQuoteModal = ({
+  product,
+  trigger,
+  productName,
+  baseColor
+}: RequestQuoteModalProps) => {
   const t = useTranslations("shop")
   const [open, setOpen] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
@@ -73,13 +80,14 @@ const RequestQuoteModal = ({ product, trigger }: RequestQuoteModalProps) => {
         </DialogHeader>
 
         <div className="rounded-lg border bg-muted/40 p-3">
-          <p className="font-medium">{t(`products.${product?.id}.name`)}</p>
+          <p className="font-medium">{productName}</p>
         </div>
 
         <RequestQuoteForm
           key={product?.id}
           onSubmit={handleSubmit}
           isLoading={isLoading}
+          baseColor={baseColor}
         />
       </DialogContent>
     </Dialog>
