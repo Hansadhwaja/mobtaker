@@ -894,32 +894,10 @@
       "description": "Explore our range of high-quality medical equipment and solutions designed to meet your needs.",
       "viewAll": "View All Products"
     },
-    "products": {
-      "patientMonitor": {
-        "name": "Patient Monitor",
-        "description": "A medical monitoring device designed to track vital signs and support patient observation in clinical environments.",
-        "brand": "MedTech"
-      },
-      "ultrasoundSystem": {
-        "name": "Digital Ultrasound System",
-        "description": "An ultrasound imaging system designed to support diagnostic examinations in hospitals and healthcare facilities.",
-        "brand": "SonoCare"
-      },
-      "infusionPump": {
-        "name": "Infusion Pump",
-        "description": "A medical device designed for the controlled delivery of fluids and medications in clinical settings.",
-        "brand": "CareFlow"
-      },
-      "ecgMachine": {
-        "name": "Portable ECG Machine",
-        "description": "A compact electrocardiography device designed to record cardiac electrical activity for clinical assessment.",
-        "brand": "CardioMed"
-      }
-    },
-    "certificates": {
-      "ce": "CE Certified",
-      "fda": "FDA Registered",
-      "iso": "ISO Certified"
+    "product": {
+      "description": "Product Description",
+      "specifications": "Key Specifications",
+      "relatedProducts": "Related Products"
     },
     "actions": {
       "requestQuote": "Request a Quote",

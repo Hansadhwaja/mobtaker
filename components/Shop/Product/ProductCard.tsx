@@ -1,6 +1,5 @@
 import Image from "next/image"
 import { ArrowUpRight } from "lucide-react"
-
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import type { BaseColor, Product } from "@/types"
@@ -8,6 +7,7 @@ import RequestQuoteModal from "../Modal/RequestQuoteModal"
 import { cn } from "cn"
 import { primaryButtonClasses } from "@/constants/Company"
 import { getLocalizedText } from "@/utils/language/localization"
+import { Link } from "@/i18n/navigation"
 
 interface ProductCardProps {
   product: Product
@@ -25,13 +25,13 @@ const ProductCard = async ({ product, baseColor }: ProductCardProps) => {
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-shadow hover:shadow-lg">
-      <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+      <div className="relative aspect-video overflow-hidden bg-muted">
         <Image
           src={product.image}
           alt={name}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-contain p-5 transition-transform duration-300 group-hover:scale-105"
+          className="object-cover transition-transform duration-300 group-hover:scale-105"
           loading="eager"
         />
       </div>
@@ -40,7 +40,7 @@ const ProductCard = async ({ product, baseColor }: ProductCardProps) => {
         <div className="space-y-1">
           <p className="text-sm text-muted-foreground">{brand}</p>
 
-          <h2 className="text-lg font-semibold">{name}</h2>
+          <Link href={`/shop/${product.slug}`} className="text-lg font-semibold hover:underline hover:text-blue-600">{name}</Link>
 
           <p className="line-clamp-3 text-sm leading-6 text-muted-foreground">
             {description}

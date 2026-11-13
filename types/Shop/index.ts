@@ -6,8 +6,15 @@ export interface ProductBadge {
   ar: string
 }
 
+export interface ProductSpecification {
+  id: string
+  label: LocalizedText
+  value: LocalizedText
+}
+
 export interface Product {
   id: string
+  slug?: string
   image: string
   brand: LocalizedText
   name: LocalizedText
@@ -16,6 +23,15 @@ export interface Product {
   buttonText: LocalizedText
   buttonUrl: string
 }
+
+export interface ProductDetails extends Product {
+  slug: string
+  images: string[]
+  productDescription: LocalizedText
+  specifications: ProductSpecification[]
+}
+
+export type ProductDetailsApiResponse = ApiResponse<ProductDetails>
 
 export interface ProductsHeaderSection {
   title: LocalizedText
