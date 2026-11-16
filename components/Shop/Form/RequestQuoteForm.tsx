@@ -28,12 +28,12 @@ const RequestQuoteForm = ({ onSubmit, isLoading, baseColor }: Props) => {
     resolver: zodResolver(quoteSchema),
     mode: "onChange",
     defaultValues: {
-      name: "",
-      company: "",
-      email: "",
-      phone: "",
+      fullName: "",
+      companyName: "",
+      businessEmail: "",
+      phoneNumber: "",
       quantity: 1,
-      message: "",
+      additionalRequirements: "",
     },
   })
 
@@ -58,7 +58,7 @@ const RequestQuoteForm = ({ onSubmit, isLoading, baseColor }: Props) => {
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <FormField
           control={control}
-          name="name"
+          name="fullName"
           label={t("name")}
           render={(field) => (
             <Input
@@ -71,7 +71,7 @@ const RequestQuoteForm = ({ onSubmit, isLoading, baseColor }: Props) => {
 
         <FormField
           control={control}
-          name="company"
+          name="companyName"
           label={t("company")}
           render={(field) => (
             <Input
@@ -84,7 +84,7 @@ const RequestQuoteForm = ({ onSubmit, isLoading, baseColor }: Props) => {
 
         <FormField
           control={control}
-          name="email"
+          name="businessEmail"
           label={t("email")}
           render={(field) => (
             <Input
@@ -98,7 +98,7 @@ const RequestQuoteForm = ({ onSubmit, isLoading, baseColor }: Props) => {
 
         <FormField
           control={control}
-          name="phone"
+          name="phoneNumber"
           label={t("phone")}
           render={(field) => (
             <Input
@@ -128,7 +128,7 @@ const RequestQuoteForm = ({ onSubmit, isLoading, baseColor }: Props) => {
 
       <FormField
         control={control}
-        name="message"
+        name="additionalRequirements"
         label={t("message")}
         render={(field) => (
           <Textarea

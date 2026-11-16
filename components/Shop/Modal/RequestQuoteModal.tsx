@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type ReactNode } from "react"
+import { useState } from "react"
 import { useTranslations } from "next-intl"
 
 import {
@@ -18,35 +18,45 @@ import RequestQuoteForm from "../Form/RequestQuoteForm"
 import { getErrorMessage } from "@/utils/errors"
 import { toast } from "@/components/ui/toast"
 import type { ReactElement } from "react"
+import { postQuote } from "@/lib/api/client/cms/quote"
 
 interface RequestQuoteModalProps {
   product: Product | null
   productName: string
   trigger: ReactElement
-  baseColor:BaseColor
+  baseColor: BaseColor
 }
 
 const RequestQuoteModal = ({
   product,
   trigger,
   productName,
-  baseColor
+  baseColor,
 }: RequestQuoteModalProps) => {
   const t = useTranslations("shop")
   const [open, setOpen] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
 
   const handleSubmit = async (values: QuoteFormValues) => {
+    if (!product) {
+      toast.add({
+        type: "error",
+        description: "Product not found",
+      })
+      return
+    }
+    
     setIsLoading(true)
 
     try {
       const payload = {
         ...values,
-        productId: product?.id,
+        productId: product.id,
       }
 
       // TODO: Replace with the RTK Query mutation.
       console.log("Quote request payload:", payload)
+      await postQuote(payload)
 
       toast.add({
         type: "success",

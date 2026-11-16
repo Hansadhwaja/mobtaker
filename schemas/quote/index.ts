@@ -7,12 +7,12 @@ import {
 } from "@/schemas/common.schemas"
 
 export const quoteSchema = z.object({
-  name: nameSchema,
-  company: z.string().trim().min(2),
-  email: emailSchema,
-  phone: mobileSchema,
+  fullName: nameSchema,
+  companyName: z.string().trim().min(2),
+  businessEmail: emailSchema,
+  phoneNumber: mobileSchema,
   quantity: z.number().int().min(1),
-  message: messageSchema,
+  additionalRequirements: messageSchema,
 })
 
 export type QuoteFormValues = z.infer<typeof quoteSchema>
