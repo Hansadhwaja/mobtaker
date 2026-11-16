@@ -55,3 +55,29 @@ export interface ProductsSectionType {
   viewAllButtonText: LocalizedText
   viewAllButtonUrl: string
 }
+
+
+//Quote
+export interface Quote {
+  productName: string
+  productId: string
+  fullName: string
+  companyName: string
+  businessEmail: string
+  phoneNumber: string
+  quantity: number
+  additionalRequirements: string
+  status: "pending" | "approved" | "rejected"
+  adminNotes: string
+  source: "website"
+  _id: string
+  createdAt: string
+  updatedAt: string
+  __v: number
+}
+
+export interface QuoteResponse {
+  success: boolean
+  message: string
+  data: Quote
+}
