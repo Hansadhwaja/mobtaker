@@ -138,6 +138,9 @@
   .max-container {
     @apply mx-auto w-full max-w-350 px-4 sm:px-6 lg:px-8;
   }
+  .page-container {
+    @apply py-8 sm:py-12 lg:py-16;
+  }
 }
 
 @keyframes marquee {

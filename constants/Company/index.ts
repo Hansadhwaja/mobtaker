@@ -11,11 +11,11 @@ export const primaryTextClasses: Record<Company["baseColor"], string> = {
 }
 
 export const primaryButtonClasses: Record<Company["baseColor"], string> = {
-  red: "bg-primary text-white hover:bg-primary",
-  blue: "bg-blue-800 text-white hover:bg-blue-900",
+  red: "bg-primary text-white hover:bg-primary hover:text-white",
+  blue: "bg-blue-800 text-white hover:bg-blue-900 hover:text-white",
 }
 
 export const navbarClasses: Record<Company["baseColor"], string> = {
   red: "bg-primary text-primary-foreground",
-  blue: "bg-blue-800 text-white",
+  blue: "bg-blue-800 hover:bg-blue-900 text-white",
 }

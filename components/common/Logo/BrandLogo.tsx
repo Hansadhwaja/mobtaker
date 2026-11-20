@@ -1,11 +1,13 @@
 import { Link } from "@/i18n/navigation"
+import { cn } from "cn"
 import Image from "next/image"
 
 interface Props {
   isColoured?: boolean
+  size?:string
 }
 
-const BrandLogo = ({ isColoured = false }: Props) => {
+const BrandLogo = ({ isColoured = false,size="h-8" }: Props) => {
   return (
     <Link href="/" aria-label="Mubtaker Group - Home" className="inline-flex">
       <div className="flex items-center gap-2">
@@ -18,7 +20,7 @@ const BrandLogo = ({ isColoured = false }: Props) => {
           alt="Mubtaker Group"
           width={180}
           height={60}
-          className="h-6 w-auto shrink-0 object-contain"
+          className={cn("w-auto shrink-0 object-contain", size)}
         />
 
         <p className="shrink-0 text-sm font-bold tracking-[0.12em] sm:text-base hidden md:block">

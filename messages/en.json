@@ -34,6 +34,139 @@
     }
   },
 
+  "metadata": {
+    "title": "Mubtaker Group",
+    "description": "Mubtaker Group delivers innovative solutions, products, and professional services across multiple business sectors.",
+    "keywords": [
+      "Mubtaker Group",
+      "Business Solutions",
+      "Industrial Solutions",
+      "Innovation",
+      "Global Business"
+    ],
+    "ogTitle": "Mubtaker Group | Innovative Business Solutions",
+    "ogDescription": "Discover Mubtaker Group's expertise, innovative solutions, products, and services."
+  },
+  "homeMetadata": {
+    "title": "Home",
+    "description": "Discover Mubtaker Group, our business sectors, expertise, vision, and innovative solutions.",
+    "keywords": ["Mubtaker Group", "Business Innovation", "Industrial Solutions"],
+    "ogTitle": "Mubtaker Group | Building Innovative Solutions",
+    "ogDescription": "Explore our expertise, business sectors, vision, and innovative solutions."
+  },
+  "aboutMetadata": {
+    "title": "About Us",
+    "description": "Learn about Mubtaker Group, our journey, expertise, values, and commitment to delivering innovative business solutions.",
+    "keywords": ["About Mubtaker Group", "Our Company", "Company Vision"],
+    "ogTitle": "About Mubtaker Group",
+    "ogDescription": "Discover our company, journey, expertise, and commitment to innovation."
+  },
+  "attractiveMetadata": {
+    "title": "Attractive Solutions",
+    "description": "Discover Mubtaker Group's attractive solutions and explore our innovative approach to business and industry.",
+    "keywords": ["Mubtaker Attractive", "Innovative Solutions", "Business Solutions"],
+    "ogTitle": "Attractive Solutions | Mubtaker Group",
+    "ogDescription": "Explore innovative solutions from Mubtaker Group."
+  },
+  "companyProfileMetadata": {
+    "title": "Company Profile",
+    "description": "Explore the Mubtaker Group company profile to learn about our organization, expertise, business sectors, and vision.",
+    "keywords": ["Mubtaker Company Profile", "Company Overview", "Corporate Profile"],
+    "ogTitle": "Company Profile | Mubtaker Group",
+    "ogDescription": "Discover our company, capabilities, experience, and business vision."
+  },
+  "contactMetadata": {
+    "title": "Contact Us",
+    "description": "Contact Mubtaker Group for business inquiries, partnerships, collaborations, and professional assistance.",
+    "keywords": ["Contact Mubtaker", "Business Inquiries", "Partnerships"],
+    "ogTitle": "Contact Mubtaker Group",
+    "ogDescription": "Connect with our team for business inquiries and partnership opportunities."
+  },
+  "founderMetadata": {
+    "title": "Our Founder",
+    "description": "Meet the founder of Mubtaker Group and discover the vision, leadership, and ideas behind the organization.",
+    "keywords": ["Mubtaker Founder", "Leadership", "Company Founder"],
+    "ogTitle": "Our Founder | Mubtaker Group",
+    "ogDescription": "Discover the leadership and vision behind Mubtaker Group."
+  },
+  "innovatorMetadata": {
+    "title": "Innovator",
+    "description": "Discover the innovative thinking, ideas, and initiatives that drive Mubtaker Group forward.",
+    "keywords": ["Innovation", "Innovator", "Mubtaker Innovation"],
+    "ogTitle": "Innovator | Mubtaker Group",
+    "ogDescription": "Explore the ideas and innovation driving Mubtaker Group."
+  },
+  "investmentMetadata": {
+    "title": "Investment",
+    "description": "Explore investment opportunities, strategic initiatives, and business growth opportunities with Mubtaker Group.",
+    "keywords": ["Mubtaker Investment", "Investment Opportunities", "Business Growth"],
+    "ogTitle": "Investment | Mubtaker Group",
+    "ogDescription": "Discover investment opportunities and strategic business initiatives."
+  },
+  "medicsMetadata": {
+    "title": "Medics",
+    "description": "Explore Mubtaker Group's medical solutions, healthcare-related offerings, and medical industry initiatives.",
+    "keywords": ["Medical Solutions", "Healthcare", "Medical Equipment", "Mubtaker Medics"],
+    "ogTitle": "Medics | Mubtaker Group",
+    "ogDescription": "Discover our medical solutions and healthcare-related offerings."
+  },
+  "partnersMetadata": {
+    "title": "Our Partners",
+    "description": "Discover Mubtaker Group's strategic partners and the collaborations that support our business initiatives.",
+    "keywords": ["Mubtaker Partners", "Strategic Partnerships", "Business Collaborations"],
+    "ogTitle": "Our Partners | Mubtaker Group",
+    "ogDescription": "Meet our partners and discover the value of our collaborations."
+  },
+  "projectsMetadata": {
+    "title": "Our Projects",
+    "description": "Explore Mubtaker Group's projects, initiatives, and work across different business sectors.",
+    "keywords": ["Mubtaker Projects", "Business Projects", "Company Initiatives"],
+    "ogTitle": "Our Projects | Mubtaker Group",
+    "ogDescription": "Discover our projects, initiatives, and business achievements."
+  },
+  "servicesMetadata": {
+    "title": "Our Services",
+    "description": "Explore the services and professional solutions offered by Mubtaker Group across different industries.",
+    "keywords": ["Mubtaker Services", "Professional Services", "Industrial Solutions"],
+    "ogTitle": "Our Services | Mubtaker Group",
+    "ogDescription": "Discover our services and solutions for businesses and industries."
+  },
+  "serviceDetailMetadata": {
+    "title": "Our Services",
+    "description": "Explore professional services and innovative solutions offered by Mubtaker Group.",
+    "keywords": ["Mubtaker Services", "Business Solutions"],
+    "ogTitle": "Our Services | Mubtaker Group",
+    "ogDescription": "Discover our professional services and solutions."
+  },
+  "shopMetadata": {
+    "title": "Our Products",
+    "description": "Explore Mubtaker Group's product portfolio and discover products designed to meet diverse business and industry requirements.",
+    "keywords": ["Mubtaker Products", "Product Portfolio", "Industrial Products"],
+    "ogTitle": "Our Products | Mubtaker Group",
+    "ogDescription": "Explore our product portfolio and find solutions for your requirements."
+  },
+  "productDetailMetadata": {
+    "title": "Our Products",
+    "description": "Discover products offered by Mubtaker Group and explore their features and specifications.",
+    "keywords": ["Mubtaker Products", "Product Specifications"],
+    "ogTitle": "Our Products | Mubtaker Group",
+    "ogDescription": "Explore product details and specifications from Mubtaker Group."
+  },
+  "loginMetadata": {
+    "title": "Login",
+    "description": "Sign in to your Mubtaker Group account.",
+    "keywords": ["Mubtaker Login", "Account Login"],
+    "ogTitle": "Login | Mubtaker Group",
+    "ogDescription": "Sign in to access your Mubtaker Group account."
+  },
+  "registerMetadata": {
+    "title": "Create Account",
+    "description": "Create your Mubtaker Group account and get started.",
+    "keywords": ["Mubtaker Registration", "Create Account"],
+    "ogTitle": "Create Account | Mubtaker Group",
+    "ogDescription": "Register for a Mubtaker Group account."
+  },
+
   "errorPage": {
     "errorCode": "Error 500",
     "title": "Something went wrong",

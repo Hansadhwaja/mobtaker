@@ -7,6 +7,9 @@ import { getMedicsCms } from "@/lib/api/server/cms/medics"
 import { getShopCms } from "@/lib/api/server/cms/shop"
 import { getLocalizedText } from "@/utils/language/localization"
 import { notFound } from "next/navigation"
+import { getPageMetadata } from "@/config/metadata"
+
+export const generateMetadata = () => getPageMetadata("medics")
 
 const MedicsCompanyPage = async () => {
   const [medicsDataRes, productsSectionRes] = await Promise.all([

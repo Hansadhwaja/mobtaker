@@ -4,6 +4,9 @@ import ServiceFeatures from "@/components/Services/Features/ServiceFeatures"
 import { getServiceCms } from "@/lib/api/server/cms/service"
 import { getLocalizedText } from "@/utils/language/localization"
 import { getTranslations } from "next-intl/server"
+import { getPageMetadata } from "@/config/metadata"
+
+export const generateMetadata = () => getPageMetadata("services")
 
 const ServicePage = async () => {
   const t = await getTranslations("services")

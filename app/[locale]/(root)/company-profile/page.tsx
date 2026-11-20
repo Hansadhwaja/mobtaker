@@ -2,9 +2,12 @@ import CTASection from "@/components/common/CTA"
 import PageHeader from "@/components/common/Header/PageHeader"
 import WhatGuidesUsSection from "@/components/CompanyProfile/WhatGuidesUsSection"
 import WhoWeAreSection from "@/components/CompanyProfile/WhoWeAreSection"
+import { getPageMetadata } from "@/config/metadata"
 import { getCompanyCms } from "@/lib/api/server/cms/company"
 import { getLocalizedText } from "@/utils/language/localization"
 import { getTranslations } from "next-intl/server"
+
+export const generateMetadata = () => getPageMetadata("companyProfile")
 
 const CompanyProfilePage = async () => {
   const t = await getTranslations("companyProfile")

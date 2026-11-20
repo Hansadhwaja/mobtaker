@@ -8,6 +8,9 @@ import ServiceSection from "@/components/Services"
 import { getInnovatorCms } from "@/lib/api/server/cms/innovator"
 import { getLocalizedText } from "@/utils/language/localization"
 import { getServiceCms } from "@/lib/api/server/cms/service"
+import { getPageMetadata } from "@/config/metadata"
+
+export const generateMetadata = () => getPageMetadata("innovator")
 
 const InnovatorCompanyPage = async () => {
   const [innovatorDataRes, servicesCmsRes] = await Promise.all([

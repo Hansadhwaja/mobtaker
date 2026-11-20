@@ -1,4 +1,5 @@
 import Image from "next/image"
+
 import {
   Card,
   CardContent,
@@ -32,8 +33,10 @@ const CompanyDetails = async ({ data }: Props) => {
   ])
 
   return (
+    <section className="page-container">
     <Card className="overflow-hidden rounded-2xl border-border/60 bg-card p-0 shadow-sm">
       <div className="flex flex-col md:flex-row">
+        {/* Image */}
         <div className="relative min-h-64 w-full md:min-h-full md:w-[42%]">
           <Image
             src={data.image}
@@ -45,6 +48,7 @@ const CompanyDetails = async ({ data }: Props) => {
           />
         </div>
 
+        {/* Content */}
         <div className="flex-1 p-6 sm:p-8 lg:p-10">
           <CardHeader className="space-y-4 p-0">
             <CardTitle className="text-2xl leading-tight font-semibold tracking-tight sm:text-3xl">
@@ -56,9 +60,9 @@ const CompanyDetails = async ({ data }: Props) => {
             </CardDescription>
           </CardHeader>
 
-          <CardContent className="mt-6 space-y-5 p-0">
+          <CardContent className="mt-6 space-y-6 p-0">
             {/* Headquarters */}
-            <div className="space-y-2">
+            <div className="space-y-3">
               <h3 className="text-sm font-semibold">{t("headquarters")}</h3>
 
               <div className="flex items-start gap-2 text-sm leading-6 text-muted-foreground">
@@ -70,7 +74,7 @@ const CompanyDetails = async ({ data }: Props) => {
             <div className="h-px bg-border" />
 
             {/* Sectors */}
-            <div className="space-y-2">
+            <div className="space-y-3">
               <h3 className="text-sm font-semibold">{t("sectorsTitle")}</h3>
 
               <div className="flex flex-wrap gap-2">
@@ -89,6 +93,7 @@ const CompanyDetails = async ({ data }: Props) => {
         </div>
       </div>
     </Card>
+    </section>
   )
 }
 

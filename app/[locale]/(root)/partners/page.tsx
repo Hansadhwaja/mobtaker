@@ -4,6 +4,9 @@ import PartnersList from "@/components/Partners/PartnersList"
 import { getPartnersCms } from "@/lib/api/server/cms/partners"
 import { getLocalizedText } from "@/utils/language/localization"
 import { getTranslations } from "next-intl/server"
+import { getPageMetadata } from "@/config/metadata"
+
+export const generateMetadata = () => getPageMetadata("partners")
 
 const PartnersPage = async () => {
   const t = await getTranslations("partners")

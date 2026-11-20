@@ -3,6 +3,9 @@ import ShopSection from "@/components/Shop/ShopSection"
 import { getShopCms } from "@/lib/api/server/cms/shop"
 import { getLocalizedText } from "@/utils/language/localization"
 import { getTranslations } from "next-intl/server"
+import { getPageMetadata } from "@/config/metadata"
+
+export const generateMetadata = () => getPageMetadata("shop")
 
 const ShopPage = async () => {
   const t = await getTranslations("shop")

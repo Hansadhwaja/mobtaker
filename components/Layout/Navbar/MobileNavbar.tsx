@@ -17,10 +17,16 @@ import {
 import { navItems } from "@/constants/Navbar"
 import { Link, usePathname } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
+import { navbarClasses } from "@/constants/Company"
 
 const MobileNavbar = () => {
   const t = useTranslations("common.nav")
   const pathname = usePathname()
+
+  const isAttractive = pathname.startsWith("/attractive")
+
+  const navbarClass = isAttractive ? navbarClasses.blue : navbarClasses.red
+
   const [open, setOpen] = useState(false)
 
   return (
@@ -167,7 +173,7 @@ const MobileNavbar = () => {
                   render={
                     <Link href="/register" onClick={() => setOpen(false)} />
                   }
-                  className="w-full rounded-full"
+                  className={cn("w-full rounded-full", navbarClass)}
                 >
                   {t("getStarted")}
                 </Button>

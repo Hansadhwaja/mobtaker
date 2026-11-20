@@ -28,7 +28,7 @@ const CompanyVision = async ({ data }: Props) => {
   const icons = [Target, TrendingUp]
 
   return (
-    <section className="py-16 sm:py-20 lg:py-28">
+    <section className="page-container">
       <div className="space-y-10 sm:space-y-12">
         {/* Section Introduction */}
         <div className="mx-auto max-w-4xl space-y-4 text-center">
@@ -71,19 +71,7 @@ const CompanyVision = async ({ data }: Props) => {
           })}
         </div>
 
-        {/* Larger Informative Image */}
-        <div className="relative overflow-hidden rounded-2xl border border-border/50 bg-muted shadow-sm sm:rounded-3xl">
-          <Image
-            src={data.image}
-            alt={title}
-            width={800}
-            height={600}
-            priority
-            className="h-full w-full object-cover"
-          />
-        </div>
-
-        {/* Investment Strategy */}
+        {/* Plan Statement */}
         <div className="flex flex-col gap-3 border-s-2 border-primary ps-5 sm:ps-7">
           <p className="text-sm font-semibold tracking-[0.2em] text-primary uppercase">
             {t("planEyebrow")}
@@ -92,6 +80,17 @@ const CompanyVision = async ({ data }: Props) => {
           <h3 className="max-w-3xl text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl">
             {t("planTitle")}
           </h3>
+        </div>
+
+        {/* Informative Image */}
+        <div className="relative overflow-hidden rounded-2xl border border-border/50 bg-muted shadow-sm sm:rounded-3xl">
+          <Image
+            src={data.image}
+            alt={title}
+            width={800}
+            height={600}
+            className="h-full w-full object-cover"
+          />
         </div>
       </div>
     </section>

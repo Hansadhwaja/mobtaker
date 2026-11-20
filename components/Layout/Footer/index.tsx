@@ -18,7 +18,7 @@ const Footer = async () => {
           <div className="flex flex-col gap-6">
             <BrandLogo isColoured />
 
-            <p className="max-w-sm text-sm leading-7 text-secondary-foreground/75">
+            <p className="max-w-sm text-base leading-7 text-secondary-foreground/75">
               {t("description")}
             </p>
 
@@ -45,7 +45,7 @@ const Footer = async () => {
           <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
             {footerLinks.map((section) => (
               <div key={section.key}>
-                <h3 className="mb-5 text-sm font-semibold tracking-wide">
+                <h3 className="mb-5 text-sm font-semibold tracking-wide uppercase">
                   {t(section.key)}
                 </h3>
 

@@ -1,3 +1,7 @@
+import type { Metadata } from "next"
+import { getTranslations } from "next-intl/server"
+import { notFound } from "next/navigation"
+
 import PageHeader from "@/components/common/Header/PageHeader"
 import ImageCarousel from "@/components/common/Image/ImageCarousel"
 import ProductDescription from "@/components/Shop/Product/Details/ProductDescription"
@@ -6,13 +10,52 @@ import ProductSpecification from "@/components/Shop/Product/Details/ProductSpeci
 import RelatedProduct from "@/components/Shop/Product/RelatedProduct"
 import { getProductDetails } from "@/lib/api/server/cms/shop"
 import { getLocalizedText } from "@/utils/language/localization"
-import { getTranslations } from "next-intl/server"
-import { notFound } from "next/navigation"
 
 interface Props {
   params: Promise<{
     slug: string
   }>
+}
+
+export async function generateMetadata({
+  params,
+}: Props): Promise<Metadata> {
+  const { slug } = await params
+
+  const [response, t] = await Promise.all([
+    getProductDetails(slug),
+    getTranslations("productDetailMetadata"),
+  ])
+
+  const product = response?.data
+
+  if (!product) {
+    return {
+      title: t("title"),
+      description: t("description"),
+      robots: {
+        index: false,
+        follow: false,
+      },
+    }
+  }
+
+  const name = await getLocalizedText(product.name)
+
+  return {
+    title: name,
+    description: t("description", { product: name }),
+    openGraph: {
+      type: "website",
+      title: name,
+      description: t("description", { product: name }),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: name,
+      description: t("description", { product: name }),
+    },
+  }
 }
 
 const ProductDetailsPage = async ({ params }: Props) => {
@@ -40,19 +83,16 @@ const ProductDetailsPage = async ({ params }: Props) => {
         align="left"
       />
 
-      {/* Product Overview */}
       <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-2">
         <ImageCarousel images={product.images} alt={name} />
         <ProductInformation product={product} />
       </div>
 
-      {/* Description & Specifications */}
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
         <ProductDescription product={product} />
         <ProductSpecification product={product} />
       </div>
 
-      {/* Related Products */}
       <RelatedProduct />
     </section>
   )

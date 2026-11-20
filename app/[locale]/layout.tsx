@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { Geist_Mono, Inter, Space_Grotesk } from "next/font/google"
 import { notFound } from "next/navigation"
 import { NextIntlClientProvider, hasLocale } from "next-intl"
@@ -10,6 +11,10 @@ import { cn } from "@/lib/utils"
 import { routing } from "@/i18n/routing"
 import { Toaster } from "@/components/ui/toast"
 import ServicesProvider from "@/providers/Service/ServicesProvider"
+
+import { getLayoutMetadata } from "@/config/metadata"
+
+export const generateMetadata = getLayoutMetadata
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],

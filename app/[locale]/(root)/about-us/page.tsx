@@ -11,6 +11,9 @@ import CTASection from "@/components/common/CTA"
 import PageHeader from "@/components/common/Header/PageHeader"
 import { getAboutCms } from "@/lib/api/server/cms/about"
 import { getLocalizedText } from "@/utils/language/localization"
+import { getPageMetadata } from "@/config/metadata"
+
+export const generateMetadata = () => getPageMetadata("about")
 
 const AboutUsPage = async () => {
   const t = await getTranslations("about")

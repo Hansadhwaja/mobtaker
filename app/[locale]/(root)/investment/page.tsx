@@ -7,6 +7,9 @@ import InvestmentFeaturesSection from "@/components/Investment/Feature/Investmen
 import { getInvestmentCms } from "@/lib/api/server/cms/investment"
 import { getLocalizedText } from "@/utils/language/localization"
 import { getTranslations } from "next-intl/server"
+import { getPageMetadata } from "@/config/metadata"
+
+export const generateMetadata = () => getPageMetadata("investment")
 
 const InvestmentPage = async () => {
   const t = await getTranslations("investment")

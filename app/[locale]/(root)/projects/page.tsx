@@ -4,6 +4,9 @@ import ProjectsList from "@/components/Projects/ProjectsList"
 import { getProjectsCms } from "@/lib/api/server/cms/projects"
 import { getLocalizedText } from "@/utils/language/localization"
 import { getTranslations } from "next-intl/server"
+import { getPageMetadata } from "@/config/metadata"
+
+export const generateMetadata = () => getPageMetadata("projects")
 
 const ProjectsPage = async () => {
   const t = await getTranslations("projects")

@@ -1,8 +1,11 @@
 import PageHeader from "@/components/common/Header/PageHeader"
 import ContactSection from "@/components/Contact/ContactSection"
+import { getPageMetadata } from "@/config/metadata"
 import { getContactCms } from "@/lib/api/server/cms/contact"
 import { getLocalizedText } from "@/utils/language/localization"
 import { getTranslations } from "next-intl/server"
+
+export const generateMetadata = () => getPageMetadata("contact")
 
 const ContactPage = async () => {
   const t = await getTranslations("contact")

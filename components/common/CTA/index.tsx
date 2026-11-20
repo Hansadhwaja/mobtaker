@@ -27,7 +27,7 @@ const CTASection = async ({ baseColor = "red" }: Props) => {
     ])
 
   return (
-    <section className="py-12 sm:py-16 lg:py-20">
+    <section className="page-container">
       <div className="relative isolate overflow-hidden rounded-2xl bg-primary sm:rounded-3xl">
         {/* Background image */}
         <Image

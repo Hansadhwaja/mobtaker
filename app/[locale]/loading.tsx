@@ -1,8 +1,9 @@
 import { useTranslations } from "next-intl";
 import { LoaderCircle } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 
-export default function Loading() {
-  const t = useTranslations("loadingPage");
+export default async function Loading() {
+  const t = await getTranslations("loadingPage");
 
   return (
     <div className="flex min-h-[70vh] flex-col items-center justify-center gap-4">

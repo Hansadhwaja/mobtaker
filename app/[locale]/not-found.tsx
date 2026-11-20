@@ -1,11 +1,10 @@
-import { useTranslations } from "next-intl"
 import { ArrowRight, SearchX } from "lucide-react"
-
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
+import { getTranslations } from "next-intl/server"
 
-export default function NotFound() {
-  const t = useTranslations("notFoundPage")
+export default async function NotFound() {
+  const t = await getTranslations("notFoundPage")
 
   return (
     <main className="flex min-h-[70vh] flex-col items-center justify-center px-6 text-center">

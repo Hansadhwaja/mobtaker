@@ -8,6 +8,9 @@ import ProductSection from "@/components/Shop/Product/ProductSection"
 import { getAttractiveCms } from "@/lib/api/server/cms/attractive"
 import { getLocalizedText } from "@/utils/language/localization"
 import { getShopCms } from "@/lib/api/server/cms/shop"
+import { getPageMetadata } from "@/config/metadata"
+
+export const generateMetadata = () => getPageMetadata("attractive")
 
 const AttractiveCompanyPage = async () => {
   const [attractiveDataRes, productsSectionRes] = await Promise.all([

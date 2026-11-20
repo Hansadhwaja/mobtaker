@@ -51,7 +51,7 @@ const ServiceDropdown = ({
       </DropdownMenuTrigger>
 
       <DropdownMenuContent
-        align={isMobile ? "end" : "start"}
+        align={isMobile ? "end" : "center"}
         sideOffset={8}
         className={cn(
           "overflow-y-auto",

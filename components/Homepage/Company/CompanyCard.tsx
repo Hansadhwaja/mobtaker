@@ -61,18 +61,20 @@ const CompanyCard = async ({ company }: CompanyCardProps) => {
         <p className="text-sm leading-7 text-muted-foreground">{description}</p>
       </CardContent>
 
-      <CardFooter className="relative z-10 justify-center px-6 pt-6 pb-6 sm:px-8 sm:pb-8">
+      <CardFooter className="relative z-10 justify-center py-6">
         <Button
+          size={"lg"}
           variant="outline"
-          className="group/button gap-2 font-semibold"
+          className={cn(
+            "group/button gap-2 font-semibold",
+            primaryButtonClasses[company.color]
+          )}
           nativeButton={false}
-          render={
-            <Link href={company.websiteUrl}>
-              {homepageT("explore")}
-              <ArrowUpRight className="size-4 transition-transform group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5 rtl:rotate-[-90deg]" />
-            </Link>
-          }
-        />
+          render={<Link href={company.websiteUrl} />}
+        >
+          {homepageT("explore")}
+          <ArrowUpRight className="size-4 transition-transform group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5 rtl:-rotate-90" />
+        </Button>
       </CardFooter>
     </Card>
   )
