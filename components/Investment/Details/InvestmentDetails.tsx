@@ -14,7 +14,7 @@ const InvestmentDetails = async ({ data }: Props) => {
   ])
 
   return (
-    <section className="py-12 md:py-20">
+    <section className="page-container">
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         {/* Content */}
         <div className="space-y-6">

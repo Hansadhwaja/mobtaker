@@ -14,7 +14,7 @@ const StatsList = async ({ data }: Props) => {
   ])
 
   return (
-    <section className="py-16 sm:py-20 lg:py-24">
+    <section className="page-container">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 max-w-2xl sm:mb-14">
           <div className="mb-4 flex items-center gap-3">

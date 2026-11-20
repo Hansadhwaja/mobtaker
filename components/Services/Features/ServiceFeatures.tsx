@@ -8,7 +8,7 @@ interface Props {
 
 const ServiceFeatures = ({ features }: Props) => {
   return (
-    <section className="py-12 sm:py-16 lg:py-20">
+    <section className="page-container">
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {features.map((feature) => {
           const Icon = getLucideIcon(feature.icon)

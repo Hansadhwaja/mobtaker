@@ -39,10 +39,10 @@ const ObjectivesSection = async ({ data }: Props) => {
   ])
 
   return (
-    <section className="relative overflow-hidden py-16 md:py-24">
+    <section className="relative overflow-hidden page-container">
       <div className="pointer-events-none absolute inset-y-0 start-0 -z-10 w-1/2 bg-gradient-to-r from-primary/[0.04] to-transparent rtl:bg-gradient-to-l" />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="max-container">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
           {/* Introduction */}
           <div className="flex flex-col justify-center">

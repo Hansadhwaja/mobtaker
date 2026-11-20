@@ -17,7 +17,7 @@ const InvestmentFactorsSection = async ({ data }: Props) => {
     ])
 
   return (
-    <section className="py-12 md:py-20">
+    <section className="page-container">
       <div className="space-y-10">
         <div className="max-w-3xl space-y-4">
           <p className="text-sm font-semibold tracking-[0.18em] text-primary uppercase">

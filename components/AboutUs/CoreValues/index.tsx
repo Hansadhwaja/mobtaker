@@ -15,10 +15,10 @@ const CoreValuesSection = async ({ data }: Props) => {
   ])
 
   return (
-    <section className="relative overflow-hidden py-16 md:py-24">
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-72 bg-gradient-to-b from-primary/[0.04] to-transparent" />
+    <section className="relative overflow-hidden page-container">
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-72 bg-linear-to-b from-primary/4 to-transparent" />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="max-container">
         <div className="mx-auto mb-12 max-w-2xl text-center md:mb-16">
           <span className="inline-flex items-center rounded-full border border-primary/15 bg-primary/[0.06] px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-primary uppercase">
             {tagline}

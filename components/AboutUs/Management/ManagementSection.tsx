@@ -22,8 +22,8 @@ const ManagementSection = async ({ leader, management }: Props) => {
     ])
 
   return (
-    <section className="overflow-hidden py-16 md:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="overflow-hidden page-container">
+      <div>
         <LeaderShipSection leader={leader} />
 
         <div className="mx-auto my-12 h-px max-w-3xl bg-border" />

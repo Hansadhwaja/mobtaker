@@ -25,8 +25,8 @@ const HistorySection = async ({ data }: Props) => {
   ])
 
   return (
-    <section className="py-16 md:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="page-container">
+      <div>
         <div className="mb-10 max-w-2xl">
           <span className="inline-flex rounded-full border border-primary/15 bg-primary/[0.06] px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-primary uppercase">
             {tagline}

@@ -29,7 +29,7 @@ const ServiceSection = async ({
   const hasMoreServices = services.length > limit
 
   return (
-    <section className="py-12 sm:py-16 lg:py-20">
+    <section className="page-container">
       <div className="mb-8 flex flex-col items-center justify-center gap-3 text-center sm:mb-10">
         <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
           {title}
