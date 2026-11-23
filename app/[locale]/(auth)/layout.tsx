@@ -10,7 +10,7 @@ interface Props {
 const AuthLayout = ({ children }: Props) => {
   return (
     <main className="flex h-dvh flex-col overflow-hidden bg-muted/30">
-      <TopBanner />
+      <TopBanner user={null} />
 
       <section className="max-container flex min-h-0 flex-1 flex-col overflow-y-auto py-5">
         <div className="grid min-h-full flex-1 overflow-y-auto bg-background shadow-xl sm:rounded-2xl lg:grid-cols-2 lg:rounded-3xl">
