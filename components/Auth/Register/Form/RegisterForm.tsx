@@ -28,6 +28,8 @@ const RegisterForm = ({ onSubmit, isLoading }: Props) => {
     defaultValues: {
       name: "",
       email: "",
+      phoneNumber: "",
+      companyName: "",
       password: "",
       confirmPassword: "",
       acceptTerms: false,
@@ -50,63 +52,98 @@ const RegisterForm = ({ onSubmit, isLoading }: Props) => {
 
   return (
     <form onSubmit={handleSubmit(onFormSubmit)} className="space-y-3.5">
-      <FormField
-        control={control}
-        name="name"
-        label={t("fields.name.label")}
-        render={(field) => (
-          <Input
-            {...field}
-            autoComplete="name"
-            placeholder={t("fields.name.placeholder")}
-            className="h-11"
-          />
-        )}
-      />
+      {/* Form Fields */}
+      <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-2">
+        <FormField
+          control={control}
+          name="name"
+          label={t("fields.name.label")}
+          render={(field) => (
+            <Input
+              {...field}
+              autoComplete="name"
+              placeholder={t("fields.name.placeholder")}
+              className="h-11"
+            />
+          )}
+        />
 
-      <FormField
-        control={control}
-        name="email"
-        label={t("fields.email.label")}
-        render={(field) => (
-          <Input
-            {...field}
-            type="email"
-            autoComplete="email"
-            placeholder={t("fields.email.placeholder")}
-            className="h-11"
-          />
-        )}
-      />
+        <FormField
+          control={control}
+          name="email"
+          label={t("fields.email.label")}
+          render={(field) => (
+            <Input
+              {...field}
+              type="email"
+              autoComplete="email"
+              placeholder={t("fields.email.placeholder")}
+              className="h-11"
+            />
+          )}
+        />
 
-      <FormField
-        control={control}
-        name="password"
-        label={t("fields.password.label")}
-        render={(field) => (
-          <PasswordInput
-            {...field}
-            autoComplete="new-password"
-            placeholder={t("fields.password.placeholder")}
-            className="h-11"
-          />
-        )}
-      />
+        <FormField
+          control={control}
+          name="phoneNumber"
+          label={t("fields.phone.label")}
+          required={false}
+          render={(field) => (
+            <Input
+              {...field}
+              type="tel"
+              autoComplete="tel"
+              placeholder={t("fields.phone.placeholder")}
+              className="h-11"
+            />
+          )}
+        />
 
-      <FormField
-        control={control}
-        name="confirmPassword"
-        label={t("fields.confirmPassword.label")}
-        render={(field) => (
-          <PasswordInput
-            {...field}
-            autoComplete="new-password"
-            placeholder={t("fields.confirmPassword.placeholder")}
-            className="h-11"
-          />
-        )}
-      />
+        <FormField
+          control={control}
+          name="companyName"
+          label={t("fields.companyName.label")}
+          required={false}
+          render={(field) => (
+            <Input
+              {...field}
+              autoComplete="organization"
+              placeholder={t("fields.companyName.placeholder")}
+              className="h-11"
+            />
+          )}
+        />
 
+        <FormField
+          control={control}
+          name="password"
+          label={t("fields.password.label")}
+          render={(field) => (
+            <PasswordInput
+              {...field}
+              autoComplete="new-password"
+              placeholder={t("fields.password.placeholder")}
+              className="h-11"
+            />
+          )}
+        />
+
+        <FormField
+          control={control}
+          name="confirmPassword"
+          label={t("fields.confirmPassword.label")}
+          render={(field) => (
+            <PasswordInput
+              {...field}
+              autoComplete="new-password"
+              placeholder={t("fields.confirmPassword.placeholder")}
+              className="h-11"
+            />
+          )}
+        />
+      </div>
+
+      {/* Terms & Conditions */}
       <FormField
         control={control}
         name="acceptTerms"
@@ -146,6 +183,7 @@ const RegisterForm = ({ onSubmit, isLoading }: Props) => {
         )}
       />
 
+      {/* Submit */}
       <Button
         type="submit"
         disabled={!isValid || isLoading}

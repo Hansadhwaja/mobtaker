@@ -1,15 +1,16 @@
 import { ReactNode } from "react"
-import TopBar from "@/components/Layout/Navbar/TopBar"
 import Footer from "@/components/Layout/Footer"
+import Navbar from "@/components/Layout/Navbar"
 
 interface Props {
   children: ReactNode
 }
 
-const RootLayout = ({ children }: Props) => {
+const RootLayout = async ({ children }: Props) => {
+ 
   return (
     <main>
-      <TopBar />
+      <Navbar  />
       {children}
       <Footer />
     </main>

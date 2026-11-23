@@ -40,6 +40,7 @@ async function requestData<TResponse, TBody = unknown>(
 
   const response = await fetch(url, {
     method,
+    credentials: "include",
     ...options,
     headers: {
       Accept: "application/json",

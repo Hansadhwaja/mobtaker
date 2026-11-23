@@ -8,19 +8,22 @@ import { navItems } from "@/constants/Navbar"
 import { Link, usePathname } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 import { navbarClasses } from "@/constants/Company"
+import type { AuthUser } from "@/types"
 
-const DesktopNavigation = () => {
+interface DesktopNavigationProps {
+  user: AuthUser | null
+}
+
+const DesktopNavigation = ({ user }: DesktopNavigationProps) => {
   const t = useTranslations("common.nav")
   const pathname = usePathname()
 
   const isAttractive = pathname.startsWith("/attractive")
-
   const navbarClass = isAttractive ? navbarClasses.blue : navbarClasses.red
 
   return (
     <nav className="hidden border-b border-border bg-background md:block">
       <div className="max-container flex items-center justify-between gap-6 py-3 sm:py-4">
-        {/* Main Navigation */}
         <div className="flex flex-1 items-center justify-center gap-6 lg:gap-8">
           {navItems.map((item) => {
             const isActive =
@@ -53,24 +56,28 @@ const DesktopNavigation = () => {
 
         {/* Authentication Actions */}
         <div className="flex shrink-0 items-center gap-2">
-          <Button
-            nativeButton={false}
-            render={<Link href="/login" />}
-            variant="ghost"
-            size="sm"
-            className="h-10 rounded-full px-3"
-          >
-            {t("login")}
-          </Button>
+          {!user && (
+            <>
+              <Button
+                nativeButton={false}
+                render={<Link href="/login" />}
+                variant="ghost"
+                size="sm"
+                className="h-10 rounded-full px-3"
+              >
+                {t("login")}
+              </Button>
 
-          <Button
-            nativeButton={false}
-            render={<Link href="/register" />}
-            size="sm"
-            className={cn("h-10 rounded-full px-3", navbarClass)}
-          >
-            {t("getStarted")}
-          </Button>
+              <Button
+                nativeButton={false}
+                render={<Link href="/register" />}
+                size="sm"
+                className={cn("h-10 rounded-full px-3", navbarClass)}
+              >
+                {t("getStarted")}
+              </Button>
+            </>
+          )}
         </div>
       </div>
     </nav>

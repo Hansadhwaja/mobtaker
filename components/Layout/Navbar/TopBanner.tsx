@@ -10,8 +10,14 @@ import { ModeToggle } from "@/components/common/Theme/ModeToggle"
 import MobileNavbar from "./MobileNavbar"
 import { navbarClasses } from "@/constants/Company"
 import { cn } from "cn"
+import { AuthUser } from "@/types"
+import ProfileMenu from "@/components/Profile/ProfileMenu"
 
-const TopBanner = () => {
+interface Props {
+  user: AuthUser | null
+}
+
+const TopBanner = ({ user }: Props) => {
   const t = useTranslations("common.nav")
   const pathname = usePathname()
 
@@ -31,7 +37,8 @@ const TopBanner = () => {
         <div className="flex shrink-0 items-center gap-2">
           <ModeToggle />
           <LanguageSwitcher />
-          <MobileNavbar />
+          {user && <ProfileMenu user={user} />}
+          <MobileNavbar user={user} />
         </div>
       </div>
     </section>

@@ -18,8 +18,13 @@ import { navItems } from "@/constants/Navbar"
 import { Link, usePathname } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 import { navbarClasses } from "@/constants/Company"
+import { AuthUser } from "@/types"
 
-const MobileNavbar = () => {
+interface Props {
+  user: AuthUser | null
+}
+
+const MobileNavbar = ({ user }: Props) => {
   const t = useTranslations("common.nav")
   const pathname = usePathname()
 
@@ -158,26 +163,30 @@ const MobileNavbar = () => {
                   </Link>
                 )
               })}
-              <div className="mt-6 grid grid-cols-2 gap-3 border-t border-border pt-5">
-                <Button
-                  nativeButton={false}
-                  render={<Link href="/login" onClick={() => setOpen(false)} />}
-                  variant="outline"
-                  className="w-full rounded-full"
-                >
-                  {t("login")}
-                </Button>
+              {!user && (
+                <div className="mt-6 grid grid-cols-2 gap-3 border-t border-border pt-5">
+                  <Button
+                    nativeButton={false}
+                    render={
+                      <Link href="/login" onClick={() => setOpen(false)} />
+                    }
+                    variant="outline"
+                    className="w-full rounded-full"
+                  >
+                    {t("login")}
+                  </Button>
 
-                <Button
-                  nativeButton={false}
-                  render={
-                    <Link href="/register" onClick={() => setOpen(false)} />
-                  }
-                  className={cn("w-full rounded-full", navbarClass)}
-                >
-                  {t("getStarted")}
-                </Button>
-              </div>
+                  <Button
+                    nativeButton={false}
+                    render={
+                      <Link href="/register" onClick={() => setOpen(false)} />
+                    }
+                    className={cn("w-full rounded-full", navbarClass)}
+                  >
+                    {t("getStarted")}
+                  </Button>
+                </div>
+              )}
             </nav>
           </div>
         </SheetContent>

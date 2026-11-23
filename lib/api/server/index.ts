@@ -1,4 +1,4 @@
-type FetchDataOptions = {
+export type FetchDataOptions = {
   params?: Record<string, string | number | boolean | undefined>
   options?: RequestInit
 }

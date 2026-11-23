@@ -50,7 +50,11 @@
   "homeMetadata": {
     "title": "Home",
     "description": "Discover Mubtaker Group, our business sectors, expertise, vision, and innovative solutions.",
-    "keywords": ["Mubtaker Group", "Business Innovation", "Industrial Solutions"],
+    "keywords": [
+      "Mubtaker Group",
+      "Business Innovation",
+      "Industrial Solutions"
+    ],
     "ogTitle": "Mubtaker Group | Building Innovative Solutions",
     "ogDescription": "Explore our expertise, business sectors, vision, and innovative solutions."
   },
@@ -64,14 +68,22 @@
   "attractiveMetadata": {
     "title": "Attractive Solutions",
     "description": "Discover Mubtaker Group's attractive solutions and explore our innovative approach to business and industry.",
-    "keywords": ["Mubtaker Attractive", "Innovative Solutions", "Business Solutions"],
+    "keywords": [
+      "Mubtaker Attractive",
+      "Innovative Solutions",
+      "Business Solutions"
+    ],
     "ogTitle": "Attractive Solutions | Mubtaker Group",
     "ogDescription": "Explore innovative solutions from Mubtaker Group."
   },
   "companyProfileMetadata": {
     "title": "Company Profile",
     "description": "Explore the Mubtaker Group company profile to learn about our organization, expertise, business sectors, and vision.",
-    "keywords": ["Mubtaker Company Profile", "Company Overview", "Corporate Profile"],
+    "keywords": [
+      "Mubtaker Company Profile",
+      "Company Overview",
+      "Corporate Profile"
+    ],
     "ogTitle": "Company Profile | Mubtaker Group",
     "ogDescription": "Discover our company, capabilities, experience, and business vision."
   },
@@ -99,35 +111,56 @@
   "investmentMetadata": {
     "title": "Investment",
     "description": "Explore investment opportunities, strategic initiatives, and business growth opportunities with Mubtaker Group.",
-    "keywords": ["Mubtaker Investment", "Investment Opportunities", "Business Growth"],
+    "keywords": [
+      "Mubtaker Investment",
+      "Investment Opportunities",
+      "Business Growth"
+    ],
     "ogTitle": "Investment | Mubtaker Group",
     "ogDescription": "Discover investment opportunities and strategic business initiatives."
   },
   "medicsMetadata": {
     "title": "Medics",
     "description": "Explore Mubtaker Group's medical solutions, healthcare-related offerings, and medical industry initiatives.",
-    "keywords": ["Medical Solutions", "Healthcare", "Medical Equipment", "Mubtaker Medics"],
+    "keywords": [
+      "Medical Solutions",
+      "Healthcare",
+      "Medical Equipment",
+      "Mubtaker Medics"
+    ],
     "ogTitle": "Medics | Mubtaker Group",
     "ogDescription": "Discover our medical solutions and healthcare-related offerings."
   },
   "partnersMetadata": {
     "title": "Our Partners",
     "description": "Discover Mubtaker Group's strategic partners and the collaborations that support our business initiatives.",
-    "keywords": ["Mubtaker Partners", "Strategic Partnerships", "Business Collaborations"],
+    "keywords": [
+      "Mubtaker Partners",
+      "Strategic Partnerships",
+      "Business Collaborations"
+    ],
     "ogTitle": "Our Partners | Mubtaker Group",
     "ogDescription": "Meet our partners and discover the value of our collaborations."
   },
   "projectsMetadata": {
     "title": "Our Projects",
     "description": "Explore Mubtaker Group's projects, initiatives, and work across different business sectors.",
-    "keywords": ["Mubtaker Projects", "Business Projects", "Company Initiatives"],
+    "keywords": [
+      "Mubtaker Projects",
+      "Business Projects",
+      "Company Initiatives"
+    ],
     "ogTitle": "Our Projects | Mubtaker Group",
     "ogDescription": "Discover our projects, initiatives, and business achievements."
   },
   "servicesMetadata": {
     "title": "Our Services",
     "description": "Explore the services and professional solutions offered by Mubtaker Group across different industries.",
-    "keywords": ["Mubtaker Services", "Professional Services", "Industrial Solutions"],
+    "keywords": [
+      "Mubtaker Services",
+      "Professional Services",
+      "Industrial Solutions"
+    ],
     "ogTitle": "Our Services | Mubtaker Group",
     "ogDescription": "Discover our services and solutions for businesses and industries."
   },
@@ -141,7 +174,11 @@
   "shopMetadata": {
     "title": "Our Products",
     "description": "Explore Mubtaker Group's product portfolio and discover products designed to meet diverse business and industry requirements.",
-    "keywords": ["Mubtaker Products", "Product Portfolio", "Industrial Products"],
+    "keywords": [
+      "Mubtaker Products",
+      "Product Portfolio",
+      "Industrial Products"
+    ],
     "ogTitle": "Our Products | Mubtaker Group",
     "ogDescription": "Explore our product portfolio and find solutions for your requirements."
   },
@@ -1070,6 +1107,14 @@
           "label": "Email Address",
           "placeholder": "Enter your email"
         },
+        "phone": {
+          "label": "Phone Number",
+          "placeholder": "Enter your phone number"
+        },
+        "companyName": {
+          "label": "Company Name",
+          "placeholder": "Enter your company name"
+        },
         "password": {
           "label": "Password",
           "placeholder": "Create a password"
@@ -1089,6 +1134,10 @@
       "signin": {
         "prefix": "Already have an account?",
         "link": "Sign in"
+      },
+      "form": {
+        "success": "Your account has been created successfully!",
+        "error": "Failed to create your account. Please try again."
       }
     },
     "login": {
@@ -1104,13 +1153,18 @@
           "placeholder": "Enter your password"
         }
       },
+      "forgotPassword": "Forgot password?",
       "formButton": "Sign In",
       "signup": {
         "prefix": "Don't have an account?",
         "link": "Create an account"
       },
       "or": "Or continue with",
-      "googleButton": "Continue with Google"
+      "googleButton": "Continue with Google",
+      "form": {
+        "success": "You have logged in successfully!",
+        "error": "Failed to log in. Please check your credentials and try again."
+      }
     },
     "content": {
       "tagline": "INNOVATION · GROWTH · OPPORTUNITY",
@@ -1118,6 +1172,76 @@
       "description": "Discover new opportunities to innovate, grow, and turn ambitious ideas into meaningful impact with Mubtaker Group.",
       "copyright": "© {year} Mubtaker Group. All rights reserved.",
       "brand": "MUBTAKER GROUP"
+    },
+    "logout": {
+      "form": {
+        "success": "You have been logged out successfully.",
+        "error": "Unable to log out. Please try again."
+      }
+    },
+    "forgotPassword": {
+      "title": "Forgot Password?",
+      "description": "Enter your registered email address and we'll help you reset your password.",
+      "fields": {
+        "email": {
+          "label": "Email Address",
+          "placeholder": "Enter your email address"
+        }
+      },
+      "formButton": "Send Reset Link",
+      "backToLogin": {
+        "prefix": "Remember your password?",
+        "link": "Back to Login"
+      },
+      "form": {
+        "success": "Password reset instructions have been sent successfully!",
+        "error": "Failed to process your request. Please try again."
+      }
+    },
+    "resetPassword": {
+      "title": "Reset Your Password",
+      "description": "Create a new password for your account. Make sure it is strong and secure.",
+      "fields": {
+        "password": {
+          "label": "New Password",
+          "placeholder": "Enter your new password"
+        },
+        "confirmPassword": {
+          "label": "Confirm New Password",
+          "placeholder": "Re-enter your new password"
+        }
+      },
+      "formButton": "Reset Password",
+      "form": {
+        "success": "Your password has been reset successfully!",
+        "error": "Failed to reset your password. Please try again."
+      },
+      "invalidToken": "Invalid Reset Link",
+      "invalidTokenDescription": "This password reset link is missing or invalid. Please request a new password reset link.",
+      "requestNewLink": "Request a New Reset Link",
+      "rememberPassword": {
+        "prefix": "Remember your password?",
+        "link": "Back to Login"
+      }
+    }
+  },
+
+  "profile": {
+    "title": "My Profile",
+    "description": "Manage your personal information and account details.",
+    "breadcrumbs": {
+      "home": "Home",
+      "profile": "My Profile"
+    },
+    "errors": {
+      "loadFailed": "Unable to load your profile. Please try again."
+    },
+    "sidebar": {
+      "title": "Account Settings",
+      "menu": "Account Menu",
+      "profile": "My Profile",
+      "quoteRequests": "My Quote Requests",
+      "changePassword": "Change Password"
     }
   }
 }

@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useForm } from "react-hook-form"
@@ -75,6 +74,15 @@ const LoginForm = ({ onSubmit, isLoading }: Props) => {
           />
         )}
       />
+
+      <div className="flex justify-end">
+        <Link
+          href="/forgot-password"
+          className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+        >
+          {t("forgotPassword")}
+        </Link>
+      </div>
 
       <Button
         type="submit"

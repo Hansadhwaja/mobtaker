@@ -1,4 +1,5 @@
 import z from "zod"
+import { isValidPhoneNumber } from "libphonenumber-js"
 
 export const nameSchema = z
   .string()
@@ -21,11 +22,8 @@ export const passwordSchema = z
 export const mobileSchema = z
   .string()
   .trim()
-  .min(7, "Mobile number must be at least 7 characters")
-  .max(20, "Mobile number cannot exceed 20 characters")
-  .regex(/^\+?[0-9\s()-]+$/, "Please enter a valid mobile number")
   .refine(
-    (value) => value.replace(/\D/g, "").length >= 7,
+    (value) => value === "" || isValidPhoneNumber(value, "IN"),
     "Please enter a valid mobile number"
   )
 

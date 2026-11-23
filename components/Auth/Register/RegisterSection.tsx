@@ -2,17 +2,37 @@
 
 import { useTranslations } from "next-intl"
 
-import { Link } from "@/i18n/navigation"
+import { Link, useRouter } from "@/i18n/navigation"
 import type { RegisterFormValues } from "@/schemas/auth"
 
 import RegisterForm from "./Form/RegisterForm"
 
+import { toast } from "@/components/ui/toast"
+import { getErrorMessage } from "@/utils/errors"
+
+import { register } from "@/lib/api/client/auth"
+
 const RegisterSection = () => {
   const t = useTranslations("auth.register")
+  const router = useRouter()
 
   const handleRegister = async (values: RegisterFormValues) => {
-    // TODO: Connect your register API here
-    console.log(values)
+    try {
+      const response = await register(values)
+
+      toast.add({
+        type: "success",
+        description: response.message || t("form.success"),
+      })
+
+      router.replace("/")
+      router.refresh()
+    } catch (error) {
+      toast.add({
+        type: "error",
+        description: getErrorMessage(error, t("form.error")),
+      })
+    }
   }
 
   return (

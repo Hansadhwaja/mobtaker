@@ -6,8 +6,13 @@ import TopBanner from "./TopBanner"
 import DesktopNavigation from "./DesktopNavigation"
 
 import { cn } from "@/lib/utils"
+import type { AuthUser } from "@/types"
 
-const TopBar = () => {
+interface Props {
+  user: AuthUser | null
+}
+
+const TopBar = ({ user }: Props) => {
   const [showHeader, setShowHeader] = useState(false)
 
   useEffect(() => {
@@ -38,8 +43,8 @@ const TopBar = () => {
     <header>
       {/* Original header */}
       <div className="relative z-40">
-        <TopBanner />
-        <DesktopNavigation />
+        <TopBanner user={user} />
+        <DesktopNavigation user={user} />
       </div>
 
       {/* Floating header */}
@@ -49,8 +54,8 @@ const TopBar = () => {
           showHeader ? "translate-y-0" : "-translate-y-full"
         )}
       >
-        <TopBanner />
-        <DesktopNavigation />
+        <TopBanner user={user} />
+        <DesktopNavigation user={user} />
       </div>
     </header>
   )

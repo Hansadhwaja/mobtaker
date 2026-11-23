@@ -13,7 +13,7 @@ const AuthLayout = ({ children }: Props) => {
       <TopBanner />
 
       <section className="max-container flex min-h-0 flex-1 flex-col overflow-y-auto py-5">
-        <div className="grid min-h-full flex-1 overflow-hidden bg-background shadow-xl sm:rounded-2xl lg:grid-cols-2 lg:rounded-3xl">
+        <div className="grid min-h-full flex-1 overflow-y-auto bg-background shadow-xl sm:rounded-2xl lg:grid-cols-2 lg:rounded-3xl">
           <AuthContent />
 
           <div className="flex min-h-0 items-center justify-center px-5 py-8 sm:px-8 lg:px-10">

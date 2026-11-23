@@ -1,20 +1,46 @@
 "use client"
 
+import { useState } from "react"
 import { FcGoogle } from "react-icons/fc"
 import { useTranslations } from "next-intl"
 
-import { Link } from "@/i18n/navigation"
+import { Link, useRouter } from "@/i18n/navigation"
 import type { LoginFormValues } from "@/schemas/auth"
 
 import { Button } from "@/components/ui/button"
 import LoginForm from "./Form/LoginForm"
 
+import { login } from "@/lib/api/client/auth"
+import { toast } from "@/components/ui/toast"
+import { getErrorMessage } from "@/utils/errors"
+
 const LoginSection = () => {
   const t = useTranslations("auth.login")
+  const router = useRouter()
+
+  const [isLoading, setIsLoading] = useState(false)
 
   const handleLogin = async (values: LoginFormValues) => {
-    // TODO: Connect login API
-    console.log(values)
+    try {
+      setIsLoading(true)
+
+      const response = await login(values)
+
+      toast.add({
+        type: "success",
+        description: response.message || t("form.success"),
+      })
+
+      router.replace("/")
+      router.refresh()
+    } catch (error) {
+      toast.add({
+        type: "error",
+        description: getErrorMessage(error, t("form.error")),
+      })
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   const handleGoogleLogin = async () => {
@@ -23,7 +49,6 @@ const LoginSection = () => {
 
   return (
     <section className="mx-auto w-full max-w-md space-y-7">
-      {/* Heading */}
       <div className="space-y-2.5">
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
           {t("title")}
@@ -34,10 +59,8 @@ const LoginSection = () => {
         </p>
       </div>
 
-      {/* Login Form */}
-      <LoginForm onSubmit={handleLogin} isLoading={false} />
+      <LoginForm onSubmit={handleLogin} isLoading={isLoading} />
 
-      {/* Divider */}
       <div className="relative flex items-center">
         <span className="w-full border-t border-border" />
         <span className="absolute left-1/2 -translate-x-1/2 bg-background px-4 text-xs font-medium tracking-wider text-muted-foreground uppercase">
@@ -45,7 +68,6 @@ const LoginSection = () => {
         </span>
       </div>
 
-      {/* Google Login */}
       <Button
         type="button"
         variant="outline"
@@ -56,7 +78,6 @@ const LoginSection = () => {
         {t("googleButton")}
       </Button>
 
-      {/* Register Link */}
       <p className="text-center text-sm text-muted-foreground">
         {t("signup.prefix")}{" "}
         <Link
