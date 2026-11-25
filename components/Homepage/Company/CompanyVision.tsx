@@ -71,17 +71,6 @@ const CompanyVision = async ({ data }: Props) => {
           })}
         </div>
 
-        {/* Plan Statement */}
-        <div className="flex flex-col gap-3 border-s-2 border-primary ps-5 sm:ps-7">
-          <p className="text-sm font-semibold tracking-[0.2em] text-primary uppercase">
-            {t("planEyebrow")}
-          </p>
-
-          <h3 className="max-w-3xl text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl">
-            {t("planTitle")}
-          </h3>
-        </div>
-
         {/* Informative Image */}
         <div className="relative overflow-hidden rounded-2xl border border-border/50 bg-muted shadow-sm sm:rounded-3xl">
           <Image

@@ -2,16 +2,24 @@
 
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
+import { useTranslations } from "next-intl"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+
 import { FormField } from "@/components/common/Form/FormField"
 import Loader from "@/components/common/Loader"
 
 import { contactSchema, type ContactFormValues } from "@/schemas/contact"
-import { useTranslations } from "next-intl"
-
+import { enquiryTypeOptions } from "@/constants/Contact"
 interface Props {
   onSubmit: (values: ContactFormValues) => void | Promise<void>
   isLoading: boolean
@@ -19,6 +27,7 @@ interface Props {
 
 const ContactForm = ({ onSubmit, isLoading }: Props) => {
   const t = useTranslations("contact.form")
+  const enquiryT = useTranslations("contact.enquiryTypes")
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
@@ -26,6 +35,9 @@ const ContactForm = ({ onSubmit, isLoading }: Props) => {
     defaultValues: {
       fullName: "",
       email: "",
+      company: "",
+      phone: "",
+      enquiryType: "General",
       subject: "",
       message: "",
     },
@@ -69,6 +81,53 @@ const ContactForm = ({ onSubmit, isLoading }: Props) => {
               type="email"
               placeholder={t("fields.email.placeholder")}
             />
+          )}
+        />
+
+        <FormField
+          control={control}
+          name="company"
+          label={t("fields.company.label")}
+          render={(field) => (
+            <Input {...field} placeholder={t("fields.company.placeholder")} />
+          )}
+        />
+
+        <FormField
+          control={control}
+          name="phone"
+          label={t("fields.phone.label")}
+          render={(field) => (
+            <Input {...field} placeholder={t("fields.phone.placeholder")} />
+          )}
+        />
+
+        <FormField
+          control={control}
+          name="enquiryType"
+          label={t("fields.enquiryType.label")}
+          render={(field) => (
+            <Select onValueChange={field.onChange} value={field.value}>
+              <SelectTrigger>
+                <SelectValue placeholder={t("fields.enquiryType.placeholder")}>
+                  {field.value
+                    ? enquiryT(
+                        enquiryTypeOptions.find(
+                          (option) => option.value === field.value
+                        )!.translationKey
+                      )
+                    : t("fields.enquiryType.placeholder")}
+                </SelectValue>
+              </SelectTrigger>
+
+              <SelectContent>
+                {enquiryTypeOptions.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {enquiryT(option.translationKey)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           )}
         />
       </div>

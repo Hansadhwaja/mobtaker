@@ -1,15 +1,24 @@
 import { CorporateOfficeSection } from "@/types"
-import ContactDetailsSection from "./ContactDetailsSection"
+import ContactDetailsSection from "./Details/ContactDetailsSection"
 import ContactMessageSection from "./ContactMessageSection"
 interface Props {
-  data: CorporateOfficeSection
+  corporateData: CorporateOfficeSection
+  enquiryDescription: string
+  enquiryTitle: string
 }
 
-const ContactSection = ({ data }: Props) => {
+const ContactSection = ({
+  corporateData,
+  enquiryDescription,
+  enquiryTitle,
+}: Props) => {
   return (
     <section className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-6">
-      <ContactMessageSection />
-      <ContactDetailsSection data={data} />
+      <ContactMessageSection
+        enquiryTitle={enquiryTitle}
+        enquiryDescription={enquiryDescription}
+      />
+      <ContactDetailsSection data={corporateData} />
     </section>
   )
 }

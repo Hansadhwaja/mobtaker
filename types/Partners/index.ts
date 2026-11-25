@@ -4,16 +4,29 @@ export type Partner = {
   id: string
   logoUrl: string
   category: LocalizedText
+  categoryTag: string
   name: LocalizedText
   description: LocalizedText
   websiteUrl: string
   linkText: LocalizedText
 }
 
+export type GroupedPartners = {
+  category: LocalizedText
+  categoryTag: string
+  count: number
+  partners: Partner[]
+}
+
 export type PartnersHeaderSection = {
   title: LocalizedText
   description: LocalizedText
   partners: Partner[]
+  groupedPartners: GroupedPartners[]
+  byCategory: Record<string, Partner[]>
+  flatPartners: Partner[]
+  totalPartners: number
+  totalCategories: number
 }
 
 export type PartnersBannerSection = {
@@ -32,6 +45,7 @@ export type PartnersData = {
   bannerSection: PartnersBannerSection
   createdAt: string
   updatedAt: string
+  __v: number
 }
 
 export type PartnersResponse = ApiResponse<PartnersData>

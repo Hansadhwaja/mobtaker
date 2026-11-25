@@ -9,7 +9,12 @@ import { getErrorMessage } from "@/utils/errors"
 import { toast } from "@/components/ui/toast"
 import { postEnquiry } from "@/lib/api/client/cms/contact"
 
-const ContactMessageSection = () => {
+interface Props {
+  enquiryDescription: string
+  enquiryTitle: string
+}
+
+const ContactMessageSection = ({ enquiryTitle, enquiryDescription }: Props) => {
   const t = useTranslations("contact")
   const [isLoading, setIsLoading] = useState(false)
 
@@ -37,11 +42,11 @@ const ContactMessageSection = () => {
     <div className="space-y-6">
       <div className="space-y-2">
         <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
-          {t("form.title")}
+          {enquiryTitle}
         </h2>
 
         <p className="max-w-2xl text-sm text-muted-foreground md:text-base">
-          {t("form.description")}
+          {enquiryDescription}
         </p>
       </div>
 

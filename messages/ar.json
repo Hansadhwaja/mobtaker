@@ -888,6 +888,18 @@
           "label": "البريد الإلكتروني",
           "placeholder": "أدخل بريدك الإلكتروني"
         },
+        "company": {
+          "label": "اسم الشركة",
+          "placeholder": "أدخل اسم شركتك"
+        },
+        "phone": {
+          "label": "رقم الهاتف",
+          "placeholder": "أدخل رقم هاتفك"
+        },
+        "enquiryType": {
+          "label": "نوع الاستفسار",
+          "placeholder": "اختر نوع الاستفسار"
+        },
         "subject": {
           "label": "الموضوع",
           "placeholder": "ما موضوع استفسارك؟"
@@ -915,6 +927,13 @@
         "title": "رقم الهاتف"
       },
       "mapTitle": "موقع المكتب الرئيسي لمجموعة مبتكر"
+    },
+    "enquiryTypes": {
+      "general": "استفسار عام",
+      "requestPrice": "طلب عرض سعر",
+      "investment": "استثمار",
+      "partnership": "شراكة",
+      "careers": "الوظائف"
     }
   },
 

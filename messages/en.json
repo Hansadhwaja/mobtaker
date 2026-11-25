@@ -911,6 +911,18 @@
           "label": "Email Address",
           "placeholder": "Enter your email address"
         },
+        "company": {
+          "label": "Company Name",
+          "placeholder": "Enter your company name"
+        },
+        "phone": {
+          "label": "Phone Number",
+          "placeholder": "Enter your phone number"
+        },
+        "enquiryType": {
+          "label": "Enquiry Type",
+          "placeholder": "Select an enquiry type"
+        },
         "subject": {
           "label": "Subject",
           "placeholder": "What is this regarding?"
@@ -938,6 +950,13 @@
         "title": "Phone Number"
       },
       "mapTitle": "Mubtaker Group Corporate Office Location"
+    },
+    "enquiryTypes": {
+      "general": "General",
+      "requestPrice": "Request Price",
+      "investment": "Investment",
+      "partnership": "Partnership",
+      "careers": "Careers"
     }
   },
 

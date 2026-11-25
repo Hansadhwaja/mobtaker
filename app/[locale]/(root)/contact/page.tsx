@@ -14,10 +14,13 @@ const ContactPage = async () => {
 
   const { headerSection, corporateOfficeSection } = contactData
 
-  const [title, description] = await Promise.all([
-    getLocalizedText(headerSection.title),
-    getLocalizedText(headerSection.description),
-  ])
+  const [title, description, enquiryTitle, enquiryDescription] =
+    await Promise.all([
+      getLocalizedText(headerSection.title),
+      getLocalizedText(headerSection.description),
+      getLocalizedText(headerSection.enquiryTitle),
+      getLocalizedText(headerSection.enquiryDescription),
+    ])
 
   return (
     <section className="max-container space-y-5 py-5">
@@ -30,7 +33,11 @@ const ContactPage = async () => {
         ]}
         align="left"
       />
-      <ContactSection data={corporateOfficeSection} />
+      <ContactSection
+        enquiryTitle={enquiryTitle}
+        enquiryDescription={enquiryDescription}
+        corporateData={corporateOfficeSection}
+      />
     </section>
   )
 }

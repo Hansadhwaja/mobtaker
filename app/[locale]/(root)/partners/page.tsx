@@ -32,7 +32,7 @@ const PartnersPage = async () => {
         align="left"
       />
 
-      <PartnersList partners={headerSection.partners} />
+      <PartnersList groups={headerSection.groupedPartners} />
       <CTASection />
     </section>
   )
