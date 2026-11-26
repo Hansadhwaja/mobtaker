@@ -808,6 +808,10 @@
       "completed": "مكتمل",
       "ongoing": "قيد التنفيذ",
       "planned": "مخطط له"
+    },
+    "filters": {
+      "allProjects": "جميع المشاريع",
+      "projects": "مشروع"
     }
   },
 
