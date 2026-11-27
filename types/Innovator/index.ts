@@ -1,5 +1,4 @@
 import { ApiResponse, BaseColor, LocalizedText } from "../common.types"
-import { BusinessAreaCard } from "../Services"
 
 // Hero Banner
 export interface HeroBannerSection {
@@ -23,13 +22,6 @@ export interface AboutSection {
   imageUrl: string
 }
 
-// Business Areas
-
-export interface InnovatorBusinessAreasSection {
-  title: LocalizedText
-  description: LocalizedText
-  areas: BusinessAreaCard[]
-}
 
 // Work Together
 export interface WorkTogetherSection {
@@ -47,7 +39,6 @@ export interface ProjectsInnovatorData {
   _id: string
   heroBannerSection: HeroBannerSection
   aboutSection: AboutSection
-  businessAreasSection: InnovatorBusinessAreasSection
   workTogetherSection: WorkTogetherSection
   colorTheme: BaseColor
   createdAt: string
