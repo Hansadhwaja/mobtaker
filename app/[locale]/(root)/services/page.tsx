@@ -1,6 +1,6 @@
 import PageHeader from "@/components/common/Header/PageHeader"
 import ServiceSection from "@/components/Services"
-import { getServiceCms } from "@/lib/api/server/cms/service"
+import { getServices } from "@/lib/api/server/cms/service"
 import { getLocalizedText } from "@/utils/language/localization"
 import { getTranslations } from "next-intl/server"
 import { getPageMetadata } from "@/config/metadata"
@@ -9,14 +9,12 @@ export const generateMetadata = () => getPageMetadata("services")
 
 const ServicePage = async () => {
   const t = await getTranslations("services")
-  const serviceCmsRes = await getServiceCms()
-  const serviceCmsData = serviceCmsRes?.data
+  const servicesRes = await getServices()
 
-  const { headerSection, businessAreasSection } = serviceCmsData
 
   const [title, description] = await Promise.all([
-    getLocalizedText(headerSection.title),
-    getLocalizedText(headerSection.description),
+    getLocalizedText(servicesRes.title),
+    getLocalizedText(servicesRes.description),
   ])
 
   return (
@@ -30,7 +28,7 @@ const ServicePage = async () => {
         ]}
         align="left"
       />
-      <ServiceSection data={businessAreasSection} showAll />
+      <ServiceSection data={servicesRes} showAll isServicePage />
     </section>
   )
 }

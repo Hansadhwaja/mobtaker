@@ -1,9 +1,9 @@
 import ServiceCard from "./ServiceCard"
-import { BusinessAreaCard } from "@/types/Services"
+import { Service } from "@/types/Services"
 import { getLucideIcon } from "@/utils/icons"
 
 interface Props {
-  services: BusinessAreaCard[]
+  services: Service[]
 }
 
 const ServiceList = ({ services }: Props) => {
@@ -12,7 +12,7 @@ const ServiceList = ({ services }: Props) => {
       {services.map((service) => {
         const Icon = getLucideIcon(service.icon)
 
-        return <ServiceCard key={service.id} Icon={Icon} service={service} />
+        return <ServiceCard key={service._id} Icon={Icon} service={service} />
       })}
     </section>
   )

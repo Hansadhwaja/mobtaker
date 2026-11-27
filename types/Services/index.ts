@@ -54,39 +54,9 @@ export type ServiceResponse = ApiResponse<Service>
 
 export type ServicesResponse = ApiResponse<Service[]> & {
   count: number
-}
-
-//Services CMS
-
-export type HeaderSection = {
   title: LocalizedText
   description: LocalizedText
-  cards: ServiceCard[]
+  services: Service[]
 }
 
-export type ServiceCard = {
-  id: string
-  icon: string
-  title: LocalizedText
-  description: LocalizedText
-}
 
-export type BusinessAreaCard = ServiceCard & {
-  linkUrl: string
-}
-export type BusinessAreasSection = {
-  title: LocalizedText
-  description: LocalizedText
-  cards: BusinessAreaCard[]
-}
-
-export type ServicesPageData = {
-  headerSection: HeaderSection
-  businessAreasSection: BusinessAreasSection
-  _id: string
-  createdAt: string
-  updatedAt: string
-  __v: number
-}
-
-export type ServicesPageResponse = ApiResponse<ServicesPageData>

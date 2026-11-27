@@ -7,23 +7,21 @@ import CompanyHeroSection from "@/components/Companies/CompanyHero"
 import ServiceSection from "@/components/Services"
 import { getInnovatorCms } from "@/lib/api/server/cms/innovator"
 import { getLocalizedText } from "@/utils/language/localization"
-import { getServiceCms } from "@/lib/api/server/cms/service"
+import { getServices } from "@/lib/api/server/cms/service"
 import { getPageMetadata } from "@/config/metadata"
 
 export const generateMetadata = () => getPageMetadata("innovator")
 
 const InnovatorCompanyPage = async () => {
-  const [innovatorDataRes, servicesCmsRes] = await Promise.all([
+  const [innovatorDataRes, servicesRes] = await Promise.all([
     getInnovatorCms(),
-    getServiceCms(),
+    getServices(),
   ])
   const innovatorData = innovatorDataRes?.data
-  const servicesCmsData = servicesCmsRes?.data
 
   if (!innovatorData) notFound()
 
   const { heroBannerSection, aboutSection, colorTheme } = innovatorData
-  const { businessAreasSection } = servicesCmsData
 
   const [
     logoText,
@@ -76,8 +74,8 @@ const InnovatorCompanyPage = async () => {
         imageAlt={aboutTitle}
       />
 
-      {businessAreasSection && (
-        <ServiceSection data={businessAreasSection} limit={6} />
+      {servicesRes && (
+        <ServiceSection data={servicesRes} limit={6} />
       )}
 
       <CTASection />

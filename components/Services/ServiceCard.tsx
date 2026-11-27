@@ -3,22 +3,22 @@ import { ArrowUpRight } from "lucide-react"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
-import { BusinessAreaCard } from "@/types"
+import { Service } from "@/types"
 import { getLocalizedText } from "@/utils/language/localization"
 
 interface ServiceCardProps {
-  service: BusinessAreaCard
+  service: Service
   Icon: LucideIcon
 }
 
 const ServiceCard = async ({ Icon, service }: ServiceCardProps) => {
   const [title, description] = await Promise.all([
     getLocalizedText(service.title),
-    getLocalizedText(service.description),
+    getLocalizedText(service.subtitle),
   ])
   return (
     <Link
-      href={service.linkUrl}
+      href={`/services/${service.slug}`}
       className="group block h-full rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
     >
       <Card className="h-full rounded-2xl transition-all duration-300 group-hover:-translate-y-1 group-hover:border-primary/40 group-hover:shadow-lg">
