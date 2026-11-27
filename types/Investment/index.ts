@@ -48,9 +48,7 @@ export type InvestmentFoundationBox = {
 
 export type InvestmentFactor = {
   id: string
-  icon: string
   title: LocalizedText
-  description: LocalizedText
 }
 
 export type InvestmentEnvironmentSection = {

@@ -1,14 +1,12 @@
 import { ApiResponse, LocalizedText } from "../common.types"
 
-export type ProjectStatusType = "completed" | "ongoing" | "planned"
-
 export type Project = {
   id: string
   category: LocalizedText
-  status: LocalizedText
-  statusType: ProjectStatusType
   title: LocalizedText
   description: LocalizedText
+  client: LocalizedText
+  image: string
   linkUrl: string
 }
 

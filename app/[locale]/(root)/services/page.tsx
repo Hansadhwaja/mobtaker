@@ -1,6 +1,5 @@
 import PageHeader from "@/components/common/Header/PageHeader"
 import ServiceSection from "@/components/Services"
-import ServiceFeatures from "@/components/Services/Features/ServiceFeatures"
 import { getServiceCms } from "@/lib/api/server/cms/service"
 import { getLocalizedText } from "@/utils/language/localization"
 import { getTranslations } from "next-intl/server"
@@ -31,8 +30,6 @@ const ServicePage = async () => {
         ]}
         align="left"
       />
-
-      <ServiceFeatures features={headerSection.cards} />
       <ServiceSection data={businessAreasSection} showAll />
     </section>
   )

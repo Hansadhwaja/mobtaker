@@ -11,7 +11,9 @@ type StatusBadgeProps = {
 
 const StatusBadge = async ({ status, className }: StatusBadgeProps) => {
   const t = await getTranslations("status")
-  const { color } = statusConfig[status]
+  const { color } = statusConfig[status] ?? {
+    color: "bg-gray-500/10 text-gray-600 border-gray-500/20",
+  }
 
   return (
     <Badge
