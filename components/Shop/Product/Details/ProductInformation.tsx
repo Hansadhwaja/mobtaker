@@ -6,12 +6,14 @@ import { getLocalizedText } from "@/utils/language/localization"
 import RequestQuoteModal from "../../Modal/RequestQuoteModal"
 import { primaryButtonClasses } from "@/constants/Company"
 import { cn } from "cn"
+import { getCurrentUser } from "@/lib/api/server/auth"
 
 interface Props {
   product: ProductDetails
 }
 
 const ProductInformation = async ({ product }: Props) => {
+  const user=await getCurrentUser();
   const [brand, name, description, buttonText] = await Promise.all([
     getLocalizedText(product.brand),
     getLocalizedText(product.name),
@@ -50,6 +52,7 @@ const ProductInformation = async ({ product }: Props) => {
         product={product}
         productName={name}
         baseColor={"red"}
+        user={user}
         trigger={
           <Button
             className={cn(
