@@ -817,13 +817,20 @@
 
   "status": {
     "active": "نشط",
+    "inactive": "غير نشط",
+    "blocked": "محظور",
     "trial": "تجريبي",
     "suspended": "معلق",
     "open": "مفتوح",
+    "pending": "قيد الانتظار",
+    "processing": "قيد المعالجة",
+    "approved": "تمت الموافقة",
+    "rejected": "مرفوض",
+    "cancelled": "ملغى",
     "inprogress": "قيد التنفيذ",
     "resolved": "تم الحل",
     "completed": "مكتمل",
-    "ongoing": "جارٍ",
+    "ongoing": "مستمر",
     "planned": "مخطط له"
   },
 
@@ -1242,6 +1249,60 @@
       "profile": "ملفي الشخصي",
       "quoteRequests": "طلبات عروض الأسعار",
       "changePassword": "تغيير كلمة المرور"
+    },
+    "personalDetails": "التفاصيل الشخصية",
+    "notAvailable": "غير متاح",
+    "fields": {
+      "fullName": "الاسم الكامل",
+      "email": "البريد الإلكتروني",
+      "phoneNumber": "رقم الهاتف",
+      "companyName": "اسم الشركة",
+      "lastLogin": "آخر تسجيل دخول",
+      "joinedOn": "تاريخ الانضمام"
+    },
+    "edit": {
+      "trigger": "تعديل الملف الشخصي",
+      "title": "تعديل الملف الشخصي",
+      "description": "قم بتحديث معلوماتك الشخصية ومعلومات شركتك.",
+      "success": "تم تحديث الملف الشخصي بنجاح.",
+      "error": "فشل تحديث الملف الشخصي. يرجى المحاولة مرة أخرى."
+    },
+    "form": {
+      "fields": {
+        "fullName": "الاسم الكامل",
+        "phoneNumber": "رقم الهاتف",
+        "companyName": "اسم الشركة"
+      },
+      "placeholders": {
+        "fullName": "أدخل اسمك الكامل",
+        "phoneNumber": "أدخل رقم هاتفك",
+        "companyName": "أدخل اسم شركتك"
+      },
+      "saveChanges": "حفظ التغييرات"
+    }
+  },
+
+  "quotes": {
+    "title": "طلبات عروض الأسعار الخاصة بي",
+    "description": "عرض وإدارة جميع طلبات عروض الأسعار للمنتجات الخاصة بك في مكان واحد.",
+    "breadcrumbs": {
+      "home": "الرئيسية",
+      "my-quotes": "طلباتي"
+    },
+    "errors": {
+      "loadFailed": "تعذر تحميل طلبات عروض الأسعار الخاصة بك. يرجى المحاولة مرة أخرى لاحقًا."
+    },
+    "empty": {
+      "title": "لا توجد طلبات عروض أسعار حتى الآن",
+      "description": "ستظهر طلبات عروض الأسعار الخاصة بمنتجاتك هنا بعد إرسالها."
+    },
+    "card": {
+      "requestType": "طلب منتج",
+      "productId": "معرّف المنتج",
+      "quantity": "الكمية",
+      "businessEmail": "البريد الإلكتروني للشركة",
+      "requestedOn": "تاريخ الطلب",
+      "additionalRequirements": "متطلبات إضافية"
     }
   }
 }

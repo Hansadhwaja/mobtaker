@@ -11,7 +11,7 @@ import { FormField } from "@/components/common/Form/FormField"
 import Loader from "@/components/common/Loader"
 
 import { quoteSchema, type QuoteFormValues } from "@/schemas/quote"
-import { BaseColor } from "@/types"
+import { AuthUser, BaseColor } from "@/types"
 import { cn } from "cn"
 import { primaryButtonClasses } from "@/constants/Company"
 
@@ -19,19 +19,20 @@ interface Props {
   onSubmit: (values: QuoteFormValues) => void | Promise<void>
   isLoading: boolean
   baseColor: BaseColor
+  user: AuthUser | null
 }
 
-const RequestQuoteForm = ({ onSubmit, isLoading, baseColor }: Props) => {
+const RequestQuoteForm = ({ onSubmit, isLoading, baseColor, user }: Props) => {
   const t = useTranslations("shop.quote")
 
   const form = useForm<QuoteFormValues>({
     resolver: zodResolver(quoteSchema),
     mode: "onChange",
     defaultValues: {
-      fullName: "",
-      companyName: "",
-      businessEmail: "",
-      phoneNumber: "",
+      fullName: user?.fullName ?? "",
+      companyName: user?.companyName ?? "",
+      businessEmail: user?.email ?? "",
+      phoneNumber: user?.phoneNumber ?? "",
       quantity: 1,
       additionalRequirements: "",
     },

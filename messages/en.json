@@ -840,9 +840,16 @@
 
   "status": {
     "active": "Active",
+    "inactive": "Inactive",
+    "blocked": "Blocked",
     "trial": "Trial",
     "suspended": "Suspended",
     "open": "Open",
+    "pending": "Pending",
+    "processing": "Processing",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled",
     "inprogress": "In Progress",
     "resolved": "Resolved",
     "completed": "Completed",
@@ -1265,6 +1272,60 @@
       "profile": "My Profile",
       "quoteRequests": "My Quote Requests",
       "changePassword": "Change Password"
+    },
+    "personalDetails": "Personal Details",
+    "notAvailable": "N/A",
+    "fields": {
+      "fullName": "Full Name",
+      "email": "Email Address",
+      "phoneNumber": "Phone Number",
+      "companyName": "Company Name",
+      "lastLogin": "Last Login",
+      "joinedOn": "Joined On"
+    },
+    "edit": {
+      "trigger": "Edit Profile",
+      "title": "Edit Profile",
+      "description": "Update your personal and company information.",
+      "success": "Profile updated successfully.",
+      "error": "Failed to update profile. Please try again."
+    },
+    "form": {
+      "fields": {
+        "fullName": "Full Name",
+        "phoneNumber": "Phone Number",
+        "companyName": "Company Name"
+      },
+      "placeholders": {
+        "fullName": "Enter your full name",
+        "phoneNumber": "Enter your phone number",
+        "companyName": "Enter your company name"
+      },
+      "saveChanges": "Save Changes"
+    }
+  },
+
+  "quotes": {
+    "title": "My Quote Requests",
+    "description": "View and manage all your product quote requests in one place.",
+    "breadcrumbs": {
+      "home": "Home",
+      "my-quotes": "My Quotes"
+    },
+    "errors": {
+      "loadFailed": "Unable to load your quote requests. Please try again later."
+    },
+    "empty": {
+      "title": "No quote requests yet",
+      "description": "Your product quote requests will appear here once you submit one."
+    },
+    "card": {
+      "requestType": "Product Request",
+      "productId": "Product ID",
+      "quantity": "Quantity",
+      "businessEmail": "Business Email",
+      "requestedOn": "Requested On",
+      "additionalRequirements": "Additional Requirements"
     }
   }
 }

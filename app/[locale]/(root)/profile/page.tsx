@@ -1,4 +1,5 @@
 import PageHeader from "@/components/common/Header/PageHeader"
+import UserInformation from "@/components/Profile/UserInformation"
 import { getCurrentProfile } from "@/lib/api/server/auth"
 import { getTranslations } from "next-intl/server"
 
@@ -21,6 +22,7 @@ export default async function ProfilePage() {
         ]}
         align="left"
       />
+      <UserInformation user={profile.user} />
     </section>
   )
 }

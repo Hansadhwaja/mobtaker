@@ -8,6 +8,8 @@ import { cn } from "cn"
 import { primaryButtonClasses } from "@/constants/Company"
 import { getLocalizedText } from "@/utils/language/localization"
 import { Link } from "@/i18n/navigation"
+import { getCurrentUser } from "@/lib/api/server/auth"
+import { undefined } from "zod"
 
 interface ProductCardProps {
   product: Product
@@ -15,6 +17,7 @@ interface ProductCardProps {
 }
 
 const ProductCard = async ({ product, baseColor }: ProductCardProps) => {
+  const user = await getCurrentUser()
   const [brand, name, description, buttonText, badges] = await Promise.all([
     getLocalizedText(product.brand),
     getLocalizedText(product.name),
@@ -40,7 +43,12 @@ const ProductCard = async ({ product, baseColor }: ProductCardProps) => {
         <div className="space-y-1">
           <p className="text-sm text-muted-foreground">{brand}</p>
 
-          <Link href={`/shop/${product.slug}`} className="text-lg font-semibold hover:underline hover:text-blue-600">{name}</Link>
+          <Link
+            href={`/shop/${product.slug}`}
+            className="text-lg font-semibold hover:text-blue-600 hover:underline"
+          >
+            {name}
+          </Link>
 
           <p className="line-clamp-3 text-sm leading-6 text-muted-foreground">
             {description}
@@ -60,6 +68,7 @@ const ProductCard = async ({ product, baseColor }: ProductCardProps) => {
             product={product}
             productName={name}
             baseColor={baseColor ?? "red"}
+            user={user}
             trigger={
               <Button
                 className={cn(

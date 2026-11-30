@@ -1,8 +1,4 @@
-"use client"
-
 import { Menu } from "lucide-react"
-import { useTranslations } from "next-intl"
-
 import {
   Drawer,
   DrawerContent,
@@ -16,13 +12,14 @@ import { Button } from "@/components/ui/button"
 
 import ProfileUserCard from "./ProfileUserCard"
 import ProfileNavigation from "./ProfileNavigation"
+import { getTranslations } from "next-intl/server"
 
 interface Props {
   user: AuthUser
 }
 
-const MobileProfileSidebar = ({ user }: Props) => {
-  const t = useTranslations("profile.sidebar")
+const MobileProfileSidebar = async ({ user }: Props) => {
+  const t = await getTranslations("profile.sidebar")
 
   return (
     <div className="lg:hidden">

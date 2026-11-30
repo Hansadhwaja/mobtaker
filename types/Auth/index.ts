@@ -1,6 +1,6 @@
-export type UserRole = "user" | "admin"
+import { Status } from ".."
 
-export type UserStatus = "active" | "inactive" | "blocked"
+export type UserRole = "user" | "admin"
 
 export interface AuthUser {
   id: string
@@ -9,7 +9,7 @@ export interface AuthUser {
   phoneNumber: string
   companyName: string
   role: UserRole
-  status?: UserStatus
+  status?: Status
   lastLogin?: string | null
   createdAt: string
 }
@@ -20,7 +20,7 @@ export interface QuoteRequest {
   productId: string
   quantity: number
   businessEmail: string
-  status: string
+  status: Status
   additionalRequirements?: string | null
   createdAt: string
 }
