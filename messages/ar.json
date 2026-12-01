@@ -1304,5 +1304,11 @@
       "requestedOn": "تاريخ الطلب",
       "additionalRequirements": "متطلبات إضافية"
     }
+  },
+  "certificates": {
+    "imagePlaceholder": "صورة الشهادة",
+    "certificateNumber": "رقم الشهادة",
+    "scope": "النطاق",
+    "viewCertificate": "عرض الشهادة"
   }
 }

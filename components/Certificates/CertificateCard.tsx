@@ -1,12 +1,17 @@
 import Image from "next/image"
+import { getTranslations } from "next-intl/server"
+
 import { Certificate } from "@/types"
 import { getLocalizedText } from "@/utils/language/localization"
+import { ArrowRight } from "lucide-react"
 
 interface Props {
   certificate: Certificate
 }
 
 const CertificateCard = async ({ certificate }: Props) => {
+  const t = await getTranslations("certificates")
+
   const [certificateName, holder, scope] = await Promise.all([
     getLocalizedText(certificate.certificate),
     getLocalizedText(certificate.holder),
@@ -27,7 +32,9 @@ const CertificateCard = async ({ certificate }: Props) => {
           />
         ) : (
           <div className="flex h-full items-center justify-center">
-            <p className="text-sm text-muted-foreground">Certificate Image</p>
+            <p className="text-sm text-muted-foreground">
+              {t("imagePlaceholder")}
+            </p>
           </div>
         )}
       </div>
@@ -43,7 +50,7 @@ const CertificateCard = async ({ certificate }: Props) => {
         <div className="mt-6 space-y-4">
           <div>
             <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-              Certificate Number
+              {t("certificateNumber")}
             </p>
             <p className="mt-1 text-sm font-semibold text-foreground">
               {certificate.number}
@@ -52,7 +59,7 @@ const CertificateCard = async ({ certificate }: Props) => {
 
           <div>
             <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-              Scope
+              {t("scope")}
             </p>
             <p className="mt-1 text-sm leading-6 text-muted-foreground">
               {scope}
@@ -67,7 +74,8 @@ const CertificateCard = async ({ certificate }: Props) => {
             rel="noopener noreferrer"
             className="mt-6 inline-flex w-fit items-center text-sm font-semibold text-primary hover:underline"
           >
-            View Certificate →
+            {t("viewCertificate")}
+            <ArrowRight />
           </a>
         )}
       </div>

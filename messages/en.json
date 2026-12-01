@@ -1327,5 +1327,12 @@
       "requestedOn": "Requested On",
       "additionalRequirements": "Additional Requirements"
     }
+  },
+
+  "certificates": {
+    "imagePlaceholder": "Certificate Image",
+    "certificateNumber": "Certificate Number",
+    "scope": "Scope",
+    "viewCertificate": "View Certificate"
   }
 }
