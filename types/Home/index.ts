@@ -57,6 +57,19 @@ export type BannerSection = {
   secondaryButtonUrl: string
 }
 
+export type KeyFigure = {
+  id: string
+  figure: string
+  label: LocalizedText
+}
+
+export type KeyFigureSection = {
+  tagline: LocalizedText
+  title: LocalizedText
+  description: LocalizedText
+  figures: KeyFigure[]
+}
+
 export type HomeCmsData = {
   _id: string
   hero: HeroSection
@@ -64,9 +77,11 @@ export type HomeCmsData = {
   aboutSectorsSection: AboutSectorsSection
   companiesSection: CompaniesSection
   purposeSection: PurposeSection
+  keyFiguresSection: KeyFigureSection
   bannerSection: BannerSection
   createdAt: string
   updatedAt: string
 }
 
 export type HomeCmsResponse = ApiResponse<HomeCmsData>
+

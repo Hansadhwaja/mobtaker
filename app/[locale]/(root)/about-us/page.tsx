@@ -6,7 +6,7 @@ import HeritageSection from "@/components/AboutUs/HeritageSection"
 import HistorySection from "@/components/AboutUs/History/HistorySection"
 import ManagementSection from "@/components/AboutUs/Management/ManagementSection"
 import ObjectivesSection from "@/components/AboutUs/Objectives/ObjectivesSection"
-import StatsList from "@/components/AboutUs/Stats/StatsList"
+import StatsList from "@/components/Homepage/Stats/StatsList"
 import CTASection from "@/components/common/CTA"
 import PageHeader from "@/components/common/Header/PageHeader"
 import { getAboutCms } from "@/lib/api/server/cms/about"
@@ -24,7 +24,6 @@ const AboutUsPage = async () => {
     headerSection,
     heritageSection,
     journeySection,
-    impactSection,
     leadershipSection,
     managementSection,
     coreValuesSection,
@@ -51,7 +50,7 @@ const AboutUsPage = async () => {
 
       <HeritageSection data={heritageSection} />
       <EvolutionSection data={journeySection} />
-      <StatsList data={impactSection} />
+      
       <ManagementSection
         leader={leadershipSection}
         management={managementSection}

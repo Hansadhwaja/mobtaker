@@ -1,16 +1,16 @@
-import { ImpactSection } from "@/types/AboutUs"
 import { getLocalizedText } from "@/utils/language/localization"
-
 import StatCard from "./StatCard"
+import { KeyFigureSection } from "@/types"
 
 interface Props {
-  data: ImpactSection
+  data: KeyFigureSection
 }
 
 const StatsList = async ({ data }: Props) => {
-  const [tagline, title] = await Promise.all([
+  const [tagline, title, description] = await Promise.all([
     getLocalizedText(data.tagline),
     getLocalizedText(data.title),
+    getLocalizedText(data.description),
   ])
 
   return (
@@ -27,11 +27,12 @@ const StatsList = async ({ data }: Props) => {
           <h2 className="font-heading text-3xl leading-tight font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
             {title}
           </h2>
+          <p>{description}</p>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {data.stats.map((stat) => (
-            <StatCard key={stat.id} stat={stat} />
+          {data.figures.map((figure) => (
+            <StatCard key={figure.id} figure={figure} />
           ))}
         </div>
       </div>

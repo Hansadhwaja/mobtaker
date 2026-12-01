@@ -8,6 +8,8 @@ import Hero from "@/components/Homepage/Hero"
 import { getHomeCms } from "@/lib/api/server/cms/home"
 import ServiceSection from "@/components/Services"
 import { getServices } from "@/lib/api/server/cms/service"
+import StatsList from "@/components/Homepage/Stats/StatsList"
+import CertificatesSection from "@/components/Certificates/CertificatesSection"
 
 export const generateMetadata = () => getPageMetadata("home")
 
@@ -19,7 +21,8 @@ export default async function HomePage() {
 
   const homeData = homeDataRes?.data
 
-  const { hero, aboutSectorsSection, purposeSection } = homeData
+  const { hero, aboutSectorsSection, purposeSection, keyFiguresSection } =
+    homeData
 
   return (
     <section className="max-container space-y-5 py-5">
@@ -27,10 +30,10 @@ export default async function HomePage() {
       <LogoMarquee />
       <CompanyDetails data={aboutSectorsSection} />
       <CompanyCardList />
-      {servicesRes && (
-        <ServiceSection data={servicesRes} limit={6} />
-      )}
+      <StatsList data={keyFiguresSection} />
+      {servicesRes && <ServiceSection data={servicesRes} limit={6} />}
       <CompanyVision data={purposeSection} />
+      <CertificatesSection />
       <CTASection />
     </section>
   )
