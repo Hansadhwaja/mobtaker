@@ -1279,6 +1279,11 @@
         "companyName": "أدخل اسم شركتك"
       },
       "saveChanges": "حفظ التغييرات"
+    },
+    "profileMenu": {
+      "myProfile": "ملفي الشخصي",
+      "myQuoteRequests": "طلبات عروض الأسعار الخاصة بي",
+      "logout": "تسجيل الخروج"
     }
   },
 

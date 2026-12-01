@@ -1,6 +1,8 @@
+
 "use client"
 
-import { User, FileText, LogOut, ChevronDown } from "lucide-react"
+import { User, FileText, LogOut } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import {
   DropdownMenu,
@@ -18,7 +20,6 @@ import type { AuthUser } from "@/types"
 import { logout } from "@/lib/api/client/auth"
 import { getErrorMessage } from "@/utils/errors"
 import { toast } from "@/components/ui/toast"
-import { useTranslations } from "next-intl"
 
 interface ProfileMenuProps {
   user: AuthUser
@@ -27,7 +28,8 @@ interface ProfileMenuProps {
 const ProfileMenu = ({ user }: ProfileMenuProps) => {
   const router = useRouter()
 
-  const t = useTranslations("auth.logout")
+  const t = useTranslations("profile.profileMenu")
+  const tLogout = useTranslations("auth.logout")
 
   const handleLogout = async () => {
     try {
@@ -35,7 +37,7 @@ const ProfileMenu = ({ user }: ProfileMenuProps) => {
 
       toast.add({
         type: "success",
-        description: response.message || t("form.success"),
+        description: response.message || tLogout("form.success"),
       })
 
       router.replace("/")
@@ -43,7 +45,7 @@ const ProfileMenu = ({ user }: ProfileMenuProps) => {
     } catch (error) {
       toast.add({
         type: "error",
-        description: getErrorMessage(error, t("form.error")),
+        description: getErrorMessage(error, tLogout("form.error")),
       })
     }
   }
@@ -74,7 +76,7 @@ const ProfileMenu = ({ user }: ProfileMenuProps) => {
             render={<Link href="/profile" />}
           >
             <User />
-            My Profile
+            {t("myProfile")}
           </DropdownMenuItem>
 
           <DropdownMenuItem
@@ -82,7 +84,7 @@ const ProfileMenu = ({ user }: ProfileMenuProps) => {
             render={<Link href="/profile/quote-requests" />}
           >
             <FileText />
-            My Quote Requests
+            {t("myQuoteRequests")}
           </DropdownMenuItem>
         </DropdownMenuGroup>
 
@@ -90,7 +92,7 @@ const ProfileMenu = ({ user }: ProfileMenuProps) => {
 
         <DropdownMenuItem variant="destructive" onClick={handleLogout}>
           <LogOut />
-          Logout
+          {t("logout")}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

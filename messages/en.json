@@ -1302,6 +1302,11 @@
         "companyName": "Enter your company name"
       },
       "saveChanges": "Save Changes"
+    },
+    "profileMenu": {
+      "myProfile": "My Profile",
+      "myQuoteRequests": "My Quote Requests",
+      "logout": "Logout"
     }
   },
 
