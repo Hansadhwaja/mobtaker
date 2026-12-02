@@ -9,7 +9,7 @@ import { primaryButtonClasses } from "@/constants/Company"
 import { getLocalizedText } from "@/utils/language/localization"
 import { Link } from "@/i18n/navigation"
 import { getCurrentUser } from "@/lib/api/server/auth"
-import { undefined } from "zod"
+import { getTranslations } from "next-intl/server"
 
 interface ProductCardProps {
   product: Product
@@ -18,6 +18,7 @@ interface ProductCardProps {
 
 const ProductCard = async ({ product, baseColor }: ProductCardProps) => {
   const user = await getCurrentUser()
+  const t = await getTranslations("shop.product")
   const [brand, name, description, buttonText, badges] = await Promise.all([
     getLocalizedText(product.brand),
     getLocalizedText(product.name),
@@ -64,23 +65,37 @@ const ProductCard = async ({ product, baseColor }: ProductCardProps) => {
         </div>
 
         <div className="mt-auto pt-2">
-          <RequestQuoteModal
-            product={product}
-            productName={name}
-            baseColor={baseColor ?? "red"}
-            user={user}
-            trigger={
-              <Button
-                className={cn(
-                  "w-full rounded-full px-6",
-                  primaryButtonClasses[baseColor ?? "red"]
-                )}
-              >
-                {buttonText}
-                <ArrowUpRight className="ms-2 size-4" />
-              </Button>
-            }
-          />
+          {user ? (
+            <RequestQuoteModal
+              product={product}
+              productName={name}
+              baseColor={baseColor ?? "red"}
+              user={user}
+              trigger={
+                <Button
+                  className={cn(
+                    "w-full rounded-full px-6",
+                    primaryButtonClasses[baseColor ?? "red"]
+                  )}
+                >
+                  {buttonText}
+                  <ArrowUpRight className="ms-2 size-4" />
+                </Button>
+              }
+            />
+          ) : (
+            <Button
+              nativeButton={false}
+              render={<Link href="/login" />}
+              className={cn(
+                "w-full rounded-full px-6",
+                primaryButtonClasses[baseColor ?? "red"]
+              )}
+            >
+              {t("loginToRequestPricing")}
+              <ArrowUpRight className="ms-2 size-4" />
+            </Button>
+          )}
         </div>
       </div>
     </article>

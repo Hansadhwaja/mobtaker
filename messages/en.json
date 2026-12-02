@@ -102,11 +102,11 @@
     "ogDescription": "Discover the leadership and vision behind Mubtaker Group."
   },
   "innovatorMetadata": {
-    "title": "Innovator",
-    "description": "Discover the innovative thinking, ideas, and initiatives that drive Mubtaker Group forward.",
-    "keywords": ["Innovation", "Innovator", "Mubtaker Innovation"],
-    "ogTitle": "Innovator | Mubtaker Group",
-    "ogDescription": "Explore the ideas and innovation driving Mubtaker Group."
+    "title": "Projects Innovator",
+    "description": "Discover the innovative projects, ideas, and initiatives developed by Mubtaker Group.",
+    "keywords": ["Projects", "Innovation", "Innovator", "Mubtaker Projects"],
+    "ogTitle": "Projects Innovator | Mubtaker Group",
+    "ogDescription": "Explore the innovative projects and initiatives of Mubtaker Group."
   },
   "investmentMetadata": {
     "title": "Investment",
@@ -120,15 +120,16 @@
     "ogDescription": "Discover investment opportunities and strategic business initiatives."
   },
   "medicsMetadata": {
-    "title": "Medics",
+    "title": "Medics Innovator",
     "description": "Explore Mubtaker Group's medical solutions, healthcare-related offerings, and medical industry initiatives.",
     "keywords": [
       "Medical Solutions",
       "Healthcare",
       "Medical Equipment",
-      "Mubtaker Medics"
+      "Medics Innovator",
+      "Mubtaker Group"
     ],
-    "ogTitle": "Medics | Mubtaker Group",
+    "ogTitle": "Medics Innovator | Mubtaker Group",
     "ogDescription": "Discover our medical solutions and healthcare-related offerings."
   },
   "partnersMetadata": {
@@ -838,24 +839,26 @@
     }
   },
 
-  "status": {
-    "active": "Active",
-    "inactive": "Inactive",
-    "blocked": "Blocked",
-    "trial": "Trial",
-    "suspended": "Suspended",
-    "open": "Open",
-    "pending": "Pending",
-    "processing": "Processing",
-    "approved": "Approved",
-    "rejected": "Rejected",
-    "cancelled": "Cancelled",
-    "inprogress": "In Progress",
-    "resolved": "Resolved",
-    "completed": "Completed",
-    "ongoing": "Ongoing",
-    "planned": "Planned"
-  },
+"status": {
+  "active": "Active",
+  "inactive": "Inactive",
+  "blocked": "Blocked",
+  "trial": "Trial",
+  "suspended": "Suspended",
+  "open": "Open",
+  "pending": "Pending",
+  "processing": "Processing",
+  "approved": "Approved",
+  "rejected": "Rejected",
+  "cancelled": "Cancelled",
+  "inprogress": "In Progress",
+  "resolved": "Resolved",
+  "completed": "Completed",
+  "ongoing": "Ongoing",
+  "planned": "Planned",
+  "in_review": "In Review",
+  "contacted": "Contacted"
+},
 
   "partners": {
     "title": "Our Partners",
@@ -912,7 +915,7 @@
       "description": "Have a question or need more information about our services? Fill out the form below, and our team will get back to you.",
       "success": "Your enquiry has been submitted successfully.",
       "error": "Failed to submit your enquiry.",
-      "formButton": "Send Message",
+      "formButton": "Submit Enquiry",
       "fields": {
         "name": {
           "label": "Full Name",
@@ -1097,7 +1100,8 @@
     "product": {
       "description": "Product Description",
       "specifications": "Key Specifications",
-      "relatedProducts": "Related Products"
+      "relatedProducts": "Related Products",
+      "loginToRequestPricing": "Login to Request Pricing"
     },
     "actions": {
       "requestQuote": "Request a Quote",

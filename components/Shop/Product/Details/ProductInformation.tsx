@@ -7,13 +7,16 @@ import RequestQuoteModal from "../../Modal/RequestQuoteModal"
 import { primaryButtonClasses } from "@/constants/Company"
 import { cn } from "cn"
 import { getCurrentUser } from "@/lib/api/server/auth"
+import { Link } from "@/i18n/navigation"
+import { getTranslations } from "next-intl/server"
 
 interface Props {
   product: ProductDetails
 }
 
 const ProductInformation = async ({ product }: Props) => {
-  const user=await getCurrentUser();
+  const user = await getCurrentUser()
+  const t = await getTranslations("shop.product")
   const [brand, name, description, buttonText] = await Promise.all([
     getLocalizedText(product.brand),
     getLocalizedText(product.name),
@@ -48,23 +51,37 @@ const ProductInformation = async ({ product }: Props) => {
         </div>
       )}
 
-      <RequestQuoteModal
-        product={product}
-        productName={name}
-        baseColor={"red"}
-        user={user}
-        trigger={
-          <Button
-            className={cn(
-              "w-full rounded-full px-6",
-              primaryButtonClasses["red"]
-            )}
-          >
-            {buttonText}
-            <ArrowUpRight className="ms-2 size-4" />
-          </Button>
-        }
-      />
+      {user ? (
+        <RequestQuoteModal
+          product={product}
+          productName={name}
+          baseColor={"red"}
+          user={user}
+          trigger={
+            <Button
+              className={cn(
+                "w-full rounded-full px-6",
+                primaryButtonClasses["red"]
+              )}
+            >
+              {buttonText}
+              <ArrowUpRight className="ms-2 size-4" />
+            </Button>
+          }
+        />
+      ) : (
+        <Button
+          nativeButton={false}
+          render={<Link href="/login" />}
+          className={cn(
+            "w-full rounded-full px-6",
+            primaryButtonClasses["red"]
+          )}
+        >
+          {t("loginToRequestPricing")}
+          <ArrowUpRight className="ms-2 size-4" />
+        </Button>
+      )}
     </div>
   )
 }

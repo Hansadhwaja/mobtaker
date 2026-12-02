@@ -15,11 +15,21 @@ const ProfileUserCard = ({ user }: Props) => {
       />
 
       <div className="flex min-w-0 flex-1 flex-col items-start justify-center">
-        <p className="truncate text-sm font-semibold text-foreground">
+        <p
+          className="w-full truncate text-sm font-semibold text-foreground"
+          title={user.fullName}
+          aria-label={user.fullName}
+        >
           {user.fullName}
         </p>
 
-        <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+        <p
+          className="w-full truncate text-xs text-muted-foreground"
+          title={user.email}
+          aria-label={user.email}
+        >
+          {user.email}
+        </p>
       </div>
     </div>
   )

@@ -19,7 +19,6 @@ export const footerLinks = [
     key: "contact",
     links: [
       { key: "contactUs", href: "/contact" },
-      { key: "getAQuote", href: "/contact" },
     ],
   },
 ] as const

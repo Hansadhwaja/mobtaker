@@ -6,6 +6,7 @@ export const nameSchema = z
   .trim()
   .min(2, "Name must be at least 2 characters")
   .max(100, "Name cannot exceed 100 characters")
+  .regex(/^[\p{L}\s]+$/u, "Name cannot contain numbers or special characters");
 
 export const emailSchema = z.email("Please enter a valid email address")
 

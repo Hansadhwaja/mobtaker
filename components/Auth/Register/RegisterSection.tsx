@@ -11,13 +11,16 @@ import { toast } from "@/components/ui/toast"
 import { getErrorMessage } from "@/utils/errors"
 
 import { register } from "@/lib/api/client/auth"
+import { useState } from "react"
 
 const RegisterSection = () => {
   const t = useTranslations("auth.register")
   const router = useRouter()
+  const [isLoading, setIsLoading] = useState(false)
 
   const handleRegister = async (values: RegisterFormValues) => {
     try {
+      setIsLoading(true)
       const response = await register(values)
 
       toast.add({
@@ -32,6 +35,8 @@ const RegisterSection = () => {
         type: "error",
         description: getErrorMessage(error, t("form.error")),
       })
+    } finally {
+      setIsLoading(false)
     }
   }
 
@@ -47,7 +52,7 @@ const RegisterSection = () => {
         </p>
       </div>
 
-      <RegisterForm onSubmit={handleRegister} isLoading={false} />
+      <RegisterForm onSubmit={handleRegister} isLoading={isLoading} />
 
       <p className="text-center text-sm text-muted-foreground">
         {t("signin.prefix")}{" "}

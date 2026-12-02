@@ -33,9 +33,9 @@ const PasswordInput = ({ className, ...props }: PasswordInputProps) => {
           onClick={() => setShowPassword((prev) => !prev)}
         >
           {showPassword ? (
-            <EyeOff className="size-4" />
-          ) : (
             <Eye className="size-4" />
+          ) : (
+            <EyeOff className="size-4" />
           )}
         </InputGroupButton>
       </InputGroupAddon>

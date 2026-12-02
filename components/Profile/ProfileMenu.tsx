@@ -1,4 +1,3 @@
-
 "use client"
 
 import { User, FileText, LogOut } from "lucide-react"
@@ -59,9 +58,20 @@ const ProfileMenu = ({ user }: ProfileMenuProps) => {
       <DropdownMenuContent align="end" className="w-60">
         <DropdownMenuGroup>
           <DropdownMenuLabel className="font-normal">
-            <div className="flex flex-col gap-1">
-              <span className="text-sm font-semibold">{user.fullName}</span>
-              <span className="text-xs text-muted-foreground">
+            <div className="flex max-w-[200px] min-w-0 flex-col gap-1">
+              <span
+                className="truncate text-sm font-semibold"
+                title={user.fullName}
+                aria-label={user.fullName}
+              >
+                {user.fullName}
+              </span>
+
+              <span
+                className="truncate text-xs text-muted-foreground"
+                title={user.email}
+                aria-label={user.email}
+              >
                 {user.email}
               </span>
             </div>
