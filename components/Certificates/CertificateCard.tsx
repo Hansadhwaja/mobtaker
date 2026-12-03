@@ -1,9 +1,10 @@
 import Image from "next/image"
 import { getTranslations } from "next-intl/server"
+import { ArrowRight, CalendarDays } from "lucide-react"
 
-import { Certificate } from "@/types"
+import type { Certificate } from "@/types"
 import { getLocalizedText } from "@/utils/language/localization"
-import { ArrowRight } from "lucide-react"
+import { getImageUrl } from "@/utils/image"
 
 interface Props {
   certificate: Certificate
@@ -12,10 +13,12 @@ interface Props {
 const CertificateCard = async ({ certificate }: Props) => {
   const t = await getTranslations("certificates")
 
-  const [certificateName, holder, scope] = await Promise.all([
+  const [certificateName, holder, scope, expires, issued] = await Promise.all([
     getLocalizedText(certificate.certificate),
     getLocalizedText(certificate.holder),
     getLocalizedText(certificate.scope),
+    getLocalizedText(certificate.expires),
+    getLocalizedText(certificate.issued),
   ])
 
   return (
@@ -24,7 +27,7 @@ const CertificateCard = async ({ certificate }: Props) => {
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
         {certificate.imageUrl ? (
           <Image
-            src={certificate.imageUrl}
+            src={getImageUrl(certificate.imageUrl)}
             alt={certificateName}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -48,6 +51,7 @@ const CertificateCard = async ({ certificate }: Props) => {
         <p className="mt-2 text-sm text-muted-foreground">{holder}</p>
 
         <div className="mt-6 space-y-4">
+          {/* Certificate Number */}
           <div>
             <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
               {t("certificateNumber")}
@@ -57,6 +61,7 @@ const CertificateCard = async ({ certificate }: Props) => {
             </p>
           </div>
 
+          {/* Scope */}
           <div>
             <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
               {t("scope")}
@@ -65,8 +70,37 @@ const CertificateCard = async ({ certificate }: Props) => {
               {scope}
             </p>
           </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {/* Issued Date */}
+            {certificate.issued && (
+              <div>
+                <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                  {t("issued")}
+                </p>
+                <p className="mt-1 flex items-center gap-2 text-sm font-semibold text-foreground">
+                  <CalendarDays className="size-4 text-muted-foreground" />
+                  {issued}
+                </p>
+              </div>
+            )}
+
+            {/* Expiry Date */}
+            {certificate.expires && (
+              <div>
+                <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                  {t("expires")}
+                </p>
+                <p className="mt-1 flex items-center gap-2 text-sm font-semibold text-foreground">
+                  <CalendarDays className="size-4 text-muted-foreground" />
+                  {expires}
+                </p>
+              </div>
+            )}
+          </div>
         </div>
 
+        {/* View Certificate */}
         {certificate.pdfUrl && (
           <a
             href={certificate.pdfUrl}
@@ -75,7 +109,7 @@ const CertificateCard = async ({ certificate }: Props) => {
             className="mt-6 inline-flex w-fit items-center text-sm font-semibold text-primary hover:underline"
           >
             {t("viewCertificate")}
-            <ArrowRight />
+            <ArrowRight className="ms-2 size-4" />
           </a>
         )}
       </div>

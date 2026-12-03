@@ -839,26 +839,26 @@
     }
   },
 
-"status": {
-  "active": "Active",
-  "inactive": "Inactive",
-  "blocked": "Blocked",
-  "trial": "Trial",
-  "suspended": "Suspended",
-  "open": "Open",
-  "pending": "Pending",
-  "processing": "Processing",
-  "approved": "Approved",
-  "rejected": "Rejected",
-  "cancelled": "Cancelled",
-  "inprogress": "In Progress",
-  "resolved": "Resolved",
-  "completed": "Completed",
-  "ongoing": "Ongoing",
-  "planned": "Planned",
-  "in_review": "In Review",
-  "contacted": "Contacted"
-},
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "blocked": "Blocked",
+    "trial": "Trial",
+    "suspended": "Suspended",
+    "open": "Open",
+    "pending": "Pending",
+    "processing": "Processing",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled",
+    "inprogress": "In Progress",
+    "resolved": "Resolved",
+    "completed": "Completed",
+    "ongoing": "Ongoing",
+    "planned": "Planned",
+    "in_review": "In Review",
+    "contacted": "Contacted"
+  },
 
   "partners": {
     "title": "Our Partners",
@@ -1101,7 +1101,20 @@
       "description": "Product Description",
       "specifications": "Key Specifications",
       "relatedProducts": "Related Products",
-      "loginToRequestPricing": "Login to Request Pricing"
+      "loginToRequestPricing": "Login to Request Pricing",
+      "productDetails": "Product Details",
+      "genericName": "Generic Name",
+      "dosageFormStrength": "Dosage Form & Strength",
+      "category": "Category",
+      "division": "Division",
+      "countryOfOrigin": "Country of Origin",
+      "warranty": "Warranty",
+      "mohRegistrationNo": "MOH Registration No.",
+      "certifications": "Certifications",
+      "pricing": "Pricing",
+      "verificationRequired": "Verification Required",
+      "priceOnRequest": "Price on Request",
+      "contactForPricing": "Contact for Pricing"
     },
     "actions": {
       "requestQuote": "Request a Quote",
@@ -1118,6 +1131,14 @@
       "emailPlaceholder": "Enter your business email",
       "phone": "Phone Number",
       "phonePlaceholder": "Enter your phone number",
+
+      "jobTitle": "Job Title",
+      "jobTitlePlaceholder": "Enter your job title",
+      "city": "City",
+      "cityPlaceholder": "Enter your city",
+      "licenceNumber": "Licence Number",
+      "licenceNumberPlaceholder": "Enter your licence number",
+
       "quantity": "Required Quantity",
       "quantityPlaceholder": "Enter the required quantity",
       "message": "Additional Requirements",
@@ -1342,6 +1363,8 @@
     "imagePlaceholder": "Certificate Image",
     "certificateNumber": "Certificate Number",
     "scope": "Scope",
+    "issued": "Issued Date",
+    "expires": "Expiry Date",
     "viewCertificate": "View Certificate"
   }
 }

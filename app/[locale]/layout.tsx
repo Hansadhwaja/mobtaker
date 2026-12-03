@@ -13,6 +13,7 @@ import { Toaster } from "@/components/ui/toast"
 import ServicesProvider from "@/providers/Service/ServicesProvider"
 
 import { getLayoutMetadata } from "@/config/metadata"
+import WhatsAppBubble from "@/components/common/Whatsapp/WhatsAppBubble"
 
 export const generateMetadata = getLayoutMetadata
 
@@ -67,7 +68,10 @@ export default async function LocaleLayout({
       <body>
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
-            <ServicesProvider>{children}</ServicesProvider>
+            <ServicesProvider>
+              {children}
+              <WhatsAppBubble />
+            </ServicesProvider>
             <Toaster />
           </ThemeProvider>
         </NextIntlClientProvider>

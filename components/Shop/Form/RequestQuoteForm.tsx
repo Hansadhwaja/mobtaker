@@ -11,7 +11,7 @@ import { FormField } from "@/components/common/Form/FormField"
 import Loader from "@/components/common/Loader"
 
 import { quoteSchema, type QuoteFormValues } from "@/schemas/quote"
-import { AuthUser, BaseColor } from "@/types"
+import type { AuthUser, BaseColor, Product } from "@/types"
 import { cn } from "cn"
 import { primaryButtonClasses } from "@/constants/Company"
 
@@ -20,10 +20,19 @@ interface Props {
   isLoading: boolean
   baseColor: BaseColor
   user: AuthUser | null
+  product: Product | null
 }
 
-const RequestQuoteForm = ({ onSubmit, isLoading, baseColor, user }: Props) => {
+const RequestQuoteForm = ({
+  product,
+  onSubmit,
+  isLoading,
+  baseColor,
+  user,
+}: Props) => {
   const t = useTranslations("shop.quote")
+
+  const requiresLicenceNumber = Boolean(product?.mohRegistrationNo)
 
   const form = useForm<QuoteFormValues>({
     resolver: zodResolver(quoteSchema),
@@ -33,8 +42,12 @@ const RequestQuoteForm = ({ onSubmit, isLoading, baseColor, user }: Props) => {
       companyName: user?.companyName ?? "",
       businessEmail: user?.email ?? "",
       phoneNumber: user?.phoneNumber ?? "",
+      jobTitle: "",
+      city: "",
       quantity: 1,
       additionalRequirements: "",
+      licenceNumber: "",
+      requiresLicenceNumber,
     },
   })
 
@@ -56,6 +69,7 @@ const RequestQuoteForm = ({ onSubmit, isLoading, baseColor, user }: Props) => {
 
   return (
     <form onSubmit={handleSubmit(onFormSubmit)} className="space-y-5">
+      {/* Personal & Company Information */}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <FormField
           control={control}
@@ -110,23 +124,67 @@ const RequestQuoteForm = ({ onSubmit, isLoading, baseColor, user }: Props) => {
             />
           )}
         />
-      </div>
 
-      <FormField
-        control={control}
-        name="quantity"
-        label={t("quantity")}
-        render={(field) => (
-          <Input
-            {...field}
-            type="number"
-            min={1}
-            onChange={(event) => field.onChange(event.target.valueAsNumber)}
-            placeholder={t("quantityPlaceholder")}
+        <FormField
+          control={control}
+          name="jobTitle"
+          label={t("jobTitle")}
+          render={(field) => (
+            <Input
+              {...field}
+              placeholder={t("jobTitlePlaceholder")}
+              autoComplete="organization-title"
+            />
+          )}
+        />
+
+        <FormField
+          control={control}
+          name="city"
+          label={t("city")}
+          render={(field) => (
+            <Input
+              {...field}
+              placeholder={t("cityPlaceholder")}
+              autoComplete="address-level2"
+            />
+          )}
+        />
+
+        {/* Licence Number - Required only for MOH registered products */}
+        {requiresLicenceNumber && (
+          <FormField
+            control={control}
+            name="licenceNumber"
+            label={t("licenceNumber")}
+            render={(field) => (
+              <Input
+                {...field}
+                placeholder={t("licenceNumberPlaceholder")}
+                autoComplete="off"
+                required
+              />
+            )}
           />
         )}
-      />
 
+        {/* Quantity */}
+        <FormField
+          control={control}
+          name="quantity"
+          label={t("quantity")}
+          render={(field) => (
+            <Input
+              {...field}
+              type="number"
+              min={1}
+              onChange={(event) => field.onChange(event.target.valueAsNumber)}
+              placeholder={t("quantityPlaceholder")}
+            />
+          )}
+        />
+      </div>
+      {/* Additional Requirements */}
       <FormField
         control={control}
         name="additionalRequirements"
@@ -140,6 +198,7 @@ const RequestQuoteForm = ({ onSubmit, isLoading, baseColor, user }: Props) => {
         )}
       />
 
+      {/* Submit */}
       <Button
         type="submit"
         disabled={!isValid || isLoading}

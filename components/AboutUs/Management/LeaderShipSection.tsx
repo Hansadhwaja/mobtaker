@@ -1,4 +1,5 @@
 import { LeadershipSection } from "@/types"
+import { getImageUrl } from "@/utils/image"
 import { getLocalizedText } from "@/utils/language/localization"
 import Image from "next/image"
 
@@ -45,7 +46,7 @@ const LeaderShipSection = async ({ leader }: Props) => {
           >
             <div className="relative mx-auto mb-4 size-28 overflow-hidden rounded-full border-4 border-primary/10 bg-muted">
               <Image
-                src={leader.image}
+                src={getImageUrl(leader.image)}
                 alt={leader.name}
                 fill
                 sizes="112px"

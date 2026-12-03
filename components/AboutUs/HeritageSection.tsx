@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { HeritageSectionType } from "@/types"
 import { getLocalizedText } from "@/utils/language/localization"
+import { getImageUrl } from "@/utils/image"
 
 interface Props {
   data: HeritageSectionType
@@ -41,7 +42,7 @@ const HeritageSection = async ({ data }: Props) => {
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted shadow-xl">
             <Image
-              src={data.image}
+              src={getImageUrl(data.image)}
               alt={title}
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"

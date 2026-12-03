@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 import { Founder } from "@/types"
 import { getLocalizedText } from "@/utils/language/localization"
+import { getImageUrl } from "@/utils/image"
 
 interface Props {
   data: Founder
@@ -23,7 +24,7 @@ const FounderCard = async ({ data }: Props) => {
         {/* Founder image */}
         <div className="relative size-16 shrink-0 overflow-hidden rounded-lg sm:size-20">
           <Image
-            src={data.image}
+            src={getImageUrl(data.image)}
             alt={name}
             fill
             sizes="(max-width: 640px) 64px, 80px"

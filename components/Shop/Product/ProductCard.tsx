@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight, ShieldCheck, Tag } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import type { BaseColor, Product } from "@/types"
@@ -10,6 +10,7 @@ import { getLocalizedText } from "@/utils/language/localization"
 import { Link } from "@/i18n/navigation"
 import { getCurrentUser } from "@/lib/api/server/auth"
 import { getTranslations } from "next-intl/server"
+import { getImageUrl } from "@/utils/image"
 
 interface ProductCardProps {
   product: Product
@@ -19,19 +20,21 @@ interface ProductCardProps {
 const ProductCard = async ({ product, baseColor }: ProductCardProps) => {
   const user = await getCurrentUser()
   const t = await getTranslations("shop.product")
-  const [brand, name, description, buttonText, badges] = await Promise.all([
+
+  const [brand, name, description, buttonText] = await Promise.all([
     getLocalizedText(product.brand),
     getLocalizedText(product.name),
     getLocalizedText(product.description),
     getLocalizedText(product.buttonText),
-    Promise.all(product.badges.map((badge) => getLocalizedText(badge))),
   ])
+
+  const color = baseColor ?? "red"
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-shadow hover:shadow-lg">
       <div className="relative aspect-video overflow-hidden bg-muted">
         <Image
-          src={product.image}
+          src={getImageUrl(product.image)}
           alt={name}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -41,8 +44,8 @@ const ProductCard = async ({ product, baseColor }: ProductCardProps) => {
       </div>
 
       <div className="flex flex-1 flex-col gap-4 p-5">
-        <div className="space-y-1">
-          <p className="text-sm text-muted-foreground">{brand}</p>
+        <div className="space-y-2">
+          <p className="text-sm font-medium text-muted-foreground">{brand}</p>
 
           <Link
             href={`/shop/${product.slug}`}
@@ -56,26 +59,115 @@ const ProductCard = async ({ product, baseColor }: ProductCardProps) => {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          {badges.map((badge, index) => (
-            <Badge key={product.badges[index].id} variant="outline">
-              {badge}
-            </Badge>
-          ))}
+        {/* Product Details */}
+        <div className="space-y-3 border-t pt-4">
+          {product.genericName && (
+            <div className="flex items-start justify-between gap-3 text-sm">
+              <span className="text-muted-foreground">
+                {t("genericName")}
+              </span>
+              <span className="text-right font-medium">
+                {product.genericName}
+              </span>
+            </div>
+          )}
+
+          {product.dosageFormStrength && (
+            <div className="flex items-start justify-between gap-3 text-sm">
+              <span className="text-muted-foreground">
+                {t("dosageFormStrength")}
+              </span>
+              <span className="text-right font-medium">
+                {product.dosageFormStrength}
+              </span>
+            </div>
+          )}
+
+          {product.category && (
+            <div className="flex items-center justify-between gap-3 text-sm">
+              <span className="text-muted-foreground">
+                {t("category")}
+              </span>
+              <span className="font-medium">{product.category}</span>
+            </div>
+          )}
+
+          {product.countryOfOrigin && (
+            <div className="flex items-center justify-between gap-3 text-sm">
+              <span className="text-muted-foreground">
+                {t("countryOfOrigin")}
+              </span>
+              <span className="font-medium">
+                {product.countryOfOrigin}
+              </span>
+            </div>
+          )}
+
+          {product.warranty && (
+            <div className="flex items-center justify-between gap-3 text-sm">
+              <span className="text-muted-foreground">
+                {t("warranty")}
+              </span>
+              <span className="font-medium">{product.warranty}</span>
+            </div>
+          )}
+
+          {product.mohRegistrationNo && (
+            <div className="flex items-center justify-between gap-3 text-sm">
+              <span className="text-muted-foreground">
+                {t("mohRegistrationNo")}
+              </span>
+              <span className="font-medium">
+                {product.mohRegistrationNo}
+              </span>
+            </div>
+          )}
         </div>
 
+        {/* Certifications */}
+        {product.certifications?.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {product.certifications.map((certification) => (
+              <Badge key={certification} variant="secondary">
+                <ShieldCheck className="me-1 size-3" />
+                {certification}
+              </Badge>
+            ))}
+          </div>
+        )}
+
+        {/* Pricing and Verification */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-4">
+          <div className="flex items-center gap-2 text-sm font-semibold">
+            <Tag className="size-4 text-muted-foreground" />
+            {product.priceUsd
+              ? `$${product.priceUsd}`
+              : product.productType === "Quote Only"
+                ? t("priceOnRequest")
+                : t("contactForPricing")}
+          </div>
+
+          {product.verificationRequired && (
+            <Badge variant="outline">
+              <ShieldCheck className="me-1 size-3" />
+              {t("verificationRequired")}
+            </Badge>
+          )}
+        </div>
+
+        {/* CTA */}
         <div className="mt-auto pt-2">
           {user ? (
             <RequestQuoteModal
               product={product}
               productName={name}
-              baseColor={baseColor ?? "red"}
+              baseColor={color}
               user={user}
               trigger={
                 <Button
                   className={cn(
                     "w-full rounded-full px-6",
-                    primaryButtonClasses[baseColor ?? "red"]
+                    primaryButtonClasses[color]
                   )}
                 >
                   {buttonText}
@@ -89,7 +181,7 @@ const ProductCard = async ({ product, baseColor }: ProductCardProps) => {
               render={<Link href="/login" />}
               className={cn(
                 "w-full rounded-full px-6",
-                primaryButtonClasses[baseColor ?? "red"]
+                primaryButtonClasses[color]
               )}
             >
               {t("loginToRequestPricing")}

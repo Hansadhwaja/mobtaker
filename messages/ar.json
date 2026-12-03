@@ -1078,7 +1078,20 @@
       "description": "وصف المنتج",
       "specifications": "المواصفات الرئيسية",
       "relatedProducts": "منتجات ذات صلة",
-      "loginToRequestPricing": "سجّل الدخول لطلب الأسعار"
+      "loginToRequestPricing": "سجّل الدخول لطلب الأسعار",
+      "productDetails": "تفاصيل المنتج",
+      "genericName": "الاسم العلمي",
+      "dosageFormStrength": "الشكل الصيدلاني والتركيز",
+      "category": "الفئة",
+      "division": "القسم",
+      "countryOfOrigin": "بلد المنشأ",
+      "warranty": "الضمان",
+      "mohRegistrationNo": "رقم تسجيل وزارة الصحة",
+      "certifications": "الشهادات",
+      "pricing": "التسعير",
+      "verificationRequired": "يتطلب التحقق",
+      "priceOnRequest": "السعر عند الطلب",
+      "contactForPricing": "تواصل لمعرفة السعر"
     },
     "actions": {
       "requestQuote": "طلب عرض سعر",
@@ -1095,6 +1108,14 @@
       "emailPlaceholder": "أدخل بريدك الإلكتروني للعمل",
       "phone": "رقم الهاتف",
       "phonePlaceholder": "أدخل رقم هاتفك",
+
+      "jobTitle": "المسمى الوظيفي",
+      "jobTitlePlaceholder": "أدخل المسمى الوظيفي",
+      "city": "المدينة",
+      "cityPlaceholder": "أدخل مدينتك",
+      "licenceNumber": "رقم الترخيص",
+      "licenceNumberPlaceholder": "أدخل رقم الترخيص",
+
       "quantity": "الكمية المطلوبة",
       "quantityPlaceholder": "أدخل الكمية المطلوبة",
       "message": "متطلبات إضافية",
@@ -1318,6 +1339,8 @@
     "imagePlaceholder": "صورة الشهادة",
     "certificateNumber": "رقم الشهادة",
     "scope": "النطاق",
+    "issued": "تاريخ الإصدار",
+    "expires": "تاريخ الانتهاء",
     "viewCertificate": "عرض الشهادة"
   }
 }

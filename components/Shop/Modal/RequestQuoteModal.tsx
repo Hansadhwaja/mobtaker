@@ -67,6 +67,7 @@ const RequestQuoteModal = ({
 
       setOpen(false)
     } catch (error) {
+      console.log(error)
       toast.add({
         type: "error",
         description: getErrorMessage(error, t("quote.error")),
@@ -101,6 +102,7 @@ const RequestQuoteModal = ({
           isLoading={isLoading}
           baseColor={baseColor}
           user={user}
+          product={product}
         />
       </DialogContent>
     </Dialog>

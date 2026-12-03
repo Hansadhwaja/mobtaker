@@ -10,6 +10,7 @@ import ProductSpecification from "@/components/Shop/Product/Details/ProductSpeci
 import RelatedProduct from "@/components/Shop/Product/RelatedProduct"
 import { getProductDetails } from "@/lib/api/server/cms/shop"
 import { getLocalizedText } from "@/utils/language/localization"
+import ProductDetails from "@/components/Shop/Product/Details/ProductDetails"
 
 interface Props {
   params: Promise<{
@@ -17,9 +18,7 @@ interface Props {
   }>
 }
 
-export async function generateMetadata({
-  params,
-}: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
 
   const [response, t] = await Promise.all([
@@ -90,7 +89,10 @@ const ProductDetailsPage = async ({ params }: Props) => {
 
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
         <ProductDescription product={product} />
-        <ProductSpecification product={product} />
+        <div className="space-y-6">
+          <ProductDetails product={product} />
+          <ProductSpecification product={product} />
+        </div>
       </div>
 
       <RelatedProduct />

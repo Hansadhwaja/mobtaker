@@ -6,8 +6,8 @@ export type Certificate = {
   holder: LocalizedText
   number: string
   scope: LocalizedText
-  issued: string
-  expires: string
+  issued: LocalizedText
+  expires: LocalizedText
   imageUrl: string
   pdfUrl: string
   order: number

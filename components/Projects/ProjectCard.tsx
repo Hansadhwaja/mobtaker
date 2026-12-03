@@ -2,6 +2,7 @@ import type { Project } from "@/types/Projects"
 import { getLocalizedText } from "@/utils/language/localization"
 import Image from "next/image"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { getImageUrl } from "@/utils/image"
 
 interface Props {
   project: Project
@@ -20,7 +21,7 @@ const ProjectCard = async ({ project }: Props) => {
       {/* Project Image */}
       <div className="relative aspect-video overflow-hidden bg-muted">
         <Image
-          src={project.image}
+          src={getImageUrl(project.image)}
           alt={title}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-105"

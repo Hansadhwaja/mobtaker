@@ -1,9 +1,9 @@
-import { ProductDetails } from "@/types"
+import { Product } from "@/types"
 import { getLocalizedText } from "@/utils/language/localization"
 import { getTranslations } from "next-intl/server"
 
 interface Props {
-  product: ProductDetails
+  product: Product
 }
 
 const ProductSpecification = async ({ product }: Props) => {

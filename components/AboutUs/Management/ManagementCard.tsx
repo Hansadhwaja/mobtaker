@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ManagementDivision } from "@/types/AboutUs"
 import { getLocalizedText } from "@/utils/language/localization"
+import { getImageUrl } from "@/utils/image"
 
 interface Props {
   division: ManagementDivision
@@ -32,7 +33,7 @@ const ManagementCard = async ({ division }: Props) => {
           </div>
 
           <Image
-            src={division.logoUrl}
+            src={getImageUrl(division.logoUrl)}
             alt={companyName}
             width={150}
             height={60}
@@ -73,7 +74,7 @@ const ManagementCard = async ({ division }: Props) => {
             <div key={member.id} className="flex items-center gap-3">
               <div className="relative size-12 shrink-0 overflow-hidden rounded-full bg-muted">
                 <Image
-                  src={member.image}
+                  src={getImageUrl(member.image)}
                   alt={member.name}
                   fill
                   sizes="48px"

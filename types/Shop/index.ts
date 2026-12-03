@@ -14,24 +14,34 @@ export interface ProductSpecification {
 
 export interface Product {
   id: string
-  slug?: string
+  slug: string
   image: string
+  images: string[]
   brand: LocalizedText
   name: LocalizedText
   description: LocalizedText
+  productDescription: LocalizedText
+  specifications: ProductSpecification[]
   badges: ProductBadge[]
+
+  categories: string[]
+  category: string
+  countryOfOrigin: string
+  certifications: string[]
+  productType: string
+  priceUsd: string
+  verificationRequired: boolean
+  mohRegistrationNo: string
+  genericName: string
+  dosageFormStrength: string
+  warranty: string
+  division: string
+
   buttonText: LocalizedText
   buttonUrl: string
 }
 
-export interface ProductDetails extends Product {
-  slug: string
-  images: string[]
-  productDescription: LocalizedText
-  specifications: ProductSpecification[]
-}
-
-export type ProductDetailsApiResponse = ApiResponse<ProductDetails>
+export type ProductDetailsApiResponse = ApiResponse<Product>
 
 export interface ProductsHeaderSection {
   title: LocalizedText
@@ -55,7 +65,6 @@ export interface ProductsSectionType {
   viewAllButtonText: LocalizedText
   viewAllButtonUrl: string
 }
-
 
 //Quote
 export interface Quote {
