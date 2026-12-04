@@ -2,6 +2,7 @@ import { ReactNode } from "react"
 
 import AuthContent from "@/components/Auth/AuthContent"
 import TopBanner from "@/components/Layout/Navbar/TopBanner"
+import BrandLogo from "@/components/common/Logo/BrandLogo"
 
 interface Props {
   children: ReactNode
@@ -10,7 +11,7 @@ interface Props {
 const AuthLayout = ({ children }: Props) => {
   return (
     <main className="flex h-dvh flex-col overflow-hidden bg-muted/30">
-      <TopBanner user={null} />
+      <TopBanner user={null} logo={<BrandLogo/>} colouredLogo={<BrandLogo isColoured />} />
 
       <section className="max-container flex min-h-0 flex-1 flex-col overflow-y-auto py-5">
         <div className="grid min-h-full flex-1 overflow-y-auto bg-background shadow-xl sm:rounded-2xl lg:grid-cols-2 lg:rounded-3xl">
