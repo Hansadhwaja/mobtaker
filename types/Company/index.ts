@@ -91,3 +91,17 @@ export interface Company {
   link: string
   members: CompanyMember[]
 }
+
+//Parent Company
+
+export type WebsiteInfoType = {
+  _id: string
+  websiteName: LocalizedText
+  logo: string
+  shortDescription: LocalizedText
+  isActive: boolean
+  createdAt: string
+  updatedAt: string
+}
+
+export type WebsiteInfoResponse = ApiResponse<WebsiteInfoType>

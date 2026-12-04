@@ -5,6 +5,7 @@ import ContactLocations from "./ContactLocations"
 import WorkingHours from "./WorkingHours"
 import SocialMedia from "./SocialMedia"
 import ContactMap from "./ContactMap"
+import WebsiteData from "./WebsiteData"
 
 interface Props {
   data: CorporateOfficeSection
@@ -39,7 +40,7 @@ const ContactDetailsSection = async ({ data }: Props) => {
         <div className="border-t" />
 
         <WorkingHours data={data} />
-
+        <WebsiteData data={data} />
         <SocialMedia data={data} />
       </div>
 

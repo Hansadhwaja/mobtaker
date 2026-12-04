@@ -32,6 +32,8 @@ export type ContactSocialMedia = {
 
 export type CorporateOfficeSection = {
   socialMedia: ContactSocialMedia
+  websiteValue: string
+  websiteLabel: LocalizedText
   tagline: LocalizedText
   title: LocalizedText
   description: LocalizedText

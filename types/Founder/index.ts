@@ -1,5 +1,6 @@
 import { ApiResponse, LocalizedText } from "../common.types"
 
+// Founder Profile
 export interface FounderProfile {
   image: string
   role: LocalizedText
@@ -7,6 +8,19 @@ export interface FounderProfile {
   subtitle: LocalizedText
 }
 
+// Founder Biography Section
+export interface FounderBiographyPoint {
+  id: string
+  en: string
+  ar: string
+}
+
+export interface FounderBiographySection {
+  title: LocalizedText
+  points: FounderBiographyPoint[]
+}
+
+// Founder Company
 export interface FounderCompany {
   id: string
   numberBadge: string
@@ -17,6 +31,7 @@ export interface FounderCompany {
   isActive: boolean
 }
 
+// Founder Message Section
 export interface FounderMessageSection {
   eyebrow: LocalizedText
   heading: LocalizedText
@@ -29,6 +44,7 @@ export interface FounderMessageSection {
   signatureName: LocalizedText
 }
 
+// Founder Commitment Card
 export interface FounderCommitmentCard {
   label: LocalizedText
   title: LocalizedText
@@ -36,6 +52,7 @@ export interface FounderCommitmentCard {
   linkUrl: string
 }
 
+// Founder Showcase Section
 export interface FounderShowcaseSection {
   image: string
   label: LocalizedText
@@ -44,15 +61,18 @@ export interface FounderShowcaseSection {
   bottomTagline: LocalizedText
 }
 
+// Founder Data
 export interface FounderData {
   _id: string
   founderProfile: FounderProfile
   messageSection: FounderMessageSection
   showcaseSection: FounderShowcaseSection
+  biographySection: FounderBiographySection
   isActive: boolean
   createdAt: string
   updatedAt: string
   __v: number
 }
 
+// Founder API Response
 export type FounderResponse = ApiResponse<FounderData>

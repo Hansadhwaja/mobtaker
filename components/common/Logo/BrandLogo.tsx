@@ -1,15 +1,24 @@
 import { Link } from "@/i18n/navigation"
+import { getParentCompanyCms } from "@/lib/api/server/cms/company"
+import { getLocalizedText } from "@/utils/language/localization"
 import { cn } from "cn"
 import Image from "next/image"
 
 interface Props {
   isColoured?: boolean
-  size?:string
+  size?: string
 }
 
-const BrandLogo = ({ isColoured = false,size="h-8" }: Props) => {
+const BrandLogo = async ({ isColoured = false, size = "h-8" }: Props) => {
+  const parentCompanyRes = await getParentCompanyCms()
+  const parentCompanyData = parentCompanyRes.data
+
+  const [websiteName] = await Promise.all([
+    getLocalizedText(parentCompanyData.websiteName),
+  ])
+
   return (
-    <Link href="/" aria-label="Mubtaker Group - Home" className="inline-flex">
+    <Link href="/" aria-label={`${websiteName}- Home`} className="inline-flex">
       <div className="flex items-center gap-2">
         <Image
           src={
@@ -17,14 +26,14 @@ const BrandLogo = ({ isColoured = false,size="h-8" }: Props) => {
               ? "/logo/mobtaker-coloured-logo.png"
               : "/logo/mobtaker-logo.png"
           }
-          alt="Mubtaker Group"
+          alt={websiteName}
           width={180}
           height={60}
           className={cn("w-auto shrink-0 object-contain", size)}
         />
 
-        <p className="shrink-0 text-sm font-bold tracking-[0.12em] sm:text-base hidden md:block">
-          MUBTAKER <span className="font-normal">GROUP</span>
+        <p className="hidden shrink-0 text-sm font-bold tracking-[0.12em] sm:text-base md:block">
+          {websiteName}
         </p>
       </div>
     </Link>

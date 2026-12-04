@@ -32,7 +32,7 @@ const RequestQuoteForm = ({
 }: Props) => {
   const t = useTranslations("shop.quote")
 
-  const requiresLicenceNumber = Boolean(product?.mohRegistrationNo)
+  const requiresLicenceNumber = Boolean(product?.isPharmaceutical)
 
   const form = useForm<QuoteFormValues>({
     resolver: zodResolver(quoteSchema),

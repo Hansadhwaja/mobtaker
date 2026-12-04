@@ -31,6 +31,7 @@ export interface Product {
   productType: string
   priceUsd: string
   verificationRequired: boolean
+  isPharmaceutical:boolean
   mohRegistrationNo: string
   genericName: string
   dosageFormStrength: string

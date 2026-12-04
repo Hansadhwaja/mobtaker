@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { ReactNode, useEffect, useState } from "react"
 
 import TopBanner from "./TopBanner"
 import DesktopNavigation from "./DesktopNavigation"
@@ -10,9 +10,11 @@ import type { AuthUser } from "@/types"
 
 interface Props {
   user: AuthUser | null
+  logo: ReactNode
+  colouredLogo: ReactNode
 }
 
-const TopBar = ({ user }: Props) => {
+const TopBar = ({ user, logo,colouredLogo }: Props) => {
   const [showHeader, setShowHeader] = useState(false)
 
   useEffect(() => {
@@ -43,7 +45,7 @@ const TopBar = ({ user }: Props) => {
     <header>
       {/* Original header */}
       <div className="relative z-40">
-        <TopBanner user={user} />
+        <TopBanner user={user} logo={logo} colouredLogo={colouredLogo} />
         <DesktopNavigation user={user} />
       </div>
 
@@ -54,7 +56,7 @@ const TopBar = ({ user }: Props) => {
           showHeader ? "translate-y-0" : "-translate-y-full"
         )}
       >
-        <TopBanner user={user} />
+        <TopBanner user={user} logo={logo} colouredLogo={colouredLogo}/>
         <DesktopNavigation user={user} />
       </div>
     </header>

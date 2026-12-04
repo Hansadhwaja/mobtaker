@@ -2,9 +2,8 @@
 
 import { ArrowUpRight, Menu } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { useState } from "react"
+import { ReactNode, useState } from "react"
 
-import BrandLogo from "@/components/common/Logo/BrandLogo"
 import ServiceDropdown from "@/components/Services/ServiceDropdown"
 import { Button } from "@/components/ui/button"
 import {
@@ -22,9 +21,10 @@ import { AuthUser } from "@/types"
 
 interface Props {
   user: AuthUser | null
+  colouredLogo: ReactNode
 }
 
-const MobileNavbar = ({ user }: Props) => {
+const MobileNavbar = ({ user, colouredLogo }: Props) => {
   const t = useTranslations("common.nav")
   const pathname = usePathname()
 
@@ -55,9 +55,7 @@ const MobileNavbar = ({ user }: Props) => {
           className="flex w-[min(88vw,380px)] flex-col gap-0 border-border bg-background p-0 text-foreground"
         >
           <SheetHeader className="border-b border-border bg-muted/40 px-5 py-6">
-            <SheetTitle className="text-start">
-              <BrandLogo isColoured />
-            </SheetTitle>
+            <SheetTitle className="text-start">{colouredLogo}</SheetTitle>
 
             <p className="mt-3 text-start text-sm leading-6 text-muted-foreground">
               {t("mobileDescription")}
