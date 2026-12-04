@@ -21,11 +21,7 @@ const BrandLogo = async ({ isColoured = false, size = "h-8" }: Props) => {
     <Link href="/" aria-label={`${websiteName}- Home`} className="inline-flex">
       <div className="flex items-center gap-2">
         <Image
-          src={
-            isColoured
-              ? "/logo/mobtaker-coloured-logo.png"
-              : "/logo/mobtaker-logo.png"
-          }
+          src={isColoured ? parentCompanyData.logo : parentCompanyData.image}
           alt={websiteName}
           width={180}
           height={60}

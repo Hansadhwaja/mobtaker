@@ -3,11 +3,23 @@ import { footerLinks } from "@/constants/Footer"
 import { Link } from "@/i18n/navigation"
 import BrandLogo from "@/components/common/Logo/BrandLogo"
 import { getTranslations } from "next-intl/server"
-import { getCompaniesCms } from "@/lib/api/server/cms/company"
+import {
+  getCompaniesCms,
+  getParentCompanyCms,
+} from "@/lib/api/server/cms/company"
+import { getLocalizedText } from "@/utils/language/localization"
 
 const Footer = async () => {
   const t = await getTranslations("common.footer")
-  const companiesCmsRes = await getCompaniesCms()
+  const [companiesCmsRes, parentCompanyRes] = await Promise.all([
+    getCompaniesCms(),
+    getParentCompanyCms(),
+  ])
+  const parentCompanyData = parentCompanyRes.data
+
+  const [description] = await Promise.all([
+    getLocalizedText(parentCompanyData.shortDescription),
+  ])
   const { companies = [] } = companiesCmsRes?.data
 
   return (
@@ -19,7 +31,7 @@ const Footer = async () => {
             <BrandLogo isColoured />
 
             <p className="max-w-sm text-base leading-7 text-secondary-foreground/75">
-              {t("description")}
+              {description}
             </p>
 
             <div className="grid grid-cols-3 items-center gap-3 sm:max-w-md">

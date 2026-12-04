@@ -98,6 +98,7 @@ export type WebsiteInfoType = {
   _id: string
   websiteName: LocalizedText
   logo: string
+  image: string
   shortDescription: LocalizedText
   isActive: boolean
   createdAt: string
