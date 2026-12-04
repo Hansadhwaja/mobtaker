@@ -18,9 +18,14 @@ const WebsiteData = async ({ data }: Props) => {
 
       <div className="space-y-1">
         <h3 className="font-semibold">{label}</h3>
-        <p className="text-sm leading-6 text-muted-foreground">
+        <a
+          href={data.websiteValue}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm leading-6 text-muted-foreground transition-colors hover:text-primary hover:underline"
+        >
           {data.websiteValue}
-        </p>
+        </a>
       </div>
     </div>
   )
