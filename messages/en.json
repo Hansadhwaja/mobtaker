@@ -1114,7 +1114,8 @@
       "pricing": "Pricing",
       "verificationRequired": "Verification Required",
       "priceOnRequest": "Price on Request",
-      "contactForPricing": "Contact for Pricing"
+      "contactForPricing": "Contact for Pricing",
+      "requestForPrice":"Request a price"
     },
     "actions": {
       "requestQuote": "Request a Quote",

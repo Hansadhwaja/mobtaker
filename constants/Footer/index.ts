@@ -8,13 +8,13 @@ export const footerLinks = [
       { key: "partners", href: "/partners" },
     ],
   },
-  {
-    key: "company",
-    links: [
-      { key: "aboutUs", href: "/about-us" },
-      { key: "companyProfile", href: "/company-profile" },
-    ],
-  },
+  // {
+  //   key: "company",
+  //   links: [
+  //     { key: "aboutUs", href: "/about-us" },
+  //     { key: "companyProfile", href: "/company-profile" },
+  //   ],
+  // },
   {
     key: "contact",
     links: [

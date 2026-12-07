@@ -50,18 +50,20 @@ const PartnerCard = async ({ partner }: Props) => {
         <p className="text-sm leading-6 text-muted-foreground">{description}</p>
       </CardContent>
 
-      <CardFooter>
-        <a
-          href={partner.websiteUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${linkText} - ${name}`}
-          className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary/80"
-        >
-          {linkText}
-          <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </a>
-      </CardFooter>
+      {partner.websiteUrl && (
+        <CardFooter>
+          <a
+            href={partner.websiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${linkText} - ${name}`}
+            className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary/80"
+          >
+            {linkText}
+            <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
+        </CardFooter>
+      )}
     </Card>
   )
 }

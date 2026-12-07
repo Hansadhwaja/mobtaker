@@ -1091,7 +1091,8 @@
       "pricing": "التسعير",
       "verificationRequired": "يتطلب التحقق",
       "priceOnRequest": "السعر عند الطلب",
-      "contactForPricing": "تواصل لمعرفة السعر"
+      "contactForPricing": "تواصل لمعرفة السعر",
+      "requestForPrice": "اطلب السعر"
     },
     "actions": {
       "requestQuote": "طلب عرض سعر",

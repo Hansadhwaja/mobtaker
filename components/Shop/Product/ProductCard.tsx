@@ -63,9 +63,7 @@ const ProductCard = async ({ product, baseColor }: ProductCardProps) => {
         <div className="space-y-3 border-t pt-4">
           {product.genericName && (
             <div className="flex items-start justify-between gap-3 text-sm">
-              <span className="text-muted-foreground">
-                {t("genericName")}
-              </span>
+              <span className="text-muted-foreground">{t("genericName")}</span>
               <span className="text-right font-medium">
                 {product.genericName}
               </span>
@@ -85,9 +83,7 @@ const ProductCard = async ({ product, baseColor }: ProductCardProps) => {
 
           {product.category && (
             <div className="flex items-center justify-between gap-3 text-sm">
-              <span className="text-muted-foreground">
-                {t("category")}
-              </span>
+              <span className="text-muted-foreground">{t("category")}</span>
               <span className="font-medium">{product.category}</span>
             </div>
           )}
@@ -97,17 +93,13 @@ const ProductCard = async ({ product, baseColor }: ProductCardProps) => {
               <span className="text-muted-foreground">
                 {t("countryOfOrigin")}
               </span>
-              <span className="font-medium">
-                {product.countryOfOrigin}
-              </span>
+              <span className="font-medium">{product.countryOfOrigin}</span>
             </div>
           )}
 
           {product.warranty && (
             <div className="flex items-center justify-between gap-3 text-sm">
-              <span className="text-muted-foreground">
-                {t("warranty")}
-              </span>
+              <span className="text-muted-foreground">{t("warranty")}</span>
               <span className="font-medium">{product.warranty}</span>
             </div>
           )}
@@ -117,9 +109,7 @@ const ProductCard = async ({ product, baseColor }: ProductCardProps) => {
               <span className="text-muted-foreground">
                 {t("mohRegistrationNo")}
               </span>
-              <span className="font-medium">
-                {product.mohRegistrationNo}
-              </span>
+              <span className="font-medium">{product.mohRegistrationNo}</span>
             </div>
           )}
         </div>
@@ -157,37 +147,23 @@ const ProductCard = async ({ product, baseColor }: ProductCardProps) => {
 
         {/* CTA */}
         <div className="mt-auto pt-2">
-          {user ? (
-            <RequestQuoteModal
-              product={product}
-              productName={name}
-              baseColor={color}
-              user={user}
-              trigger={
-                <Button
-                  className={cn(
-                    "w-full rounded-full px-6",
-                    primaryButtonClasses[color]
-                  )}
-                >
-                  {buttonText}
-                  <ArrowUpRight className="ms-2 size-4" />
-                </Button>
-              }
-            />
-          ) : (
-            <Button
-              nativeButton={false}
-              render={<Link href="/login" />}
-              className={cn(
-                "w-full rounded-full px-6",
-                primaryButtonClasses[color]
-              )}
-            >
-              {t("loginToRequestPricing")}
-              <ArrowUpRight className="ms-2 size-4" />
-            </Button>
-          )}
+          <RequestQuoteModal
+            product={product}
+            productName={name}
+            baseColor={color}
+            user={user}
+            trigger={
+              <Button
+                className={cn(
+                  "w-full rounded-full px-6",
+                  primaryButtonClasses[color]
+                )}
+              >
+                {t("requestForPrice")}
+                <ArrowUpRight className="ms-2 size-4" />
+              </Button>
+            }
+          />
         </div>
       </div>
     </article>
