@@ -1,5 +1,4 @@
 import { ApiResponse, LocalizedText } from "../common.types"
-import type { LucideIcon } from "lucide-react"
 
 export type AboutHeaderSection = {
   title: LocalizedText
@@ -15,6 +14,39 @@ export type HeritageSectionType = {
   badgeText: LocalizedText
 }
 
+export type VisionPoint = {
+  id: string
+  en: string
+  ar: string
+}
+
+export type VisionSection = {
+  title: LocalizedText
+  points: VisionPoint[]
+}
+
+export type MissionPoint = {
+  id: string
+  en: string
+  ar: string
+}
+
+export type MissionSection = {
+  title: LocalizedText
+  points: MissionPoint[]
+}
+
+export type CoreValueItem = {
+  id: string
+  value: LocalizedText
+  description: LocalizedText
+}
+
+export type ValuesSection = {
+  title: LocalizedText
+  items: CoreValueItem[]
+}
+
 export type JourneyItem = {
   id: string
   number: string
@@ -27,18 +59,6 @@ export type JourneySection = {
   title: LocalizedText
   description: LocalizedText
   items: JourneyItem[]
-}
-
-export type ImpactStat = {
-  id: string
-  number: string
-  description: LocalizedText
-}
-
-export type ImpactSection = {
-  tagline: LocalizedText
-  title: LocalizedText
-  stats: ImpactStat[]
 }
 
 export type Leader = {
@@ -80,55 +100,6 @@ export type ManagementSection = {
   divisions: ManagementDivision[]
 }
 
-export type CoreValue = {
-  id: string
-  number: string
-  icon: string
-  title: LocalizedText
-  description: LocalizedText
-}
-
-export type CoreValuesSection = {
-  tagline: LocalizedText
-  title: LocalizedText
-  description: LocalizedText
-  values: CoreValue[]
-}
-
-export type HistoryItem = {
-  id: string
-  number: string
-  icon: string
-  title: LocalizedText
-  description: LocalizedText
-}
-
-export type HistorySection = {
-  tagline: LocalizedText
-  title: LocalizedText
-  description: LocalizedText
-  items: HistoryItem[]
-}
-
-export type Objective = {
-  id: string
-  number: string
-  icon: string
-  title: LocalizedText
-}
-
-export type AboutPurposeSection = {
-  tagline: LocalizedText
-  title: LocalizedText
-  description: LocalizedText
-  highlightTitle: LocalizedText
-  highlightDescription: LocalizedText
-  highlightIcon: string
-  objectivesTagline: LocalizedText
-  objectivesTitle: LocalizedText
-  objectives: Objective[]
-}
-
 export type AboutBannerSection = {
   tagline: LocalizedText
   title: LocalizedText
@@ -143,16 +114,16 @@ export type AboutUsData = {
   _id: string
   headerSection: AboutHeaderSection
   heritageSection: HeritageSectionType
+  visionSection: VisionSection
+  missionSection: MissionSection
+  valuesSection: ValuesSection
   journeySection: JourneySection
-  impactSection: ImpactSection
   leadershipSection: LeadershipSection
   managementSection: ManagementSection
-  coreValuesSection: CoreValuesSection
-  historySection: HistorySection
-  purposeSection: AboutPurposeSection
   bannerSection: AboutBannerSection
   createdAt: string
   updatedAt: string
+  __v: number
 }
 
 export type AboutUsResponse = ApiResponse<AboutUsData>

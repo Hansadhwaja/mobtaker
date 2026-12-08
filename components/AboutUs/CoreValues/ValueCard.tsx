@@ -1,17 +1,16 @@
 import type { LucideIcon } from "lucide-react"
 
-import type { CoreValue } from "@/types/AboutUs"
+import type { CoreValueItem } from "@/types/AboutUs"
 import { getLocalizedText } from "@/utils/language/localization"
 
 interface Props {
-  value: CoreValue
+  value: CoreValueItem
   index: number
-  Icon: LucideIcon
 }
 
-const ValueCard = async ({ value, index, Icon }: Props) => {
+const ValueCard = async ({ value, index }: Props) => {
   const [title, description] = await Promise.all([
-    getLocalizedText(value.title),
+    getLocalizedText(value.value),
     getLocalizedText(value.description),
   ])
 
@@ -20,10 +19,6 @@ const ValueCard = async ({ value, index, Icon }: Props) => {
       <span className="absolute inset-e-5 top-5 text-xs font-semibold text-muted-foreground/50 tabular-nums">
         {String(index + 1).padStart(2, "0")}
       </span>
-
-      <div className="mb-6 flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
-        <Icon className="size-6" strokeWidth={1.8} />
-      </div>
 
       <h3 className="text-lg font-semibold tracking-tight text-foreground">
         {title}

@@ -8,10 +8,11 @@ interface Props {
 }
 
 const WorkingHours = async ({ data }: Props) => {
-  const [label, value] = await Promise.all([
-    getLocalizedText(data.workingHoursLabel),
-    getLocalizedText(data.workingHoursValue),
-  ])
+  const label = await getLocalizedText(data.workingHoursLabel)
+
+  const values = await Promise.all(
+    data.workingHoursList.map((item) => getLocalizedText(item))
+  )
 
   return (
     <div className="flex items-start gap-4">
@@ -21,7 +22,12 @@ const WorkingHours = async ({ data }: Props) => {
 
       <div className="space-y-1">
         <h3 className="font-semibold">{label}</h3>
-        <p className="text-sm leading-6 text-muted-foreground">{value}</p>
+
+        <div className="space-y-1 text-sm leading-6 text-muted-foreground">
+          {values.map((value, index) => (
+            <p key={index}>{value}</p>
+          ))}
+        </div>
       </div>
     </div>
   )

@@ -3,15 +3,14 @@ import { getTranslations } from "next-intl/server"
 import CoreValuesSection from "@/components/AboutUs/CoreValues"
 import EvolutionSection from "@/components/AboutUs/EvolutionSection"
 import HeritageSection from "@/components/AboutUs/HeritageSection"
-import HistorySection from "@/components/AboutUs/History/HistorySection"
 import ManagementSection from "@/components/AboutUs/Management/ManagementSection"
-import ObjectivesSection from "@/components/AboutUs/Objectives/ObjectivesSection"
-import StatsList from "@/components/Homepage/Stats/StatsList"
 import CTASection from "@/components/common/CTA"
 import PageHeader from "@/components/common/Header/PageHeader"
 import { getAboutCms } from "@/lib/api/server/cms/about"
 import { getLocalizedText } from "@/utils/language/localization"
 import { getPageMetadata } from "@/config/metadata"
+import VisionSection from "@/components/AboutUs/Vision/VisionSection"
+import MissionSection from "@/components/AboutUs/Mission/MissionSection"
 
 export const generateMetadata = () => getPageMetadata("about")
 
@@ -23,12 +22,12 @@ const AboutUsPage = async () => {
   const {
     headerSection,
     heritageSection,
+    visionSection,
+    missionSection,
+    valuesSection,
     journeySection,
     leadershipSection,
     managementSection,
-    coreValuesSection,
-    historySection,
-    purposeSection,
   } = aboutData
 
   const [title, description] = await Promise.all([
@@ -49,15 +48,20 @@ const AboutUsPage = async () => {
       />
 
       <HeritageSection data={heritageSection} />
+
+      <div className="grid items-start gap-10 md:grid-cols-2 md:gap-8">
+        <VisionSection data={visionSection} />
+
+        <MissionSection data={missionSection} />
+      </div>
+
+      <CoreValuesSection data={valuesSection} />
       <EvolutionSection data={journeySection} />
-      
+
       <ManagementSection
         leader={leadershipSection}
         management={managementSection}
       />
-      <CoreValuesSection data={coreValuesSection} />
-      <HistorySection data={historySection} />
-      <ObjectivesSection data={purposeSection} />
       <CTASection />
     </section>
   )
