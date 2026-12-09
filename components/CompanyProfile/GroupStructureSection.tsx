@@ -22,7 +22,7 @@ const GroupStructureSection = async ({ data }: Props) => {
 
   return (
     <section className="page-container">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div>
         <div className="mx-auto max-w-3xl text-center">
           <div className="mb-5 flex items-center justify-center gap-3">
             <span className="h-px w-8 bg-primary" />
