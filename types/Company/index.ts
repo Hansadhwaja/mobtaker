@@ -1,32 +1,38 @@
-import { ApiResponse, BaseColor, LocalizedText } from "../common.types"
+import { ApiResponse, LocalizedText } from "../common.types"
 
-//company profile
+// company profile
 
 export type CompanyProfileHeaderSection = {
   title: LocalizedText
   description: LocalizedText
 }
 
-export type CompanyProfileCard = {
+export type CompanyProfileEntity = {
   id: string
-  icon: string
-  title: LocalizedText
-  description: LocalizedText
+  entity: LocalizedText
+  location: LocalizedText
+  role: LocalizedText
 }
 
-export type WhoWeAreSection = {
-  tagline: LocalizedText
+export type GroupStructureSection = {
   title: LocalizedText
-  description1: LocalizedText
-  description2: LocalizedText
-  cards: CompanyProfileCard[]
+  entities: CompanyProfileEntity[]
 }
 
-export type CompanyProfilePrinciple = {
+export type CompanyProfilePoint = {
   id: string
   en: string
   ar: string
 }
+
+export type CompanyProfileListSectionType = {
+  title: LocalizedText
+  points: CompanyProfilePoint[]
+}
+
+export type CapabilitiesSection = CompanyProfileListSectionType
+export type AchievementsSection = CompanyProfileListSectionType
+export type AccreditationsSection = CompanyProfileListSectionType
 
 export type CompanyProfileDownloadBox = {
   title: LocalizedText
@@ -36,44 +42,20 @@ export type CompanyProfileDownloadBox = {
   pdfName: string
 }
 
-export type WhatGuidesUsSection = {
-  tagline: LocalizedText
-  title: LocalizedText
-  description: LocalizedText
-  principles: CompanyProfilePrinciple[]
-  downloadBox: CompanyProfileDownloadBox
-}
-
 export type CompanyProfileData = {
   _id: string
   headerSection: CompanyProfileHeaderSection
-  whoWeAreSection: WhoWeAreSection
-  whatGuidesUsSection: WhatGuidesUsSection
+  groupStructureSection: GroupStructureSection
+  capabilitiesSection: CapabilitiesSection
+  achievementsSection: AchievementsSection
+  accreditationsSection: AccreditationsSection
+  downloadBox: CompanyProfileDownloadBox
   createdAt: string
   updatedAt: string
+  __v: number
 }
 
 export type CompanyProfileResponse = ApiResponse<CompanyProfileData>
-
-//companies
-
-export type CompanyType = {
-  id: string
-  name: LocalizedText
-  description: LocalizedText
-  logoUrl: string
-  websiteUrl: string
-  color: BaseColor
-}
-
-export type CompaniesSection = {
-  tagline: LocalizedText
-  title: LocalizedText
-  description: LocalizedText
-  companies: CompanyType[]
-}
-
-export type CompaniesResponse = ApiResponse<CompaniesSection>
 
 //Static Data Type
 export interface CompanyMember {

@@ -1,7 +1,8 @@
 import CTASection from "@/components/common/CTA"
 import PageHeader from "@/components/common/Header/PageHeader"
-import WhatGuidesUsSection from "@/components/CompanyProfile/WhatGuidesUsSection"
-import WhoWeAreSection from "@/components/CompanyProfile/WhoWeAreSection"
+import CompanyProfileDownloadBox from "@/components/CompanyProfile/CompanyProfileDownloadBox"
+import CompanyProfileListSection from "@/components/CompanyProfile/CompanyProfileListSection"
+import GroupStructureSection from "@/components/CompanyProfile/GroupStructureSection"
 import { getPageMetadata } from "@/config/metadata"
 import { getCompanyCms } from "@/lib/api/server/cms/company"
 import { getLocalizedText } from "@/utils/language/localization"
@@ -14,13 +15,25 @@ const CompanyProfilePage = async () => {
   const companyProfileDataRes = await getCompanyCms()
   const companyProfileData = companyProfileDataRes?.data
 
-  const { headerSection, whoWeAreSection, whatGuidesUsSection } =
-    companyProfileData
+  const {
+    headerSection,
+    groupStructureSection,
+    capabilitiesSection,
+    achievementsSection,
+    accreditationsSection,
+    downloadBox,
+  } = companyProfileData
 
   const [title, description] = await Promise.all([
     getLocalizedText(headerSection.title),
     getLocalizedText(headerSection.description),
   ])
+
+  const sections = [
+    capabilitiesSection,
+    achievementsSection,
+    accreditationsSection,
+  ]
 
   return (
     <section className="max-container space-y-5 py-5">
@@ -34,8 +47,18 @@ const CompanyProfilePage = async () => {
         align="left"
       />
 
-      <WhoWeAreSection data={whoWeAreSection} />
-      <WhatGuidesUsSection data={whatGuidesUsSection} />
+      <GroupStructureSection data={groupStructureSection} />
+
+      {sections.map((section) => (
+        <CompanyProfileListSection
+          key={section.title.en}
+          title={section.title}
+          points={section.points}
+        />
+      ))}
+
+      <CompanyProfileDownloadBox data={downloadBox} />
+
       <CTASection />
     </section>
   )

@@ -3,6 +3,7 @@
 export const navItems = [
   { key: "home", href: "/" },
   { key: "aboutUs", href: "/about-us" },
+  { key: "companyProfile", href: "/company-profile" },
   { key: "service", href: "/services" },
   { key: "shop", href: "/shop" },
   { key: "investment", href: "/investment" },
@@ -10,5 +11,3 @@ export const navItems = [
   { key: "partners", href: "/partners" },
   { key: "contact", href: "/contact" },
 ] as const
-
-// { key: "companyProfile", href: "/company-profile" },

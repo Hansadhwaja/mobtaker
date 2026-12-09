@@ -12,13 +12,11 @@ export const footerLinks = [
     key: "company",
     links: [
       { key: "aboutUs", href: "/about-us" },
-      // { key: "companyProfile", href: "/company-profile" },
+      { key: "companyProfile", href: "/company-profile" },
     ],
   },
   {
     key: "contact",
-    links: [
-      { key: "contactUs", href: "/contact" },
-    ],
+    links: [{ key: "contactUs", href: "/contact" }],
   },
 ] as const
