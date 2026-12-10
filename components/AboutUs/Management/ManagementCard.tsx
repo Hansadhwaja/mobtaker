@@ -20,6 +20,7 @@ const ManagementCard = async ({ division }: Props) => {
         ...member,
         name: await getLocalizedText(member.name),
         role: await getLocalizedText(member.role),
+        specification: await getLocalizedText(member.specification),
       }))
     ),
   ])
@@ -71,14 +72,17 @@ const ManagementCard = async ({ division }: Props) => {
 
         <div className="space-y-4">
           {members.map((member) => (
-            <div key={member.id} className="flex items-center gap-3">
-              <div className="relative size-12 shrink-0 overflow-hidden rounded-full bg-muted">
+            <div
+              key={member.id}
+              className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-muted/50"
+            >
+              <div className="relative size-12 shrink-0 overflow-hidden rounded-full bg-muted ring-2 ring-border transition-all duration-300 group-hover:ring-primary/50">
                 <Image
                   src={getImageUrl(member.image)}
                   alt={member.name}
                   fill
                   sizes="48px"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-300 group-hover:scale-110"
                 />
               </div>
 
@@ -87,7 +91,11 @@ const ManagementCard = async ({ division }: Props) => {
                   {member.name}
                 </p>
 
-                <p className="text-sm text-muted-foreground">{member.role}</p>
+                <p className="text-xs font-medium text-primary">
+                  {member.specification}
+                </p>
+
+                <p className="text-xs text-muted-foreground">{member.role}</p>
               </div>
             </div>
           ))}

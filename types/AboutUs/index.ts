@@ -79,6 +79,7 @@ export type ManagementMember = {
   id: string
   name: LocalizedText
   role: LocalizedText
+  specification: LocalizedText
   image: string
 }
 
