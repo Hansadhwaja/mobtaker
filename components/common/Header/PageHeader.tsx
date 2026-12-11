@@ -25,7 +25,7 @@ export default function PageHeader({
     align === "center" ? "text-center items-center" : "text-start items-start"
 
   return (
-    <section className={`w-full py-6 ${className}`}>
+    <section className={`w-full ${className}`}>
       <div className="flex w-full flex-col gap-4">
         {breadcrumbs.length > 0 && (
           <nav aria-label="Breadcrumb">
@@ -61,12 +61,12 @@ export default function PageHeader({
         )}
 
         <div className={`flex flex-col gap-3 ${alignment}`}>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground lg:text-3xl">
             {title}
           </h1>
 
           {description && (
-            <p className="max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+            <p className="max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
               {description}
             </p>
           )}

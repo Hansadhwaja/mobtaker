@@ -45,7 +45,15 @@ const ProductCard = async ({ product, baseColor }: ProductCardProps) => {
 
       <div className="flex flex-1 flex-col gap-4 p-5">
         <div className="space-y-2">
-          <p className="text-sm font-medium text-muted-foreground">{brand}</p>
+          <div className="flex items-center justify-between">
+            <p className="text-sm font-medium text-muted-foreground">{brand}</p>
+            {product.verificationRequired && (
+              <Badge variant="outline">
+                <ShieldCheck className="me-1 size-3" />
+                {t("verificationRequired")}
+              </Badge>
+            )}
+          </div>
 
           <Link
             href={`/shop/${product.slug}`}
@@ -132,17 +140,10 @@ const ProductCard = async ({ product, baseColor }: ProductCardProps) => {
             <Tag className="size-4 text-muted-foreground" />
             {product.priceUsd
               ? `$${product.priceUsd}`
-              : product.productType === "Quote Only"
+              : product.pricingType === "Quote Only"
                 ? t("priceOnRequest")
                 : t("contactForPricing")}
           </div>
-
-          {product.verificationRequired && (
-            <Badge variant="outline">
-              <ShieldCheck className="me-1 size-3" />
-              {t("verificationRequired")}
-            </Badge>
-          )}
         </div>
 
         {/* CTA */}

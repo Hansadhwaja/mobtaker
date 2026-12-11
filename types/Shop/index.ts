@@ -29,11 +29,14 @@ export interface Product {
   countryOfOrigin: string
   certifications: string[]
   productType: string
+  pricingType: string
   priceUsd: string
+  manufacturer: string
   verificationRequired: boolean
-  isPharmaceutical:boolean
+  isPharmaceutical: boolean
   mohRegistrationNo: string
   genericName: string
+  dosageForm: string
   dosageFormStrength: string
   warranty: string
   division: string
@@ -42,7 +45,45 @@ export interface Product {
   buttonUrl: string
 }
 
-export type ProductDetailsApiResponse = ApiResponse<Product>
+// --------------------- FILTER TYPES ---------------------
+
+export interface ProductFilterOption {
+  value: string
+  label: string
+  count: number
+}
+
+export interface ProductManufacturerFilterOption extends ProductFilterOption {
+  labelAr?: string
+}
+
+export interface ProductAvailableDivision {
+  division: string
+  count: number
+}
+
+export interface ProductAvailableCategory {
+  category: string
+  count: number
+}
+
+export interface ProductFilters {
+  categories: ProductFilterOption[]
+  productTypes: ProductFilterOption[]
+  dosageForms: ProductFilterOption[]
+  manufacturers: ProductManufacturerFilterOption[]
+  divisions: ProductFilterOption[]
+}
+
+export interface ProductFilterTags {
+  categoryTags: string[]
+  productTypeTags: string[]
+  dosageFormTags: string[]
+  manufacturerTags: string[]
+  divisionTags: string[]
+}
+
+// --------------------- PAGE TYPES ---------------------
 
 export interface ProductsHeaderSection {
   title: LocalizedText
@@ -55,7 +96,25 @@ export interface ProductsPageData {
   headerSection: ProductsHeaderSection
   createdAt: string
   updatedAt: string
+
+  availableDivisions: ProductAvailableDivision[]
+  availableCategories: ProductAvailableCategory[]
+
+  filters: ProductFilters
+
+  totalProducts: number
+  filteredCount: number
+
+  categoryTags: string[]
+  productTypeTags: string[]
+  dosageFormTags: string[]
+  manufacturerTags: string[]
+  divisionTags: string[]
 }
+
+// --------------------- API RESPONSE ---------------------
+
+export type ProductDetailsApiResponse = ApiResponse<Product>
 
 export type ProductsApiResponse = ApiResponse<ProductsPageData>
 
