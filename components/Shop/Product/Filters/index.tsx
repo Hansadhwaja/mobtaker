@@ -129,7 +129,7 @@ const ShopFilters = ({ filters }: ShopFiltersProps) => {
           const visibleOptions = group.options.filter((option) =>
             option.label
               .toLowerCase()
-              .includes(getParam("filterSearch").toLowerCase())
+              .includes(getParam("search").toLowerCase())
           )
 
           return (

@@ -50,6 +50,10 @@ export interface Product {
 export interface ProductFilterOption {
   value: string
   label: string
+  labels: {
+    en: string
+    ar: string
+  }
   count: number
 }
 
@@ -149,4 +153,13 @@ export interface QuoteResponse {
   success: boolean
   message: string
   data: Quote
+}
+
+export type ShopSearchParams = {
+  search?: string
+  category?: string
+  productType?: string
+  dosageForm?: string
+  manufacturer?: string
+  division?: string
 }

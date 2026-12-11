@@ -15,7 +15,9 @@ export const generateMetadata = () => getPageMetadata("attractive")
 const AttractiveCompanyPage = async () => {
   const [attractiveDataRes, productsSectionRes] = await Promise.all([
     getAttractiveCms(),
-    getShopCms(),
+    getShopCms({
+      division: "Attractive",
+    }),
   ])
   const attractiveData = attractiveDataRes?.data
   const productsSectionData = productsSectionRes?.data

@@ -14,7 +14,9 @@ export const generateMetadata = () => getPageMetadata("medics")
 const MedicsCompanyPage = async () => {
   const [medicsDataRes, productsSectionRes] = await Promise.all([
     getMedicsCms(),
-    getShopCms(),
+    getShopCms({
+      division: "Medics Innovator",
+    }),
   ])
   const medicsData = medicsDataRes?.data
   const productsSectionData = productsSectionRes?.data

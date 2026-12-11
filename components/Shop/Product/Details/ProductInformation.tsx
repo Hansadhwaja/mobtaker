@@ -23,7 +23,7 @@ const ProductInformation = async ({ product }: Props) => {
     getLocalizedText(product.description),
   ])
 
-  const isQuoteOnly = product.productType === "Quote Only"
+  const isQuoteOnly = product.pricingType === "Quote Only"
 
   return (
     <div className="space-y-6">

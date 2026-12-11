@@ -5,7 +5,7 @@ import ProductList from "./ProductList"
 const RelatedProduct = async () => {
   const t = await getTranslations("shop.product")
 
-  const response = await getShopCms()
+  const response = await getShopCms({})
   const products = response?.data?.headerSection?.products ?? []
 
   if (!products.length) return null

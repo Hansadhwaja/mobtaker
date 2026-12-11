@@ -5,14 +5,7 @@ import { getShopCms } from "@/lib/api/server/cms/shop"
 import { getLocalizedText } from "@/utils/language/localization"
 import { getTranslations } from "next-intl/server"
 import { getPageMetadata } from "@/config/metadata"
-
-type ShopSearchParams = {
-  search?: string
-  category?: string
-  productType?: string
-  dosageForm?: string
-  manufacturer?: string
-}
+import { ShopSearchParams } from "@/types"
 
 export const generateMetadata = () => getPageMetadata("shop")
 
