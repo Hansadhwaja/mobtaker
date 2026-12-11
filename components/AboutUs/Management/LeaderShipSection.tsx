@@ -1,24 +1,14 @@
 import { LeadershipSection } from "@/types"
-import { getImageUrl } from "@/utils/image"
 import { getLocalizedText } from "@/utils/language/localization"
-import Image from "next/image"
+import LeaderCard from "./LeaderCard"
 
 interface Props {
   leader: LeadershipSection
 }
 
 const LeaderShipSection = async ({ leader }: Props) => {
-  const [leadershipTagline, leaders] = await Promise.all([
-    getLocalizedText(leader.tagline),
-    Promise.all(
-      leader.leaders.map(async (item) => ({
-        id: item.id,
-        name: await getLocalizedText(item.name),
-        role: await getLocalizedText(item.role),
-        image: item.image,
-      }))
-    ),
-  ])
+  const leadershipTagline = await getLocalizedText(leader.tagline)
+
   return (
     <div>
       <div className="mx-auto mb-14 max-w-2xl text-center">
@@ -27,30 +17,9 @@ const LeaderShipSection = async ({ leader }: Props) => {
         </h2>
       </div>
 
-      <div className="flex justify-center">
-        {leaders.map((leader) => (
-          <div
-            key={leader.id}
-            className="w-full max-w-sm rounded-2xl border border-border bg-card p-6 text-center shadow-sm"
-          >
-            <div className="relative mx-auto mb-4 size-28 overflow-hidden rounded-full border-4 border-primary/10 bg-muted">
-              <Image
-                src={getImageUrl(leader.image)}
-                alt={leader.name}
-                fill
-                sizes="112px"
-                className="object-cover"
-              />
-            </div>
-
-            <p className="text-lg font-semibold text-foreground">
-              {leader.name}
-            </p>
-
-            <p className="mt-1 text-sm font-medium text-primary">
-              {leader.role}
-            </p>
-          </div>
+      <div className="flex flex-wrap justify-center gap-6">
+        {leader.leaders.map((leader) => (
+          <LeaderCard key={leader.id} leader={leader} />
         ))}
       </div>
     </div>

@@ -61,11 +61,19 @@ export type JourneySection = {
   items: JourneyItem[]
 }
 
+export type LeaderPoint = {
+  _id: string
+  id: string
+  en: string
+  ar: string
+}
+
 export type Leader = {
   id: string
   name: LocalizedText
   role: LocalizedText
   image: string
+  points: LeaderPoint[]
 }
 
 export type LeadershipSection = {
